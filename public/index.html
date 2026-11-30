@@ -21,7 +21,7 @@
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,300&family=Fraunces:opsz,wght@9..144,300&family=Manrope:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,300&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Instrument+Serif&family=Manrope:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -35,8 +35,8 @@
       </a>
       <nav class="site-nav" aria-label="Hlavní navigace">
         <a href="headspa.html">HeadSpa</a>
-        <a href="#sluzby">Pleť</a>
-        <a href="#sluzby">Tělo</a>
+        <a href="plet.html">Pleť</a>
+        <a href="telo.html">Tělo</a>
         <a href="#sluzby">Poukazy</a>
         <a href="#salon">Salon</a>
       </nav>
@@ -64,7 +64,7 @@
           <div class="wrap slide__body">
             <h2 class="slide__title">Péče o&nbsp;pleť</h2>
             <p>Od hloubkového čištění po přístrojové omlazení. Od&nbsp;750&nbsp;Kč.</p>
-            <a class="btn btn--light" href="#sluzby">Vybrat ošetření</a>
+            <a class="btn btn--light" href="plet.html">Vybrat ošetření</a>
           </div>
         </article>
         <article class="slide" id="slide-telo" role="tabpanel" aria-labelledby="tab-telo" aria-hidden="true" inert>
@@ -73,8 +73,8 @@
           <div class="slide__shade"></div>
           <div class="wrap slide__body">
             <h2 class="slide__title">Tělo a&nbsp;regenerace</h2>
-            <p>Formování, lymfodrenáž a&nbsp;Biohack pro lehčí tělo. Od&nbsp;600&nbsp;Kč.</p>
-            <a class="btn btn--light" href="#sluzby">Vybrat ošetření</a>
+            <p>Formování, lymfodrenáž a&nbsp;Biohack. Od&nbsp;600&nbsp;Kč.</p>
+            <a class="btn btn--light" href="telo.html">Vybrat ošetření</a>
           </div>
         </article>
         <article class="slide" id="slide-poukazy" role="tabpanel" aria-labelledby="tab-poukazy" aria-hidden="true" inert>
@@ -83,7 +83,7 @@
           <div class="slide__shade"></div>
           <div class="wrap slide__body">
             <h2 class="slide__title">Dárkové poukazy</h2>
-            <p>Chvíle pro sebe nebo pro dva. Od&nbsp;5&nbsp;000&nbsp;Kč.</p>
+            <p>Pro jednoho i&nbsp;pro dva. Od&nbsp;5&nbsp;000&nbsp;Kč.</p>
             <a class="btn btn--light" href="#kontakt">Vybrat poukaz</a>
           </div>
         </article>
@@ -101,7 +101,7 @@
         <div class="services__intro">
           <div class="services__head">
             <h2 id="sluzby-title">Kosmetický salon na&nbsp;Žižkově</h2>
-            <p>HeadSpa, péče o&nbsp;pleť i&nbsp;tělo v&nbsp;malém salonu kousek pod Vítkovem. Teplé světlo, ticho a&nbsp;čas jen pro vás.</p>
+            <p>HeadSpa, péče o&nbsp;pleť i&nbsp;tělo v&nbsp;malém salonu kousek pod Vítkovem.</p>
             <div class="perks">
               <p class="perks__text">Výhodné nabídky u&nbsp;partnerských podniků</p>
               <!-- Ukázková loga partnerů (kromě Form Factory vymyšlená): před spuštěním nahradit skutečnými. -->
@@ -117,8 +117,7 @@
           <aside class="guide" aria-labelledby="guide-title">
             <h3 id="guide-title"><span class="tag">Novinka</span>Virtuální prohlídka</h3>
             <p>Projděte si salon ještě před návštěvou. Najdete tam i&nbsp;rady, jaké ošetření nebo poukaz vybrat.</p>
-            <!-- TODO: odkaz na stránku s virtuální prohlídkou, až bude hotová -->
-            <a class="btn btn--gold guide__btn" href="#salon">Spustit prohlídku</a>
+            <a class="btn btn--gold guide__btn" href="pruvodce.html">Spustit prohlídku</a>
           </aside>
         </div>
         <ul class="cats">
@@ -126,11 +125,11 @@
             <img src="assets/headspa.webp" alt="" style="object-position: 30% 50%" loading="lazy">
             <span class="cat__text"><img class="cat__icon" src="assets/icons/vlasy.png" alt="" width="276" height="360" loading="lazy"><span class="cat__name">HeadSpa</span><span class="cat__price">od&nbsp;1&nbsp;890&nbsp;Kč</span></span>
           </a></li>
-          <li><a class="cat" href="#kontakt">
+          <li><a class="cat" href="plet.html">
             <img src="assets/plet.webp" alt="" loading="lazy">
             <span class="cat__text"><img class="cat__icon" src="assets/icons/plet.png" alt="" width="229" height="360" loading="lazy"><span class="cat__name">Pleť</span><span class="cat__price">od&nbsp;750&nbsp;Kč</span></span>
           </a></li>
-          <li><a class="cat" href="#kontakt">
+          <li><a class="cat" href="telo.html">
             <img src="assets/telo.webp" alt="" style="object-position: 35% 50%" loading="lazy">
             <span class="cat__text"><img class="cat__icon" src="assets/icons/telo.png" alt="" width="216" height="360" loading="lazy"><span class="cat__name">Tělo</span><span class="cat__price">od&nbsp;600&nbsp;Kč</span></span>
           </a></li>
@@ -147,8 +146,7 @@
         <div class="section-head">
           <h2 id="recenze-title">Co říkají klienti</h2>
           <img class="section-head__icon" src="assets/icons/jiskry.png" alt="" width="294" height="360">
-          <p class="section-head__lead">Skvělé hodnocení nám nechaly desítky spokojených klientů. Můžete si tak být jistí, že péče, kterou si u&nbsp;nás objednáte, opravdu stojí za to.</p>
-        </div>
+                  </div>
         <!-- Ukázkové recenze: před spuštěním nahradit skutečnými recenzemi z Google. -->
         <div class="reviews__fade">
           <div class="reviews__wall">
@@ -187,7 +185,7 @@
       <div class="about__body" id="kontakt">
         <img class="about__icon" src="assets/icons/prostor.png" alt="" width="212" height="360" loading="lazy">
         <h2 id="salon-title">O&nbsp;salonu</h2>
-        <p>Malý salon na Žižkově, kousek pod Vítkovem. Uprostřed rušné Prahy teplé světlo, ticho a&nbsp;čas jen pro vás.</p>
+        <p>Malý salon na Žižkově, kousek pod Vítkovem.</p>
         <address>
           <span>Husitská 106/1, Praha&nbsp;3 – Žižkov</span>
           <span>Po–Pá 9:00–20:00, víkend po domluvě</span>

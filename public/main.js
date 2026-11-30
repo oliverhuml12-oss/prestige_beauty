@@ -129,7 +129,8 @@
       var key = Array.prototype.map.call(pick.querySelectorAll('.seg'), function (g) {
         return g.querySelector('[aria-pressed="true"]').getAttribute('data-value');
       }).join('-');
-      if (prices[key] != null) out.textContent = prices[key].toLocaleString('cs-CZ') + '\u00a0Kč';
+      if (!(key in prices)) return;
+      out.textContent = prices[key] == null ? 'Cena na dotaz' : prices[key].toLocaleString('cs-CZ') + '\u00a0Kč';
     }
     pick.addEventListener('click', function (e) {
       var opt = e.target.closest('.seg__opt');

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // iPhone Safari "Úplná verze stránky" only swaps the user agent to a Mac one and keeps the
+    // mobile viewport, so the phone layout stayed. Detect that (Mac UA + touch + phone-sized
+    // screen) and give the page a desktop-width viewport instead.
+    (function () {
+      if (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 0 &&
+          Math.min(screen.width, screen.height) < 600) {
+        document.querySelector('meta[name="viewport"]').setAttribute('content', 'width=1280');
+      }
+    })();
+  </script>
+  <title>Virtuální prohlídka · Prestige Beauty Salon Žižkov</title>
+  <meta name="description" content="3D prohlídka salonu Prestige na Žižkově, přehled služeb a rychlý výběr ošetření.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,300&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Instrument+Serif&family=Manrope:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#obsah">Přeskočit na obsah</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html" aria-label="Prestige Beauty Salon, úvod">
+        <img src="assets/logo.png" alt="" width="24" height="30">
+        <span class="brand__word">PRESTIGE</span>
+      </a>
+      <nav class="site-nav" aria-label="Hlavní navigace">
+        <a href="headspa.html">HeadSpa</a>
+        <a href="plet.html">Pleť</a>
+        <a href="telo.html">Tělo</a>
+        <a href="index.html#sluzby">Poukazy</a>
+        <a href="index.html#salon">Salon</a>
+      </nav>
+      <a class="btn btn--gold" href="index.html#kontakt">Rezervovat</a>
+    </div>
+  </header>
+
+  <main id="obsah" class="page-tour">
+    <section class="tour-intro" aria-labelledby="tour-title">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Drobečková navigace"><a href="index.html">Úvod</a><span aria-hidden="true">/</span><span aria-current="page">Virtuální prohlídka</span></nav>
+        <div class="tour-intro__head">
+          <h1 id="tour-title">Virtuální prohlídka</h1>
+          <p>Projděte si salon ve 3D ještě před návštěvou. Pod prohlídkou najdete přehled služeb a&nbsp;rychlý výběr podle toho, co chcete řešit.</p>
+        </div>
+        <div class="tour-frame">
+          <iframe src="https://tourmkr.com/F1S80rYr6x/48041874p&amp;101.53h&amp;88.68t" title="Virtuální 3D prohlídka salonu Prestige" loading="lazy" allow="fullscreen; accelerometer; gyroscope; xr-spatial-tracking" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <p class="tour-open"><a href="https://tourmkr.com/F1S80rYr6x/48041874p&amp;101.53h&amp;88.68t" target="_blank" rel="noopener">Otevřít prohlídku na celou obrazovku</a></p>
+      </div>
+    </section>
+
+    <section class="tour-offer" aria-labelledby="offer-title">
+      <div class="wrap">
+        <h2 id="offer-title">Co u&nbsp;nás najdete</h2>
+        <ul class="tiles"><li><a class="tile" href="headspa.html"><span class="tile__name">HeadSpa</span><span class="tile__text">Japonské a&nbsp;Royal, 60 nebo 90&nbsp;min, i&nbsp;pro dva.</span><span class="tile__price">od 1&nbsp;890&nbsp;Kč</span></a></li><li><a class="tile" href="plet.html"><span class="tile__name">Pleť</span><span class="tile__text">Korejská ošetření IDENEL PEPTAXEL.</span><span class="tile__price">od 4&nbsp;800&nbsp;Kč</span></a></li><li><a class="tile" href="telo.html"><span class="tile__name">Tělo</span><span class="tile__text">RenaSculpt a&nbsp;přístrojová maderoterapie.</span><span class="tile__price">od 1&nbsp;490&nbsp;Kč</span></a></li><li><a class="tile" href="index.html#sluzby"><span class="tile__name">Poukazy</span><span class="tile__text">Hodnotové poukazy a&nbsp;balíčky.</span><span class="tile__price">od 5&nbsp;000&nbsp;Kč</span></a></li></ul>
+      </div>
+    </section>
+
+    <section class="tour-pick" aria-labelledby="pick-title">
+      <div class="wrap tour-pick__grid">
+        <div>
+          <h2 id="pick-title">Co vybrat</h2>
+          <p>Najděte, co chcete řešit, a&nbsp;klikněte na doporučené ošetření. Pokud si nejste jistí, poradíme po telefonu nebo na místě.</p>
+          <a class="cat-cta__tel" href="tel:+420799022333">+420&nbsp;799&nbsp;022&nbsp;333</a>
+        </div>
+        <ul class="pick"><li><a href="headspa.html#japonske"><span class="pick__need">Chci si odpočinout a&nbsp;vypnout</span><span class="pick__go">Japonské HeadSpa</span></a></li><li><a href="headspa.html#royal"><span class="pick__need">Odpočinek a&nbsp;k&nbsp;tomu péče o&nbsp;pleť</span><span class="pick__go">Prestige Royal by Idenel</span></a></li><li><a href="headspa.html#pro-dva"><span class="pick__need">Přijdeme ve dvou</span><span class="pick__go">HeadSpa pro dva</span></a></li><li><a href="plet.html#glutagen"><span class="pick__need">Pigmentové skvrny, nejednotný tón</span><span class="pick__go">Peptaxel + Glutagen</span></a></li><li><a href="plet.html#jalu"><span class="pick__need">Suchá pleť, první vrásky</span><span class="pick__go">Peptaxel + Meso Queen Jalu</span></a></li><li><a href="plet.html#exo19"><span class="pick__need">Akné, citlivá nebo začervenalá pleť</span><span class="pick__go">Peptaxel + Richesse EXO19</span></a></li><li><a href="plet.html#collaone"><span class="pick__need">Ochablá pleť, výraznější vrásky</span><span class="pick__go">Peptaxel + Colla’One</span></a></li><li><a href="telo.html#renasculpt"><span class="pick__need">Zpevnit břicho, hýždě nebo paže</span><span class="pick__go">RenaSculpt</span></a></li><li><a href="telo.html#maderoterapie"><span class="pick__need">Celulitida, otoky, těžké nohy</span><span class="pick__go">Přístrojová maderoterapie</span></a></li><li><a href="index.html#sluzby"><span class="pick__need">Hledám dárek</span><span class="pick__go">Dárkový poukaz</span></a></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <span class="brand__word brand__word--light">PRESTIGE</span>
+      <span class="site-footer__links">
+        <a href="index.html#sluzby">Prestige MEN</a>
+        <a href="https://www.instagram.com/salonprestigebeautycz" rel="noopener">Instagram</a>
+        <span>© 2026</span>
+      </span>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // iPhone Safari "Úplná verze stránky" only swaps the user agent to a Mac one and keeps the
+    // mobile viewport, so the phone layout stayed. Detect that (Mac UA + touch + phone-sized
+    // screen) and give the page a desktop-width viewport instead.
+    (function () {
+      if (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 0 &&
+          Math.min(screen.width, screen.height) < 600) {
+        document.querySelector('meta[name="viewport"]').setAttribute('content', 'width=1280');
+      }
+    })();
+  </script>
+  <title>Tělo a regenerace · Prestige Beauty Salon Žižkov</title>
+  <meta name="description" content="RenaSculpt a přístrojová maderoterapie na Žižkově. Formování postavy, celulitida, otoky. 30 minut od 1 490 Kč.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,300&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Instrument+Serif&family=Manrope:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#obsah">Přeskočit na obsah</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html" aria-label="Prestige Beauty Salon, úvod">
+        <img src="assets/logo.png" alt="" width="24" height="30">
+        <span class="brand__word">PRESTIGE</span>
+      </a>
+      <nav class="site-nav" aria-label="Hlavní navigace">
+        <a href="headspa.html">HeadSpa</a>
+        <a href="plet.html">Pleť</a>
+        <a href="telo.html" aria-current="page">Tělo</a>
+        <a href="index.html#sluzby">Poukazy</a>
+        <a href="index.html#salon">Salon</a>
+      </nav>
+      <a class="btn btn--gold" href="index.html#kontakt">Rezervovat</a>
+    </div>
+  </header>
+
+  <main id="obsah" class="page-cat">
+    <section class="cat-intro" aria-labelledby="cat-title">
+      <div class="wrap cat-intro__grid">
+        <div class="cat-intro__text">
+          <nav class="crumbs" aria-label="Drobečková navigace"><a href="index.html">Úvod</a><span aria-hidden="true">/</span><span aria-current="page">Tělo a&nbsp;regenerace</span></nav>
+          <h1 id="cat-title">Tělo a&nbsp;regenerace</h1>
+          <p>Dvě přístrojová ošetření na formování postavy: RenaSculpt posiluje svaly a&nbsp;redukuje tuk, maderoterapie řeší celulitidu a&nbsp;otoky. Obě lze kombinovat.</p>
+          <dl class="facts"><div><dt>Délka</dt><dd>30&nbsp;min</dd></div><div><dt>Partie</dt><dd>Břicho, hýždě, stehna, paže</dd></div><div><dt>Cena</dt><dd>Od 1&nbsp;490&nbsp;Kč</dd></div></dl>
+        </div>
+        <img class="cat-intro__img" src="assets/telo.webp" alt="Přístroj RenaSculpt" style="object-position: 35% 50%" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="rituals" aria-labelledby="rituals-title">
+      <div class="wrap">
+        <div class="rituals__head">
+          <h2 id="rituals-title">Vyberte ošetření</h2>
+        </div>
+        <!-- Popisy podle emsbeauty.cz, ceny 1 partie / 1 ošetření z ceníku Prestige. Ceny 2 partií, pánevního dna a permanentek doplnit (zatím "Cena na dotaz"). -->
+        <article class="rit is-open" id="renasculpt">
+          <h3 class="rit__head">
+            <button type="button" class="rit__toggle" aria-expanded="true" aria-controls="renasculpt-panel">
+              <span class="rit__num">01</span>
+              <span class="rit__title"><span class="rit__name">RenaSculpt</span><span class="rit__line">Magnetické kontrakce pro pevnější svaly a méně tuku.</span></span>
+              <span class="rit__meta">30 min · od 1&nbsp;790&nbsp;Kč</span>
+              <span class="rit__plus" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="rit__panel" id="renasculpt-panel" role="region" aria-label="RenaSculpt">
+            <div class="rit__inner">
+              <img class="rit__img" src="assets/telo.webp" alt="Přístroj RenaSculpt" style="object-position: 35% 50%" loading="lazy">
+              <div class="rit__body">
+                <span class="tag tag--olive">Bez rekonvalescence</span><p class="rit__text">Neinvazivní formování postavy. Intenzivní magnetické pole vyvolá supramaximální svalové kontrakce, které posilují sval a&nbsp;zároveň redukují tuk v&nbsp;ošetřované partii. Bez bolesti, hned můžete zpátky do běžného dne.</p>
+                <h4>Partie</h4>
+                <ul class="rit__list"><li>Břicho</li><li>Hýždě</li><li>Stehna a&nbsp;lýtka</li><li>Paže (biceps, triceps)</li><li>Pánevní dno</li></ul>
+                
+                <div class="rit__pick" data-prices='{"1": 1790, "2": null, "pd": null}'><div class="seg" role="group" aria-label="Rozsah" data-group="p"><button type="button" class="seg__opt" data-value="1" aria-pressed="true">1 partie</button><button type="button" class="seg__opt" data-value="2" aria-pressed="false">2 partie</button><button type="button" class="seg__opt" data-value="pd" aria-pressed="false">Pánevní dno</button></div></div>
+                <div class="rit__buy">
+                  <p class="rit__price"><span data-price>1 790 Kč</span> <small>30 minut</small></p>
+                  <a class="btn btn--gold" href="index.html#kontakt">Rezervovat</a>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="rit" id="maderoterapie">
+          <h3 class="rit__head">
+            <button type="button" class="rit__toggle" aria-expanded="false" aria-controls="maderoterapie-panel">
+              <span class="rit__num">02</span>
+              <span class="rit__title"><span class="rit__name">Přístrojová maderoterapie</span><span class="rit__line">Celulitida, otoky a formování partií.</span></span>
+              <span class="rit__meta">30 min · 1&nbsp;490&nbsp;Kč</span>
+              <span class="rit__plus" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="rit__panel" id="maderoterapie-panel" role="region" aria-label="Přístrojová maderoterapie" hidden>
+            <div class="rit__inner">
+              <img class="rit__img" src="assets/video/telo-poster.webp" alt="Ošetření těla" style="object-position: 50% 50%" loading="lazy">
+              <div class="rit__body">
+                <p class="rit__text">Přístroj s&nbsp;ergonomickými hlavicemi kombinuje intenzivní masáž a&nbsp;podtlak. Na rozdíl od klasické maderoterapie s&nbsp;dřevěnými válečky nastavíme intenzitu přesně podle vás.</p>
+                <h4>Účinky</h4>
+                <ul class="rit__list"><li>Redukce celulitidy</li><li>Formování stehen, hýždí, břicha a&nbsp;boků</li><li>Stimulace lymfy, úleva od otoků a&nbsp;těžkých nohou</li><li>Pevnější a&nbsp;pružnější pokožka</li><li>Uvolnění svalového napětí</li></ul>
+                
+                <div class="rit__pick" data-prices='{"1": 1490, "6": null, "12": null}'><div class="seg" role="group" aria-label="Počet" data-group="k"><button type="button" class="seg__opt" data-value="1" aria-pressed="true">1 ošetření</button><button type="button" class="seg__opt" data-value="6" aria-pressed="false">Permanentka 6×</button><button type="button" class="seg__opt" data-value="12" aria-pressed="false">Permanentka 12×</button></div></div>
+                <div class="rit__buy">
+                  <p class="rit__price"><span data-price>1 490 Kč</span> <small>30 minut, libovolná partie</small></p>
+                  <a class="btn btn--gold" href="index.html#kontakt">Rezervovat</a>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="cat-faq" aria-labelledby="faq-title">
+      <div class="wrap cat-faq__grid">
+        <h2 id="faq-title">Než přijdete</h2>
+        <div class="cat-faq__list"><details><summary>Kolik ošetření potřebuji?</summary><p>Výsledek se obvykle dostaví po sérii ošetření. Počet doporučíme podle partie a&nbsp;cíle, výhodnější jsou permanentky.</p></details><details><summary>Bolí to?</summary><p>Ne. Při RenaSculptu cítíte silné stahy svalů, maderoterapie je intenzivní masáž.</p></details><details><summary>Kdy ošetření nepodstupovat?</summary><p>V&nbsp;těhotenství, s&nbsp;kardiostimulátorem nebo kovovými implantáty v&nbsp;ošetřované partii. Při pochybnostech nám zavolejte.</p></details></div>
+      </div>
+    </section>
+
+    <section class="cat-cta">
+      <div class="wrap cat-cta__inner">
+        <p>Termín rádi domluvíme i&nbsp;po telefonu.</p>
+        <a class="cat-cta__tel" href="tel:+420799022333">+420&nbsp;799&nbsp;022&nbsp;333</a>
+        <a class="btn btn--dark" href="index.html#kontakt">Rezervovat</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <span class="brand__word brand__word--light">PRESTIGE</span>
+      <span class="site-footer__links">
+        <a href="index.html#sluzby">Prestige MEN</a>
+        <a href="https://www.instagram.com/salonprestigebeautycz" rel="noopener">Instagram</a>
+        <span>© 2026</span>
+      </span>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
