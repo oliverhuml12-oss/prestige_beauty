@@ -398,6 +398,62 @@ section[id] { scroll-margin-top: 80px; }
   .cat-cta__tel { margin-left: 0; }
 }
 
+.rit__fit { margin: -8px 0 24px; font-size: 15px; color: var(--ink-soft); max-width: 34em; }
+.rit__fit b { font-weight: 600; color: var(--ink); }
+
+/* ---------- Virtual tour page ---------- */
+.tour-intro { background: var(--cream); padding: 48px 0 56px; }
+.tour-intro__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: end; margin-bottom: 32px; }
+.tour-intro h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 5.5vw, 72px); line-height: 1; font-variation-settings: "opsz" 18; }
+.tour-intro__head p { margin: 0; font-size: 17px; color: var(--ink-soft); max-width: 32em; }
+.tour-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: var(--sand); box-shadow: 0 30px 60px -40px rgba(46,39,35,.45); }
+.tour-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.tour-open { margin: 14px 0 0; font-size: 14px; }
+.tour-open a { color: var(--ink-soft); text-underline-offset: 4px; text-decoration-color: var(--olive); }
+.tour-open a::after { content: " ↗"; }
+.tour-offer { padding: 88px 0 72px; }
+.tour-offer h2, .tour-pick h2 { margin: 0 0 28px; font-family: var(--serif); font-weight: 400; font-size: 46px; line-height: 1.05; font-variation-settings: "opsz" 18; }
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--linen-line); }
+.tiles li + li { border-left: 1px solid var(--linen-line); }
+.tile { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 28px 24px 32px; text-decoration: none; transition: background .2s; }
+.tile:hover { background: var(--cream); }
+.tiles li:first-child .tile { padding-left: 0; }
+.tile__name { font-family: var(--proc); font-size: 38px; line-height: 1; }
+.tile__text { font-size: 15px; color: var(--ink-soft); }
+.tile__price { margin-top: auto; padding-top: 12px; font-size: 14px; color: var(--olive); font-variant-numeric: tabular-nums; }
+.tour-pick { background: var(--cream); padding: 80px 0 96px; }
+.tour-pick__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 48px; align-items: start; }
+.tour-pick__grid > div p { margin: 0 0 20px; color: var(--ink-soft); max-width: 26em; }
+.tour-pick__grid .cat-cta__tel { margin-left: 0; }
+.pick { list-style: none; margin: 0; padding: 0; }
+.pick a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 24px; gap: 24px; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--linen-line); text-decoration: none; }
+.pick li:last-child a { border-bottom: 1px solid var(--linen-line); }
+.pick a::after { content: "→"; color: var(--olive); justify-self: end; transition: transform .25s var(--ease); }
+.pick a:hover::after { transform: translateX(4px); }
+.pick__need { font-size: 16px; color: var(--ink-soft); }
+.pick__go { font-family: var(--proc); font-size: 24px; line-height: 1.1; }
+.pick a:hover .pick__go { color: var(--olive); }
+
+@media (max-width: 900px) {
+  .tour-intro { padding: 28px 0 40px; }
+  .tour-intro__head { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 24px; }
+  .tour-frame { aspect-ratio: 4 / 5; }
+  .tour-offer { padding: 56px 0 48px; }
+  .tour-offer h2, .tour-pick h2 { font-size: 36px; margin-bottom: 20px; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiles li:nth-child(3) { border-left: 0; }
+  .tiles li:nth-child(n+3) { border-top: 1px solid var(--linen-line); }
+  .tile, .tiles li:first-child .tile { padding: 20px 14px 22px 0; }
+  .tiles li:nth-child(even) .tile { padding-left: 16px; }
+  .tile__name { font-size: 30px; }
+  .tour-pick { padding: 56px 0 64px; }
+  .tour-pick__grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .pick a { grid-template-columns: minmax(0, 1fr) 20px; gap: 2px 12px; }
+  .pick__need { grid-column: 1; font-size: 14px; }
+  .pick__go { grid-column: 1; font-size: 22px; }
+  .pick a::after { grid-row: 1 / span 2; grid-column: 2; align-self: center; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .slide, .slide.is-active, .cat > img, .btn { transition: none; }

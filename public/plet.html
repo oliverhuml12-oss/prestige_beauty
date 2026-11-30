@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // iPhone Safari "Úplná verze stránky" only swaps the user agent to a Mac one and keeps the
+    // mobile viewport, so the phone layout stayed. Detect that (Mac UA + touch + phone-sized
+    // screen) and give the page a desktop-width viewport instead.
+    (function () {
+      if (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 0 &&
+          Math.min(screen.width, screen.height) < 600) {
+        document.querySelector('meta[name="viewport"]').setAttribute('content', 'width=1280');
+      }
+    })();
+  </script>
+  <title>Péče o pleť · Prestige Beauty Salon Žižkov</title>
+  <meta name="description" content="Korejská ošetření IDENEL PEPTAXEL na Žižkově: pigmentace, vrásky, akné, hydratace. Od 4 800 Kč.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,300&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Instrument+Serif&family=Manrope:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#obsah">Přeskočit na obsah</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html" aria-label="Prestige Beauty Salon, úvod">
+        <img src="assets/logo.png" alt="" width="24" height="30">
+        <span class="brand__word">PRESTIGE</span>
+      </a>
+      <nav class="site-nav" aria-label="Hlavní navigace">
+        <a href="headspa.html">HeadSpa</a>
+        <a href="plet.html" aria-current="page">Pleť</a>
+        <a href="telo.html">Tělo</a>
+        <a href="index.html#sluzby">Poukazy</a>
+        <a href="index.html#salon">Salon</a>
+      </nav>
+      <a class="btn btn--gold" href="index.html#kontakt">Rezervovat</a>
+    </div>
+  </header>
+
+  <main id="obsah" class="page-cat">
+    <section class="cat-intro" aria-labelledby="cat-title">
+      <div class="wrap cat-intro__grid">
+        <div class="cat-intro__text">
+          <nav class="crumbs" aria-label="Drobečková navigace"><a href="index.html">Úvod</a><span aria-hidden="true">/</span><span aria-current="page">Péče o&nbsp;pleť</span></nav>
+          <h1 id="cat-title">Péče o&nbsp;pleť</h1>
+          <p>Korejská ošetření IDENEL PEPTAXEL. Každé kombinuje peptidovou technologii ALTUM® s&nbsp;boosterem podle toho, co chcete řešit: pigmentace, vrásky, akné nebo hydrataci.</p>
+          <dl class="facts"><div><dt>Značka</dt><dd>IDENEL</dd></div><div><dt>Ošetření</dt><dd>4 kombinace</dd></div><div><dt>Cena</dt><dd>Od 4&nbsp;800&nbsp;Kč</dd></div></dl>
+        </div>
+        <img class="cat-intro__img" src="assets/police.webp" alt="Kosmetika IDENEL v salonu Prestige" style="object-position: 60% 50%" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="rituals" aria-labelledby="rituals-title">
+      <div class="wrap">
+        <div class="rituals__head">
+          <h2 id="rituals-title">Vyberte ošetření</h2>
+        </div>
+        <!-- Texty ze zadání salonu (listopad 2026), FAQ a fotky jsou provizorní. -->
+        <article class="rit is-open" id="glutagen">
+          <h3 class="rit__head">
+            <button type="button" class="rit__toggle" aria-expanded="true" aria-controls="glutagen-panel">
+              <span class="rit__num">01</span>
+              <span class="rit__title"><span class="rit__name">Peptaxel + Glutagen</span><span class="rit__line">Regenerace a redukce pigmentových skvrn.</span></span>
+              <span class="rit__meta">5&nbsp;700&nbsp;Kč</span>
+              <span class="rit__plus" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="rit__panel" id="glutagen-panel" role="region" aria-label="Peptaxel + Glutagen">
+            <div class="rit__inner">
+              <img class="rit__img" src="assets/plet.webp" alt="Ošetření pleti" style="object-position: 50% 40%" loading="lazy">
+              <div class="rit__body">
+                <p class="rit__text">IDENEL PEPTAXEL využívá patentovanou technologii ALTUM®: mikrospikule s&nbsp;chemicky navázanými peptidy, které dopraví účinné látky přes kožní bariéru a&nbsp;podpoří tvorbu kolagenu a&nbsp;elastinu. Glutagen Skin Booster k&nbsp;tomu přidává PDRN, glutathion, kyselinu tranexamovou a&nbsp;niacinamid.</p>
+                <h4>Účinky</h4>
+                <ul class="rit__list"><li>Regenerace a&nbsp;obnova pokožky</li><li>Redukce hyperpigmentací, sjednocení tónu</li><li>Zmírnění stop po akné</li><li>Pevnější a&nbsp;pružnější pleť</li><li>Antioxidační ochrana</li></ul>
+                <p class="rit__fit"><b>Vhodné pro:</b> pigmentové skvrny, fotostárnutí, stopy po akné, nerovnou strukturu a&nbsp;ztrátu pružnosti.</p>
+                
+                <div class="rit__buy">
+                  <p class="rit__price"><span data-price>5 700 Kč</span> <small>jedno ošetření</small></p>
+                  <a class="btn btn--gold" href="index.html#kontakt">Rezervovat</a>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="rit" id="jalu">
+          <h3 class="rit__head">
+            <button type="button" class="rit__toggle" aria-expanded="false" aria-controls="jalu-panel">
+              <span class="rit__num">02</span>
+              <span class="rit__title"><span class="rit__name">Peptaxel + Meso Queen Jalu</span><span class="rit__line">Hydratace, vrásky a pevnost pleti.</span></span>
+              <span class="rit__meta">4&nbsp;800&nbsp;Kč</span>
+              <span class="rit__plus" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="rit__panel" id="jalu-panel" role="region" aria-label="Peptaxel + Meso Queen Jalu" hidden>
+            <div class="rit__inner">
+              <img class="rit__img" src="assets/police.webp" alt="Kosmetika v salonu Prestige" style="object-position: 72% 50%" loading="lazy">
+              <div class="rit__body">
+                <span class="tag tag--olive">Nejdostupnější</span><p class="rit__text">IDENEL PEPTAXEL využívá patentovanou technologii ALTUM®: mikrospikule s&nbsp;chemicky navázanými peptidy, které dopraví účinné látky přes kožní bariéru a&nbsp;podpoří tvorbu kolagenu a&nbsp;elastinu. Meso Queen Jalu Booster k&nbsp;tomu dodává intenzivní hydrataci.</p>
+                <h4>Účinky</h4>
+                <ul class="rit__list"><li>Hydratace a&nbsp;hebkost</li><li>Redukce jemných i&nbsp;hlubších vrásek</li><li>Zpevnění a&nbsp;pružnost pleti</li><li>Zjemnění pórů a&nbsp;nerovností po akné</li><li>Rozjasnění a&nbsp;sjednocení tónu</li></ul>
+                <p class="rit__fit"><b>Vhodné pro:</b> stárnoucí, dehydrovanou a&nbsp;unavenou pleť, ztrátu pevnosti a&nbsp;pigmentové nerovnosti.</p>
+                
+                <div class="rit__buy">
+                  <p class="rit__price"><span data-price>4 800 Kč</span> <small>jedno ošetření</small></p>
+                  <a class="btn btn--gold" href="index.html#kontakt">Rezervovat</a>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="rit" id="exo19">
+          <h3 class="rit__head">
+            <button type="button" class="rit__toggle" aria-expanded="false" aria-controls="exo19-panel">
+              <span class="rit__num">03</span>
+              <span class="rit__title"><span class="rit__name">Peptaxel + Richesse EXO19</span><span class="rit__line">Exozomy pro regeneraci a problematickou pleť.</span></span>
+              <span class="rit__meta">6&nbsp;900&nbsp;Kč</span>
+              <span class="rit__plus" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="rit__panel" id="exo19-panel" role="region" aria-label="Peptaxel + Richesse EXO19" hidden>
+            <div class="rit__inner">
+              <img class="rit__img" src="assets/video/plet-poster.webp" alt="Ošetření pleti" style="object-position: 50% 35%" loading="lazy">
+              <div class="rit__body">
+                <p class="rit__text">IDENEL PEPTAXEL využívá patentovanou technologii ALTUM®: mikrospikule s&nbsp;chemicky navázanými peptidy, které dopraví účinné látky přes kožní bariéru a&nbsp;podpoří tvorbu kolagenu a&nbsp;elastinu. RICHESSE™ EXO19 jsou exozomy třetí generace (technologie DLC) s&nbsp;komplexem 19 aktivních složek pro buněčnou regeneraci a&nbsp;obnovu kožní bariéry.</p>
+                <h4>Účinky</h4>
+                <ul class="rit__list"><li>Buněčná regenerace a&nbsp;obnova kožní bariéry</li><li>Redukce vrásek, zpevnění pleti</li><li>Péče o&nbsp;pleť se sklonem k&nbsp;akné, zjemnění jizviček</li><li>Zklidnění začervenání</li><li>Redukce pigmentových skvrn a&nbsp;pórů</li></ul>
+                <p class="rit__fit"><b>Vhodné pro:</b> projevy stárnutí, akné a&nbsp;jeho následky, citlivou pleť se sklonem k&nbsp;začervenání a&nbsp;pigmentové skvrny.</p>
+                
+                <div class="rit__buy">
+                  <p class="rit__price"><span data-price>6 900 Kč</span> <small>jedno ošetření</small></p>
+                  <a class="btn btn--gold" href="index.html#kontakt">Rezervovat</a>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="rit" id="collaone">
+          <h3 class="rit__head">
+            <button type="button" class="rit__toggle" aria-expanded="false" aria-controls="collaone-panel">
+              <span class="rit__num">04</span>
+              <span class="rit__title"><span class="rit__name">Peptaxel + Colla’One</span><span class="rit__line">Veganský kolagen pro zpevnění a lifting.</span></span>
+              <span class="rit__meta">6&nbsp;900&nbsp;Kč</span>
+              <span class="rit__plus" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="rit__panel" id="collaone-panel" role="region" aria-label="Peptaxel + Colla’One" hidden>
+            <div class="rit__inner">
+              <img class="rit__img" src="assets/detail.webp" alt="Klidný kout salonu" style="object-position: 50% 60%" loading="lazy">
+              <div class="rit__body">
+                <p class="rit__text">IDENEL PEPTAXEL využívá patentovanou technologii ALTUM®: mikrospikule s&nbsp;chemicky navázanými peptidy, které dopraví účinné látky přes kožní bariéru a&nbsp;podpoří tvorbu kolagenu a&nbsp;elastinu. COLLA’ONE je veganský kolagen čtvrté generace z&nbsp;houby Tremella fuciformis (pod 400&nbsp;Da) s&nbsp;kyselinou hyaluronovou, vitaminem C a&nbsp;prolinem.</p>
+                <h4>Účinky</h4>
+                <ul class="rit__list"><li>Podpora tvorby kolagenu a&nbsp;elastinu</li><li>Redukce vrásek, liftingový efekt</li><li>Zpevnění a&nbsp;pružnost pleti</li><li>Hydratace a&nbsp;plnější pleť</li><li>Antioxidační ochrana</li></ul>
+                <p class="rit__fit"><b>Vhodné pro:</b> ztrátu pevnosti, výraznější vrásky, dehydrataci a&nbsp;fotostárnutí. Také jako prevence.</p>
+                
+                <div class="rit__buy">
+                  <p class="rit__price"><span data-price>6 900 Kč</span> <small>jedno ošetření</small></p>
+                  <a class="btn btn--gold" href="index.html#kontakt">Rezervovat</a>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="cat-faq" aria-labelledby="faq-title">
+      <div class="wrap cat-faq__grid">
+        <h2 id="faq-title">Než přijdete</h2>
+        <div class="cat-faq__list"><details><summary>Které ošetření je pro mě?</summary><p>Pigmentace: Glutagen. Hydratace a&nbsp;první vrásky: Jalu. Akné a&nbsp;citlivá pleť: EXO19. Zpevnění a&nbsp;lifting: Colla’One. Nejste si jistí? Doporučíme na místě po prohlídce pleti.</p></details><details><summary>Kolik ošetření potřebuji?</summary><p>Počet doporučíme podle stavu pleti při první návštěvě.</p></details><details><summary>Jak se připravit?</summary><p>Při rezervaci vám řekneme, na co si před ošetřením dát pozor.</p></details></div>
+      </div>
+    </section>
+
+    <section class="cat-cta">
+      <div class="wrap cat-cta__inner">
+        <p>Termín rádi domluvíme i&nbsp;po telefonu.</p>
+        <a class="cat-cta__tel" href="tel:+420799022333">+420&nbsp;799&nbsp;022&nbsp;333</a>
+        <a class="btn btn--dark" href="index.html#kontakt">Rezervovat</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <span class="brand__word brand__word--light">PRESTIGE</span>
+      <span class="site-footer__links">
+        <a href="index.html#sluzby">Prestige MEN</a>
+        <a href="https://www.instagram.com/salonprestigebeautycz" rel="noopener">Instagram</a>
+        <span>© 2026</span>
+      </span>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
