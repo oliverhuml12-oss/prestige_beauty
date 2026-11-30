@@ -48,7 +48,7 @@
     <section class="hero" aria-roledescription="carousel" aria-label="Naše služby">
       <div class="hero__slides">
         <article class="slide is-active" id="slide-headspa" role="tabpanel" aria-labelledby="tab-headspa">
-          <picture><source media="(max-width: 900px)" srcset="assets/video/headspa-poster.webp"><img src="assets/headspa.webp" alt="Japonské HeadSpa v salonu Prestige" style="object-position: 40% 40%" fetchpriority="high"></picture>
+          <picture><source media="(max-width: 900px)" srcset="assets/video/headspa-poster.webp"><img src="assets/police.webp" alt="Police s kosmetikou a sochou Buddhy v salonu Prestige" style="object-position: 62% 40%" fetchpriority="high"></picture>
           <video class="slide__video" data-src="assets/video/headspa.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
           <div class="slide__shade"></div>
           <div class="wrap slide__body">
@@ -101,8 +101,19 @@
         <img class="services__spark" src="assets/icons/jiskry.png" alt="" width="294" height="360">
         <div class="services__intro">
           <div class="services__head">
-            <h2 id="sluzby-title">Hlava. Pleť. Tělo.</h2>
-            <p>Kosmetický salon na Žižkově, kde se postaráme o&nbsp;celé vás.</p>
+            <h2 id="sluzby-title">Kosmetický salon na&nbsp;Žižkově</h2>
+            <p>HeadSpa, péče o&nbsp;pleť i&nbsp;tělo v&nbsp;malém salonu kousek pod Vítkovem.</p>
+            <div class="perks">
+              <p class="perks__text">Výhodné nabídky u&nbsp;partnerských podniků</p>
+              <!-- Ukázková loga partnerů (kromě Form Factory vymyšlená): před spuštěním nahradit skutečnými. -->
+              <ul class="perks__logos" aria-label="Partneři">
+              <li class="pl pl--ff" aria-label="Form Factory"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="4" width="4" height="4" fill="currentColor"/></svg><span>FORM<br>FACTORY</span></li>
+              <li class="pl pl--lino" aria-label="Atelier Lino"><small>atelier</small>lino</li>
+              <li class="pl pl--koren" aria-label="Bistro Kořen"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M6 13V5M6 7C6 3.5 8.5 1.5 11 1.5 11 4.5 9 7 6 7ZM6 9C6 6.5 4 5 1.5 5 1.5 7.5 3.5 9 6 9Z" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>KOŘEN</li>
+              <li class="pl pl--ohm" aria-label="Ohm Studio"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="7" cy="7" r="1.6" fill="currentColor"/></svg>ohm studio</li>
+              </ul>
+              <a class="perks__btn" href="#partneri">Partneři <span aria-hidden="true">→</span></a>
+            </div>
           </div>
           <aside class="guide" aria-labelledby="guide-title">
             <img class="guide__icon" src="assets/icons/pred-po.png" alt="" width="360" height="237" loading="lazy">
@@ -154,6 +165,22 @@
             <figure class="review"><div class="stars" role="img" aria-label="Hodnocení 5 z 5">★★★★★</div><blockquote>Přístrojové ošetření pleti bez bolesti a&nbsp;s&nbsp;viditelným výsledkem. Děkuji!</blockquote><figcaption><span class="avatar" aria-hidden="true">S</span><span><b>Simona R.</b><span>Péče o&nbsp;pleť</span></span></figcaption></figure>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="partners" id="partneri" aria-labelledby="partneri-title">
+      <div class="wrap">
+        <div class="partners__head">
+          <h2 id="partneri-title">Partneři</h2>
+          <p>S&nbsp;podniky z&nbsp;okolí si navzájem posíláme klienty. Vy díky tomu máte výhodnější ceny u&nbsp;nás i&nbsp;u&nbsp;nich.</p>
+        </div>
+        <!-- Ukázkové nabídky: před spuštěním nahradit skutečnými podmínkami partnerů. -->
+        <ul class="partners__list">
+          <li><span class="pl pl--ff"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="4" width="4" height="4" fill="currentColor"/></svg><span>FORM<br>FACTORY</span></span><p><b>Fitness</b>Členové mají 10&nbsp;% slevu na tělo a&nbsp;regeneraci.</p></li>
+          <li><span class="pl pl--lino"><small>atelier</small>lino</span><p><b>Kadeřnictví</b>K&nbsp;HeadSpa střih se slevou 15&nbsp;%.</p></li>
+          <li><span class="pl pl--koren"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M6 13V5M6 7C6 3.5 8.5 1.5 11 1.5 11 4.5 9 7 6 7ZM6 9C6 6.5 4 5 1.5 5 1.5 7.5 3.5 9 6 9Z" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>KOŘEN</span><p><b>Bistro</b>S&nbsp;poukazem od nás káva a&nbsp;dezert zdarma.</p></li>
+          <li><span class="pl pl--ohm"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="7" cy="7" r="1.6" fill="currentColor"/></svg>ohm studio</span><p><b>Jóga</b>První lekce zdarma pro naše klienty.</p></li>
+        </ul>
       </div>
     </section>
 
