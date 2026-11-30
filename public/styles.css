@@ -102,6 +102,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--taupe-deep); ou
 .brand img { height: 30px; width: auto; }
 .brand__word { font-family: var(--serif); font-weight: 500; font-size: 22px; letter-spacing: .2em; }
 .brand__word--light { font-size: 17px; }
+/* "Beauty Salon" under the wordmark, letter-spaced to the same width as PRESTIGE.
+   The trailing letter-spacing of the last letter is cancelled with a negative margin on both lines. */
+.brand__text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1; }
+.brand__text .brand__word { line-height: 1; margin-right: -.2em; }
+.brand__sub { margin-top: 5px; font: 500 10px/1 var(--sans); text-transform: uppercase; letter-spacing: var(--sub-ls, 6.26px); margin-right: calc(-1 * var(--sub-ls, 6.26px)); color: var(--ink-soft); white-space: nowrap; }
 .site-nav { margin-left: auto; display: flex; gap: 36px; }
 .site-nav a { text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 1px; }
 .site-nav a:hover { text-decoration: underline; text-decoration-color: var(--taupe); }
