@@ -106,3 +106,45 @@
   }
 })();
 
+
+// Category page: rituals open and close; the option pills set the price.
+(function () {
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.rit'));
+  if (!rows.length) return;
+  function setOpen(row, open) {
+    var btn = row.querySelector('.rit__toggle');
+    row.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    row.querySelector('.rit__panel').hidden = !open;
+  }
+  rows.forEach(function (row) {
+    row.querySelector('.rit__toggle').addEventListener('click', function () {
+      setOpen(row, !row.classList.contains('is-open'));
+    });
+    var pick = row.querySelector('.rit__pick');
+    var out = row.querySelector('[data-price]');
+    if (!pick || !out) return;
+    var prices = JSON.parse(pick.getAttribute('data-prices'));
+    function update() {
+      var key = Array.prototype.map.call(pick.querySelectorAll('.seg'), function (g) {
+        return g.querySelector('[aria-pressed="true"]').getAttribute('data-value');
+      }).join('-');
+      if (prices[key] != null) out.textContent = prices[key].toLocaleString('cs-CZ') + '\u00a0Kč';
+    }
+    pick.addEventListener('click', function (e) {
+      var opt = e.target.closest('.seg__opt');
+      if (!opt) return;
+      opt.parentNode.querySelectorAll('.seg__opt').forEach(function (o) { o.setAttribute('aria-pressed', o === opt ? 'true' : 'false'); });
+      update();
+    });
+  });
+  // In-page links (e.g. "HeadSpa pro dva") open the target ritual.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var row = document.getElementById(a.getAttribute('href').slice(1));
+    if (row && row.classList.contains('rit')) setOpen(row, true);
+  });
+  var fromHash = location.hash && document.getElementById(location.hash.slice(1));
+  if (fromHash && fromHash.classList.contains('rit')) setOpen(fromHash, true);
+})();
