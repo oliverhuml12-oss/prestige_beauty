@@ -16,7 +16,7 @@
   --wide: "Archivo", sans-serif;
   --ease: cubic-bezier(.16, 1, .3, 1);
   --gold: #C9A46E;
-  /* Highlight: olive, for small accents only (tags, stars, numbers, list marks, small labels). Never big areas or filled buttons. */
+  /* Highlight: olive. Small accents (tags, stars, numbers, prices, list marks, labels) and secondary buttons. Never big areas. */
   --olive: #6B7146;
   --olive-tint: #EEEFE2;
   --header-h: 81px; /* 80px bar + 1px border */
@@ -68,6 +68,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--taupe-deep); ou
 }
 .btn:active { transform: translateY(1px); }
 .btn--dark { background: var(--ink-soft); color: var(--white); }
+/* Olive button: secondary CTAs (reserve inside a treatment, contact strips). Gold stays for the header and hero. */
+.btn--olive { background: var(--olive); color: var(--white); }
+.btn--olive:hover { background: #565B37; color: var(--white); }
 .btn--light { background: var(--white); color: var(--ink); }
 .btn:hover { background: var(--taupe); color: var(--ink); }
 /* Gold fill framed by a thin lighter-gold edge; hover fades to the brand brown inside the same edge.
@@ -162,10 +165,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--taupe-deep); ou
 @media (min-width: 1201px) and (max-width: 1379px) { .perks__logos li:nth-child(4) { display: none; } }
 .perks__btn {
   flex: none; margin-left: auto; text-decoration: none; font-size: 14px; font-weight: 500; white-space: nowrap;
-  padding: 8px 14px; border: 1px solid var(--taupe-light); border-radius: 4px; color: var(--ink);
+  padding: 8px 14px; border: 1px solid var(--olive); border-radius: 4px; color: var(--olive);
   transition: background .2s, border-color .2s;
 }
-.perks__btn:hover { background: var(--white); border-color: var(--olive); color: var(--olive); }
+.perks__btn:hover { background: var(--olive); border-color: var(--olive); color: var(--white); }
 
 /* Partner marks: placeholder wordmarks, one colour. */
 .pl { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; line-height: 1; }
@@ -215,10 +218,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--taupe-deep); ou
 .cat__text { margin-top: 14px; display: grid; grid-template-columns: 52px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 14px; align-items: center; }
 .cat__icon { grid-row: span 2; width: 52px; height: 52px; object-fit: contain; }
 .cat__name { font-family: var(--proc); font-weight: 400; font-size: 34px; line-height: 1.1; color: var(--ink); }
-.cat__price { font-size: 15px; color: var(--taupe-deep); font-variant-numeric: tabular-nums; }
+.cat__price { font-size: 15px; color: var(--olive); font-variant-numeric: tabular-nums; }
 
 /* Reviews */
-.reviews { background: var(--white); padding: 112px 0 0; }
+.reviews { background: var(--white); padding: 88px 0 0; }
 .reviews__fade { position: relative; max-height: 720px; overflow: hidden; }
 .reviews__fade::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 300px; background: linear-gradient(180deg, rgba(255,255,255,0) 0%, var(--white) 85%); pointer-events: none; }
 .reviews__wall { column-count: 3; column-gap: 20px; }
@@ -265,7 +268,8 @@ section[id] { scroll-margin-top: 80px; }
   .slide__body { bottom: 88px; }
   .hero__tabs { gap: 18px; }
   .hero.is-auto .hero__tab.is-running::after { animation-duration: 5s; }
-  .services, .reviews { padding-top: 72px; }
+  .services { padding-top: 72px; }
+  .reviews { padding-top: 56px; }
   .services { padding-bottom: 80px; }
   .services__intro { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-bottom: 32px; }
   .services__head h2 { font-size: 32px; }
@@ -312,7 +316,7 @@ section[id] { scroll-margin-top: 80px; }
 .cat-intro__img { width: 100%; height: 520px; object-fit: cover; border-radius: 200px 200px 6px 6px; }
 
 /* Rituals: an index-style list; each row opens into photo + details + options. */
-.rituals { padding: 88px 0 96px; }
+.rituals { padding: 56px 0 96px; }
 .rituals__head { display: flex; justify-content: space-between; align-items: baseline; gap: 32px; margin-bottom: 28px; }
 .rituals__head h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 46px; line-height: 1.05; }
 .rituals__head p { margin: 0; font-size: 15px; color: var(--muted); }
@@ -327,12 +331,13 @@ section[id] { scroll-margin-top: 80px; }
 .rit__title { display: flex; flex-direction: column; gap: 4px; }
 .rit__name { font-family: var(--proc); font-weight: 400; font-size: 46px; line-height: 1.05; transition: color .2s; }
 .rit__line { font-size: 15px; color: var(--ink-soft); }
-.rit__meta { font-size: 15px; color: var(--taupe-deep); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rit__meta { font-size: 15px; color: var(--olive); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .rit__plus { position: relative; width: 44px; height: 44px; border: 1px solid var(--taupe-light); border-radius: 50%; transition: background .2s, border-color .2s; }
 .rit__plus::before, .rit__plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 1px; background: var(--ink); transform: translate(-50%, -50%); transition: transform .35s var(--ease); }
 .rit__plus::after { transform: translate(-50%, -50%) rotate(90deg); }
 .rit__toggle[aria-expanded="true"] .rit__plus::after { transform: translate(-50%, -50%) rotate(0deg); }
-.rit__toggle:hover .rit__plus { border-color: var(--taupe); background: var(--cream); }
+.rit__toggle:hover .rit__plus { border-color: var(--olive); background: var(--olive-tint); }
+.rit__toggle[aria-expanded="true"] .rit__plus { border-color: var(--olive); }
 .rit__toggle:hover .rit__name { color: var(--taupe-deep); }
 .rit__inner { display: grid; grid-template-columns: 64px minmax(0, 5fr) minmax(0, 6fr); gap: 24px; padding: 4px 0 40px; }
 .rit__img { grid-column: 2; width: 100%; height: 100%; min-height: 360px; max-height: 460px; object-fit: cover; border-radius: 6px; }
@@ -346,7 +351,7 @@ section[id] { scroll-margin-top: 80px; }
 .seg { display: inline-flex; padding: 3px; border-radius: 99px; background: var(--cream); border: 1px solid var(--linen-line); }
 .seg__opt { border: 0; background: none; font: 500 14px var(--sans); color: var(--ink-soft); padding: 9px 18px; min-height: 40px; border-radius: 99px; cursor: pointer; transition: background .2s, color .2s, box-shadow .2s; }
 .seg__opt:hover { color: var(--ink); }
-.seg__opt[aria-pressed="true"] { background: var(--white); color: var(--ink); box-shadow: 0 2px 8px -4px rgba(46,39,35,.35); }
+.seg__opt[aria-pressed="true"] { background: var(--white); color: var(--olive); box-shadow: 0 2px 8px -4px rgba(46,39,35,.35); }
 .rit__buy { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
 .rit__price { margin: 0; font-family: var(--proc); font-weight: 400; font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; }
 .rit__price small { font-family: var(--sans); font-size: 14px; color: var(--muted); }
@@ -364,7 +369,7 @@ section[id] { scroll-margin-top: 80px; }
 .cat-faq details:last-child { border-bottom: 1px solid var(--linen-line); }
 .cat-faq summary { list-style: none; cursor: pointer; padding: 18px 32px 18px 0; position: relative; font-size: 17px; font-weight: 500; }
 .cat-faq summary::-webkit-details-marker { display: none; }
-.cat-faq summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-family: var(--sans); font-weight: 300; font-size: 22px; color: var(--taupe-deep); }
+.cat-faq summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-family: var(--sans); font-weight: 300; font-size: 22px; color: var(--olive); }
 .cat-faq details[open] summary::after { content: "–"; }
 .cat-faq details p { margin: 0 0 20px; max-width: 40em; color: var(--ink-soft); }
 .cat-cta { padding: 56px 0; }
@@ -381,7 +386,7 @@ section[id] { scroll-margin-top: 80px; }
   .facts { margin-top: 28px; }
   .facts div { padding: 0 12px; }
   .facts dd { font-size: 16px; }
-  .rituals { padding: 56px 0 64px; }
+  .rituals { padding: 32px 0 64px; }
   .rituals__head { flex-direction: column; gap: 8px; }
   .rituals__head h2, .cat-faq h2 { font-size: 36px; }
   .rit__toggle { grid-template-columns: minmax(0, 1fr) 40px; gap: 12px 16px; padding: 22px 0; }
