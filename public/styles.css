@@ -10,11 +10,11 @@
   --sand: #E9DED4;
   --cream: #FBF6F1;
   --white: #FFFFFF;
-  /* Typography: one heading font + one text font. Bodoni Moda only draws the PRESTIGE wordmark (logo). */
-  --serif: "Instrument Serif", Georgia, serif;         /* all headings, names, prices */
-  --proc: var(--serif);
-  --logo: "Bodoni Moda", "Didot", Georgia, serif;      /* wordmark only */
-  --sans: "Manrope", system-ui, sans-serif;            /* all running text */
+  /* Typography: Bodoni Moda (main headings, branding) + Instrument Serif (treatment names, head spa, prices) + Manrope (text). */
+  --serif: "Bodoni Moda", "Didot", Georgia, serif;
+  --proc: "Instrument Serif", Georgia, serif;
+  --logo: var(--serif);
+  --sans: "Manrope", system-ui, sans-serif;
   /* Heading scale: display (page titles) / h2 (sections, treatments) / h3 (cards, prices) / h4 (small headings) */
   --fs-display: clamp(48px, 6vw, 76px);
   --fs-h2: 46px;
@@ -30,7 +30,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 /* Bodoni Moda: at high optical sizes its hairlines vanish on screen, so pin a mid value. */
-.brand__word { }
+.brand__word, .section-head h2, .services__head h2, .partners__head h2, .guide h3, .about__body h2,
+.rituals__head h2, .cat-faq h2, .cat-cta p, .review::before, .tour-intro h1, .tour-offer h2, .tour-pick h2 { font-variation-settings: "opsz" 18; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
