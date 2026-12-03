@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin · Prestige Beauty Salon</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Instrument+Serif&family=Manrope:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="adm-body">
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html" aria-label="Prestige Beauty Salon, web">
+        <img src="assets/logo.png" alt="" width="24" height="30">
+        <span class="brand__text"><span class="brand__word">PRESTIGE</span><span class="brand__sub">Beauty Salon</span></span>
+      </a>
+      <span class="adm-tag">Dárkové poukazy</span>
+      <button class="adm-logout" id="adm-logout" type="button" hidden>Odhlásit</button>
+    </div>
+  </header>
+
+  <main class="adm">
+    <p class="adm-note" id="adm-config" hidden>Supabase zatím není napojený. Doplňte adresu a klíč do <code>config.js</code> (návod v <code>supabase/README.md</code>).</p>
+
+    <form class="adm-login" id="adm-login" hidden>
+      <h1>Přihlášení</h1>
+      <div class="field">
+        <label for="adm-user">Uživatel</label>
+        <input id="adm-user" name="user" type="text" autocomplete="username" autocapitalize="none" required>
+      </div>
+      <div class="field">
+        <label for="adm-pass">Heslo</label>
+        <input id="adm-pass" name="pass" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn btn--gold" type="submit">Přihlásit</button>
+      <p class="field__err" id="adm-login-err" role="alert" hidden></p>
+    </form>
+
+    <section class="adm-list wrap" id="adm-list" hidden>
+      <div class="adm-list__head">
+        <h1>Objednávky poukazů</h1>
+        <input class="adm-search" id="adm-search" type="search" placeholder="Hledat kód, jméno, e-mail, č." aria-label="Hledat">
+        <div class="seg" role="group" aria-label="Filtr">
+          <button type="button" class="seg__opt" data-filter="all" aria-pressed="true">Vše</button>
+          <button type="button" class="seg__opt" data-filter="unpaid" aria-pressed="false">Nezaplacené</button>
+          <button type="button" class="seg__opt" data-filter="paid" aria-pressed="false">Zaplacené</button>
+        </div>
+        <button class="adm-refresh" id="adm-refresh" type="button">Obnovit</button>
+      </div>
+      <p class="field__err" id="adm-list-err" role="alert" hidden></p>
+      <div class="adm-table-wrap">
+        <table class="adm-table">
+          <thead>
+            <tr><th>Objednávka</th><th>Kupující</th><th>Poukaz</th><th class="num">Cena</th><th>Zaplaceno</th><th>Poukaz PDF</th><th>Využito</th><th><span class="sr">Akce</span></th></tr>
+          </thead>
+          <tbody id="adm-rows"></tbody>
+        </table>
+      </div>
+      <p class="adm-empty" id="adm-empty" hidden>Zatím žádné objednávky.</p>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="vendor/supabase-js-2.119.2.js"></script>
+  <script src="admin.js" defer></script>
+</body>
+</html>

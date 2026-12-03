@@ -1,0 +1,276 @@
+// Admin dárkových poukazů: přihlášení přes Supabase Auth, seznam objednávek,
+// zaškrtnutí "zaplaceno" a vygenerování PDF poukazu (pdf-lib, načítá se až při prvním PDF).
+// Data chrání pravidla v databázi (RLS): bez přihlášeného admina nevrátí Supabase nic.
+(function () {
+  var cfg = window.PRESTIGE_CONFIG || {};
+  var $ = function (id) { return document.getElementById(id); };
+
+  if (!cfg.supabaseUrl || !cfg.supabaseKey || !window.supabase) {
+    $('adm-config').hidden = false;
+    return;
+  }
+
+  var sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey);
+  var rows = [];
+  var filter = 'all';
+
+  function kc(n) { return n.toLocaleString('cs-CZ') + ' Kč'; }
+  function date(d) { return new Date(d).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' }); }
+  function dateTime(d) { return new Date(d).toLocaleString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+  function itemText(v) { return v.kind === 'value' ? 'Hodnota ' + kc(v.price) : v.procedure_name; }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text; // vždy textContent: údaje píše veřejnost
+    return e;
+  }
+
+  // ---------- Přihlášení ----------
+  function show(view) {
+    $('adm-login').hidden = view !== 'login';
+    $('adm-list').hidden = view !== 'list';
+    $('adm-logout').hidden = view !== 'list';
+  }
+
+  $('adm-login').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var err = $('adm-login-err');
+    err.hidden = true;
+    var user = $('adm-user').value.trim();
+    var email = user.indexOf('@') > -1 ? user : user + '@' + cfg.adminEmailDomain;
+    sb.auth.signInWithPassword({ email: email, password: $('adm-pass').value }).then(function (res) {
+      if (res.error) {
+        err.textContent = 'Špatné jméno nebo heslo.';
+        err.hidden = false;
+        return;
+      }
+      $('adm-pass').value = '';
+      enter();
+    });
+  });
+
+  $('adm-logout').addEventListener('click', function () {
+    sb.auth.signOut().then(function () { rows = []; $('adm-rows').textContent = ''; show('login'); });
+  });
+
+  function enter() {
+    sb.rpc('is_admin').then(function (res) {
+      if (res.data === true) { show('list'); load(); return; }
+      sb.auth.signOut();
+      show('login');
+      var err = $('adm-login-err');
+      err.textContent = 'Tento účet nemá přístup do administrace.';
+      err.hidden = false;
+    });
+  }
+
+  sb.auth.getSession().then(function (res) {
+    if (res.data && res.data.session) enter(); else show('login');
+  });
+
+  // ---------- Seznam ----------
+  function load() {
+    $('adm-list-err').hidden = true;
+    sb.from('vouchers').select('*').order('created_at', { ascending: false }).then(function (res) {
+      if (res.error) {
+        $('adm-list-err').textContent = 'Objednávky se nepodařilo načíst: ' + res.error.message;
+        $('adm-list-err').hidden = false;
+        return;
+      }
+      rows = res.data;
+      render();
+    });
+  }
+  $('adm-refresh').addEventListener('click', load);
+  $('adm-search').addEventListener('input', function () { render(); });
+
+  document.querySelectorAll('[data-filter]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      filter = b.getAttribute('data-filter');
+      document.querySelectorAll('[data-filter]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      render();
+    });
+  });
+
+  function render() {
+    var tbody = $('adm-rows');
+    tbody.textContent = '';
+    var q = $('adm-search').value.trim().toLowerCase();
+    var list = rows.filter(function (v) {
+      if (filter !== 'all' && (filter === 'paid') !== v.paid) return false;
+      if (!q) return true;
+      return [v.code, v.buyer_name, v.buyer_email, v.buyer_phone, String(v.order_no)].some(function (x) {
+        return x && x.toLowerCase().indexOf(q) > -1;
+      });
+    });
+    $('adm-empty').hidden = list.length > 0;
+    list.forEach(function (v) {
+      var tr = el('tr');
+      if (v.paid) tr.className = 'is-paid';
+      if (v.redeemed_at) tr.className += ' is-used';
+
+      var c1 = el('td');
+      c1.setAttribute('data-label', 'Objednávka');
+      c1.appendChild(el('b', null, 'č. ' + v.order_no));
+      c1.appendChild(el('span', 'adm-sub', dateTime(v.created_at)));
+
+      var c2 = el('td');
+      c2.setAttribute('data-label', 'Kupující');
+      c2.appendChild(el('b', null, v.buyer_name));
+      var mail = el('a', 'adm-sub', v.buyer_email);
+      mail.href = 'mailto:' + encodeURIComponent(v.buyer_email) + '?subject=' +
+        encodeURIComponent('Dárkový poukaz, objednávka č. ' + v.order_no);
+      c2.appendChild(mail);
+      if (v.buyer_phone) {
+        var tel = el('a', 'adm-sub', v.buyer_phone);
+        tel.href = 'tel:' + v.buyer_phone.replace(/[^0-9+]/g, '');
+        c2.appendChild(tel);
+      }
+
+      var c3 = el('td', null, itemText(v));
+      c3.setAttribute('data-label', 'Poukaz');
+
+      var c4 = el('td', 'num', kc(v.price));
+      c4.setAttribute('data-label', 'Cena');
+
+      var c5 = el('td');
+      c5.setAttribute('data-label', 'Zaplaceno');
+      var lab = el('label', 'adm-check');
+      var cb = el('input');
+      cb.type = 'checkbox';
+      cb.checked = v.paid;
+      cb.addEventListener('change', function () { setPaid(v, cb); });
+      if (v.redeemed_at) cb.disabled = true; // využitý poukaz už neodznačovat
+      lab.appendChild(cb);
+      lab.appendChild(el('span', null, v.paid && v.paid_at ? date(v.paid_at) : 'Ne'));
+      c5.appendChild(lab);
+
+      var c6 = el('td');
+      c6.setAttribute('data-label', 'Poukaz PDF');
+      var pdf = el('button', 'adm-btn', 'Stáhnout PDF');
+      pdf.type = 'button';
+      pdf.disabled = !v.paid;
+      if (!v.paid) pdf.title = 'Nejdřív označte jako zaplacené';
+      pdf.addEventListener('click', function () { downloadPdf(v, pdf); });
+      c6.appendChild(pdf);
+      if (v.valid_until) c6.appendChild(el('span', 'adm-sub', v.code + ' · platí do ' + date(v.valid_until)));
+
+      // Uplatnění v salonu: jde až u vystaveného poukazu.
+      var cU = el('td');
+      cU.setAttribute('data-label', 'Využito');
+      if (v.valid_until) {
+        var ul = el('label', 'adm-check');
+        var ub = el('input');
+        ub.type = 'checkbox';
+        ub.checked = !!v.redeemed_at;
+        ub.addEventListener('change', function () {
+          save(v, ub, { redeemed_at: ub.checked ? new Date().toISOString() : null });
+        });
+        ul.appendChild(ub);
+        ul.appendChild(el('span', null, v.redeemed_at ? date(v.redeemed_at) : 'Ne'));
+        cU.appendChild(ul);
+      } else {
+        cU.appendChild(el('span', 'adm-sub', '–'));
+      }
+
+      var c7 = el('td', 'adm-del');
+      var del = el('button', 'adm-link', 'Smazat');
+      del.type = 'button';
+      del.addEventListener('click', function () { remove(v); });
+      c7.appendChild(del);
+
+      // Obsah buňky do jednoho bloku, aby na mobilu (karta s popiskem vlevo) zůstal pohromadě.
+      [c1, c2, c3, c4, c5, c6, cU].forEach(function (c) {
+        var box = el('div');
+        while (c.firstChild) box.appendChild(c.firstChild);
+        c.appendChild(box);
+      });
+      [c1, c2, c3, c4, c5, c6, cU, c7].forEach(function (c) { tr.appendChild(c); });
+      tbody.appendChild(tr);
+    });
+  }
+
+  function setPaid(v, cb) {
+    save(v, cb, { paid: cb.checked, paid_at: cb.checked ? new Date().toISOString() : null });
+  }
+
+  function save(v, cb, patch) {
+    cb.disabled = true;
+    sb.from('vouchers').update(patch).eq('id', v.id).select().then(function (res) {
+      cb.disabled = false;
+      if (res.error || !res.data.length) {
+        cb.checked = !cb.checked;
+        alert('Nepodařilo se uložit. Zkuste stránku obnovit.');
+        return;
+      }
+      Object.assign(v, res.data[0]);
+      render();
+    });
+  }
+
+  function remove(v) {
+    if (!confirm('Smazat objednávku č. ' + v.order_no + ' (' + v.buyer_name + ')? Nejde to vrátit.')) return;
+    sb.from('vouchers').delete().eq('id', v.id).then(function (res) {
+      if (res.error) { alert('Nepodařilo se smazat: ' + res.error.message); return; }
+      rows = rows.filter(function (x) { return x.id !== v.id; });
+      render();
+    });
+  }
+
+  // ---------- PDF poukaz ----------
+  function loadScript(src) {
+    return new Promise(function (ok, fail) {
+      var s = document.createElement('script');
+      s.src = src; s.onload = ok; s.onerror = fail;
+      document.head.appendChild(s);
+    });
+  }
+  var libs;
+  function pdfLibs() {
+    if (!libs) {
+      libs = Promise.all([loadScript('vendor/pdf-lib-1.17.1.min.js'), loadScript('vendor/fontkit-1.1.1.umd.min.js'), loadScript('voucher-pdf.js')]).then(function () {
+        var get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.arrayBuffer(); }); };
+        return Promise.all([
+          get('assets/fonts/BodoniModa-500.ttf'), get('assets/fonts/InstrumentSerif-Regular.ttf'),
+          get('assets/fonts/Manrope-400.ttf'), get('assets/fonts/Manrope-600.ttf'), get('assets/logo.png')
+        ]);
+      });
+      libs.catch(function () { libs = null; });
+    }
+    return libs;
+  }
+
+  // Platnost se nastaví při prvním stažení PDF a pak už se nemění.
+  function ensureIssued(v) {
+    if (v.valid_until) return Promise.resolve(v);
+    var now = new Date();
+    var until = new Date(now.getFullYear(), now.getMonth() + (cfg.voucherValidMonths || 6), now.getDate());
+    var iso = until.getFullYear() + '-' + String(until.getMonth() + 1).padStart(2, '0') + '-' + String(until.getDate()).padStart(2, '0');
+    return sb.from('vouchers').update({ issued_at: now.toISOString(), valid_until: iso }).eq('id', v.id).select().then(function (res) {
+      if (res.error || !res.data.length) throw new Error('save');
+      return Object.assign(v, res.data[0]);
+    });
+  }
+
+  function downloadPdf(v, btn) {
+    btn.disabled = true;
+    btn.textContent = 'Připravuji…';
+    Promise.all([pdfLibs(), ensureIssued(v)])
+      .then(function (r) { return window.PrestigeVoucherPdf(window.PDFLib, window.fontkit, r[0], v); })
+      .then(function (bytes) {
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+        a.download = 'poukaz-' + v.code + '.pdf';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+        render();
+      })
+      .catch(function (e) {
+        console.error(e);
+        alert('PDF se nepodařilo vytvořit. Zkuste to znovu.');
+        btn.disabled = false;
+        btn.textContent = 'Stáhnout PDF';
+      });
+  }
+})();
