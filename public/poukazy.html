@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // iPhone Safari "Úplná verze stránky" only swaps the user agent to a Mac one and keeps the
+    // mobile viewport, so the phone layout stayed. Detect that (Mac UA + touch + phone-sized
+    // screen) and give the page a desktop-width viewport instead.
+    (function () {
+      if (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 0 &&
+          Math.min(screen.width, screen.height) < 600) {
+        document.querySelector('meta[name="viewport"]').setAttribute('content', 'width=1280');
+      }
+    })();
+  </script>
+  <title>Dárkové poukazy · Prestige Beauty Salon Praha</title>
+  <meta name="description" content="Dárkový poukaz na libovolnou částku nebo na konkrétní ošetření. Beauty salon Prestige, Husitská 106/1, Praha 3.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Instrument+Serif&family=Manrope:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#obsah">Přeskočit na obsah</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html" aria-label="Prestige Beauty Salon, úvod">
+        <img src="assets/logo.png" alt="" width="24" height="30">
+        <span class="brand__text"><span class="brand__word">PRESTIGE</span><span class="brand__sub">Beauty Salon</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Hlavní navigace">
+        <a href="headspa.html">Head spa</a>
+        <a href="plet.html">Péče o pleť</a>
+        <a href="telo.html">Péče o tělo</a>
+        <a href="poukazy.html" aria-current="page">Dárkové poukazy</a>
+        <a href="pruvodce.html">Salon</a>
+      </nav>
+      <a class="btn btn--gold" href="index.html#sluzby">Rezervovat</a>
+    </div>
+  </header>
+
+  <main id="obsah" class="page-voucher">
+    <section class="tour-intro vo-intro" aria-labelledby="vo-title">
+      <div class="wrap tour-intro__head">
+        <div>
+          <nav class="crumbs" aria-label="Drobečková navigace"><a href="index.html">Úvod</a><span aria-hidden="true">/</span><span aria-current="page">Dárkové poukazy</span></nav>
+          <h1 id="vo-title">Dárkové poukazy</h1>
+        </div>
+        <p>Poukaz na libovolnou částku nebo na konkrétní ošetření. Po zaplacení převodem vám ho pošleme e-mailem v&nbsp;PDF.</p>
+      </div>
+    </section>
+
+    <section class="vo" aria-label="Objednávka poukazu">
+      <form class="wrap vo__grid" id="vo-form" novalidate>
+        <div class="vo__fields">
+          <fieldset class="vo__step">
+            <legend><span class="vo__num">01</span>Co chcete darovat</legend>
+            <div class="seg" role="group" aria-label="Typ poukazu">
+              <button type="button" class="seg__opt" data-kind="value" aria-pressed="true">Částku</button>
+              <button type="button" class="seg__opt" data-kind="procedure" aria-pressed="false">Ošetření</button>
+            </div>
+
+            <div class="vo__pane" data-pane="value">
+              <div class="chips" role="radiogroup" aria-label="Hodnota poukazu">
+                <label class="chip"><input type="radio" name="amount" value="1000">1&nbsp;000&nbsp;Kč</label>
+                <label class="chip"><input type="radio" name="amount" value="2000">2&nbsp;000&nbsp;Kč</label>
+                <label class="chip"><input type="radio" name="amount" value="3000" checked>3&nbsp;000&nbsp;Kč</label>
+                <label class="chip"><input type="radio" name="amount" value="5000">5&nbsp;000&nbsp;Kč</label>
+                <label class="chip"><input type="radio" name="amount" value="10000">10&nbsp;000&nbsp;Kč</label>
+                <label class="chip"><input type="radio" name="amount" value="20000">20&nbsp;000&nbsp;Kč</label>
+                <label class="chip"><input type="radio" name="amount" value="custom">Jiná částka</label>
+              </div>
+              <div class="field vo__custom" hidden>
+                <label for="vo-custom">Částka v&nbsp;Kč (500 až 50&nbsp;000)</label>
+                <input id="vo-custom" name="custom" type="number" inputmode="numeric" min="500" max="50000" step="100" placeholder="např. 2 500">
+                <p class="field__err" id="vo-custom-err" hidden>Zadejte částku od 500 do 50&nbsp;000&nbsp;Kč.</p>
+              </div>
+            </div>
+
+            <div class="vo__pane" data-pane="procedure" hidden>
+              <div class="field">
+                <label for="vo-proc">Ošetření</label>
+                <select id="vo-proc" name="procedure"></select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="vo__step">
+            <legend><span class="vo__num">02</span>Vaše údaje</legend>
+            <div class="vo__row">
+              <div class="field vo__wide">
+                <label for="vo-name">Jméno a&nbsp;příjmení</label>
+                <input id="vo-name" name="name" type="text" autocomplete="name" maxlength="120" required>
+                <p class="field__err" hidden>Vyplňte jméno.</p>
+              </div>
+              <div class="field">
+                <label for="vo-email">E-mail</label>
+                <input id="vo-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+                <p class="field__err" hidden>Zadejte platný e-mail.</p>
+              </div>
+              <div class="field">
+                <label for="vo-phone">Telefon <span class="field__opt">nepovinné</span></label>
+                <input id="vo-phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
+                <p class="field__err" hidden>Telefon může obsahovat jen čísla, mezery a&nbsp;+.</p>
+              </div>
+            </div>
+            <!-- Past na roboty: lidé pole nevidí. -->
+            <div class="vo__hp" aria-hidden="true"><label>Web <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          </fieldset>
+        </div>
+
+        <aside class="vo__sum" aria-live="polite">
+          <p class="vo__label">Dárkový poukaz</p>
+          <p class="vo__item" id="vo-item">Hodnota 3&nbsp;000&nbsp;Kč</p>
+          <p class="vo__price"><span id="vo-price">3&nbsp;000&nbsp;Kč</span></p>
+          <button class="btn btn--gold vo__submit" type="submit">Objednat poukaz</button>
+          <p class="vo__error" id="vo-error" role="alert" hidden></p>
+          <ul class="vo__how">
+            <li>Platební údaje vám pošleme e-mailem.</li>
+            <li>Po zaplacení dostanete poukaz v&nbsp;PDF k&nbsp;vytištění.</li>
+            <li>Údaje použijeme jen k&nbsp;vyřízení objednávky.</li>
+          </ul>
+        </aside>
+      </form>
+
+      <div class="wrap vo__done" id="vo-done" hidden tabindex="-1">
+        <p class="vo__label">Objednávka přijata</p>
+        <h2>Děkujeme, objednávka č.&nbsp;<span data-done="no"></span></h2>
+        <p><span data-done="summary"></span>. Platební údaje vám pošleme na <b data-done="email"></b>. Číslo objednávky použijte jako variabilní symbol.</p>
+        <p>Dotazy na <a href="tel:+420799022333">+420&nbsp;799&nbsp;022&nbsp;333</a> nebo <a href="mailto:info@prestigebeautysalon.cz">info@prestigebeautysalon.cz</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <span class="brand__word brand__word--light">PRESTIGE</span>
+      <span class="site-footer__links">
+        <a href="index.html#sluzby">Prestige MEN</a>
+        <a href="https://www.instagram.com/salonprestigebeautycz" rel="noopener">Instagram</a>
+        <span>© 2026</span>
+      </span>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="voucher.js" defer></script>
+</body>
+</html>
