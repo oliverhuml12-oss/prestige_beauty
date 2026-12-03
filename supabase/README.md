@@ -14,18 +14,16 @@ Project Settings → API (nebo tlačítko **Connect**) → zkopírovat:
 Tyto dva údaje jsou veřejné, to je v pořádku. **Klíč `service_role` / `secret` nikdy do webu nedávejte.**
 
 ## 3. Admin účet
-1. Authentication → Users → **Add user → Create new user**
-   - e-mail: `admin@prestigebeautysalon.cz` (do přihlášení pak stačí psát jen `admin`, doménu doplní `config.js`)
-   - heslo: silné, aspoň 12 znaků. Supabase krátká hesla jako `admin` ani nepřijme (minimum je 6 znaků).
-   - zaškrtnout **Auto Confirm User**
-2. SQL Editor:
-   ```sql
-   insert into public.admins (user_id)
-   select id from auth.users where email = 'admin@prestigebeautysalon.cz';
-   ```
-3. Authentication → Sign In / Providers → vypnout **Allow new users to sign up**. (I kdyby zůstalo zapnuté, cizí účet data neuvidí, ale není důvod registrace nechávat otevřené.)
+**Test (admin / admin):** SQL Editor → vložit `admin-user.sql` → Run. Založí uživatele `admin@prestigebeautysalon.cz` s heslem `admin` a dá mu práva admina. V přihlášení stačí napsat `admin`.
 
-Dalšího admina přidáte stejně: vytvořit uživatele a vložit ho do `admins`.
+Pro ostrý provoz heslo změňte (v `admin-user.sql` přepsat `v_pass` a spustit znovu): admin.html je veřejně dostupná a admin/admin by kdokoli uhodl a viděl kontakty kupujících.
+
+Pak Authentication → Sign In / Providers → vypnout **Allow new users to sign up**. (I kdyby zůstalo zapnuté, cizí účet data neuvidí.)
+
+Dalšího admina: Authentication → Users → Add user, a pak
+```sql
+insert into public.admins (user_id) select id from auth.users where email = 'jmeno@domena.cz';
+```
 
 ## Jak to funguje
 - Zákazník vybere částku (500 až 50 000 Kč) nebo ošetření, vyplní jméno, e-mail a telefon a odešle. Dostane číslo objednávky (od 1001), které slouží jako variabilní symbol.
