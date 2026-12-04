@@ -131,6 +131,10 @@
       }).join('-');
       if (!(key in prices)) return;
       out.textContent = prices[key] == null ? 'Cena na dotaz' : prices[key].toLocaleString('cs-CZ') + '\u00a0Kč';
+      // Optional data-notes: the small line under the price follows the chosen option.
+      var notes = pick.getAttribute('data-notes');
+      var note = row.querySelector('.rit__price small');
+      if (notes && note) { notes = JSON.parse(notes); if (key in notes) note.textContent = notes[key]; }
     }
     pick.addEventListener('click', function (e) {
       var opt = e.target.closest('.seg__opt');

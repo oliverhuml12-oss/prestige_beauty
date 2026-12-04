@@ -40,7 +40,7 @@
         <a href="poukazy.html">Dárkové poukazy</a>
         <a href="pruvodce.html">Salon</a>
       </nav>
-      <a class="btn btn--gold" href="index.html#sluzby">Rezervovat</a>
+      <a class="btn btn--gold" href="https://srv1.restime.app/prestige-beauty-salon/" target="_blank" rel="noopener">Rezervovat</a>
     </div>
   </header>
 
@@ -50,7 +50,7 @@
         <div class="cat-intro__text">
           <nav class="crumbs" aria-label="Drobečková navigace"><a href="index.html">Úvod</a><span aria-hidden="true">/</span><span aria-current="page">Péče o&nbsp;pleť</span></nav>
           <h1 id="cat-title">Péče o&nbsp;pleť</h1>
-          <p>Korejská ošetření IDENEL PEPTAXEL. Každé kombinuje peptidovou technologii ALTUM® s&nbsp;boosterem podle toho, co chcete řešit: pigmentace, vrásky, akné nebo hydrataci.</p>
+          <p>Korejská ošetření IDENEL PEPTAXEL a&nbsp;singapurská kosmetika INVITY. Peptaxel kombinuje peptidovou technologii ALTUM® s&nbsp;boosterem podle toho, co chcete řešit: pigmentace, vrásky, akné nebo hydrataci. INVITY pracuje s&nbsp;NAD+, PDRN a&nbsp;peptidy pro hydrataci, jas a&nbsp;pružnost pleti.</p>
         </div>
         <img class="cat-intro__img" src="assets/police.webp" alt="Kosmetika IDENEL v salonu Prestige" style="object-position: 60% 50%" fetchpriority="high">
       </div>
@@ -58,17 +58,42 @@
 
     <section class="rituals" aria-label="Ošetření">
       <div class="wrap">
-        <!-- Texty ze zadání salonu (listopad 2026). Fotky z videa salonu (prosinec 2026). -->
-        <article class="rit is-open" id="glutagen">
+        <!-- Texty a ceny z dokumentu salonu "procedury-a-ceny" (prosinec 2026): IDENEL PEPTAXEL a INVITY. Délky ošetření salon doplní. -->
+        <article class="rit is-open" id="peptaxel">
           <h3 class="rit__head">
-            <button type="button" class="rit__toggle" aria-expanded="true" aria-controls="glutagen-panel">
+            <button type="button" class="rit__toggle" aria-expanded="true" aria-controls="peptaxel-panel">
               <span class="rit__num">01</span>
-              <span class="rit__title"><span class="rit__name">Peptaxel + Glutagen</span><span class="rit__line">Regenerace a redukce pigmentových skvrn.</span></span>
+              <span class="rit__title"><span class="rit__name">IDENEL PEPTAXEL</span><span class="rit__line">Korejské ošetření pro regeneraci, omlazení a&nbsp;obnovu kvality pleti.</span></span>
+              <span class="rit__meta">3&nbsp;700&nbsp;Kč</span>
+              <span class="rit__plus" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="rit__panel" id="peptaxel-panel" role="region" aria-label="IDENEL PEPTAXEL">
+            <div class="rit__inner">
+              <img class="rit__img" src="assets/plet.webp" alt="Ošetření pleti v salonu Prestige" style="object-position: 50% 40%" loading="lazy">
+              <div class="rit__body">
+                <p class="rit__text">Profesionální ošetření s&nbsp;patentovanou technologií ALTUM®, která spojuje mikrospikule s&nbsp;chemicky navázanými aktivními peptidy a&nbsp;umožňuje jejich efektivnější transport přes kožní bariéru. Podporuje obnovu kožních buněk, tvorbu kolagenu a&nbsp;elastinu a&nbsp;celkové zlepšení kvality a&nbsp;struktury pleti.</p>
+                <p class="rit__text">Aktivní koncentráty vybíráme individuálně, takže ošetření přizpůsobíme potřebám vaší pleti. Cílem je dlouhodobě zdravější, odolnější a&nbsp;vitálnější pleť.</p>
+                <h4>Hlavní benefity</h4>
+                <ul class="rit__list"><li>Redukce jemných i&nbsp;hlubších vrásek</li><li>Zpevnění pleti a&nbsp;lepší elasticita</li><li>Péče o&nbsp;problematickou a&nbsp;aknózní pleť</li><li>Zjemnění jizviček a&nbsp;nerovností po akné</li><li>Péče o&nbsp;pleť se sklony k&nbsp;rosacee, kuperóze a&nbsp;začervenání</li><li>Redukce hyperpigmentací a&nbsp;pigmentových skvrn</li><li>Rozjasnění a&nbsp;sjednocení tónu pleti</li><li>Zjemnění rozšířených pórů</li><li>Obnova kožní bariéry</li></ul>
+                <div class="rit__buy">
+                  <p class="rit__price"><span data-price>3 700 Kč</span> <small>jedno ošetření</small></p>
+                  <a class="btn btn--gold" href="https://srv1.restime.app/prestige-beauty-salon/" target="_blank" rel="noopener">Rezervovat</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="rit" id="glutagen">
+          <h3 class="rit__head">
+            <button type="button" class="rit__toggle" aria-expanded="false" aria-controls="glutagen-panel">
+              <span class="rit__num">02</span>
+              <span class="rit__title"><span class="rit__name">Peptaxel + Glutagen</span><span class="rit__line">Regenerace a&nbsp;redukce pigmentových skvrn.</span></span>
               <span class="rit__meta">5&nbsp;700&nbsp;Kč</span>
               <span class="rit__plus" aria-hidden="true"></span>
             </button>
           </h3>
-          <div class="rit__panel" id="glutagen-panel" role="region" aria-label="Peptaxel + Glutagen">
+          <div class="rit__panel" id="glutagen-panel" role="region" aria-label="Peptaxel + Glutagen" hidden>
             <div class="rit__inner">
               <img class="rit__img" src="assets/plet-glutagen.webp" alt="Nanášení séra při ošetření pleti" style="object-position: 50% 45%" loading="lazy">
               <div class="rit__body">
@@ -76,12 +101,10 @@
                 <h4>Účinky</h4>
                 <ul class="rit__list"><li>Regenerace a&nbsp;obnova pokožky</li><li>Redukce hyperpigmentací, sjednocení tónu</li><li>Zmírnění stop po akné</li><li>Pevnější a&nbsp;pružnější pleť</li><li>Antioxidační ochrana</li></ul>
                 <p class="rit__fit"><b>Vhodné pro:</b> pigmentové skvrny, fotostárnutí, stopy po akné, nerovnou strukturu a&nbsp;ztrátu pružnosti.</p>
-                
                 <div class="rit__buy">
-                  <p class="rit__price"><span data-price>5 700 Kč</span> <small>jedno ošetření</small></p>
-                  <a class="btn btn--gold" href="index.html#kontakt">Rezervovat</a>
+                  <p class="rit__price"><span data-price>5 700 Kč</span> <small>jedno ošetření</small></p>
+                  <a class="btn btn--gold" href="https://srv1.restime.app/prestige-beauty-salon/" target="_blank" rel="noopener">Rezervovat</a>
                 </div>
-                
               </div>
             </div>
           </div>
@@ -89,8 +112,8 @@
         <article class="rit" id="jalu">
           <h3 class="rit__head">
             <button type="button" class="rit__toggle" aria-expanded="false" aria-controls="jalu-panel">
-              <span class="rit__num">02</span>
-              <span class="rit__title"><span class="rit__name">Peptaxel + Meso Queen Jalu</span><span class="rit__line">Hydratace, vrásky a pevnost pleti.</span></span>
+              <span class="rit__num">03</span>
+              <span class="rit__title"><span class="rit__name">Peptaxel + Meso Queen Jalu</span><span class="rit__line">Hydratace, vrásky a&nbsp;pevnost pleti.</span></span>
               <span class="rit__meta">4&nbsp;800&nbsp;Kč</span>
               <span class="rit__plus" aria-hidden="true"></span>
             </button>
@@ -103,12 +126,10 @@
                 <h4>Účinky</h4>
                 <ul class="rit__list"><li>Hydratace a&nbsp;hebkost</li><li>Redukce jemných i&nbsp;hlubších vrásek</li><li>Zpevnění a&nbsp;pružnost pleti</li><li>Zjemnění pórů a&nbsp;nerovností po akné</li><li>Rozjasnění a&nbsp;sjednocení tónu</li></ul>
                 <p class="rit__fit"><b>Vhodné pro:</b> stárnoucí, dehydrovanou a&nbsp;unavenou pleť, ztrátu pevnosti a&nbsp;pigmentové nerovnosti.</p>
-                
                 <div class="rit__buy">
-                  <p class="rit__price"><span data-price>4 800 Kč</span> <small>jedno ošetření</small></p>
-                  <a class="btn btn--gold" href="index.html#kontakt">Rezervovat</a>
+                  <p class="rit__price"><span data-price>4 800 Kč</span> <small>jedno ošetření</small></p>
+                  <a class="btn btn--gold" href="https://srv1.restime.app/prestige-beauty-salon/" target="_blank" rel="noopener">Rezervovat</a>
                 </div>
-                
               </div>
             </div>
           </div>
@@ -116,8 +137,8 @@
         <article class="rit" id="exo19">
           <h3 class="rit__head">
             <button type="button" class="rit__toggle" aria-expanded="false" aria-controls="exo19-panel">
-              <span class="rit__num">03</span>
-              <span class="rit__title"><span class="rit__name">Peptaxel + Richesse EXO19</span><span class="rit__line">Exozomy pro regeneraci a problematickou pleť.</span></span>
+              <span class="rit__num">04</span>
+              <span class="rit__title"><span class="rit__name">Peptaxel + Richesse EXO19</span><span class="rit__line">Exozomy pro regeneraci a&nbsp;problematickou pleť.</span></span>
               <span class="rit__meta">6&nbsp;900&nbsp;Kč</span>
               <span class="rit__plus" aria-hidden="true"></span>
             </button>
@@ -130,12 +151,10 @@
                 <h4>Účinky</h4>
                 <ul class="rit__list"><li>Buněčná regenerace a&nbsp;obnova kožní bariéry</li><li>Redukce vrásek, zpevnění pleti</li><li>Péče o&nbsp;pleť se sklonem k&nbsp;akné, zjemnění jizviček</li><li>Zklidnění začervenání</li><li>Redukce pigmentových skvrn a&nbsp;pórů</li></ul>
                 <p class="rit__fit"><b>Vhodné pro:</b> projevy stárnutí, akné a&nbsp;jeho následky, citlivou pleť se sklonem k&nbsp;začervenání a&nbsp;pigmentové skvrny.</p>
-                
                 <div class="rit__buy">
-                  <p class="rit__price"><span data-price>6 900 Kč</span> <small>jedno ošetření</small></p>
-                  <a class="btn btn--gold" href="index.html#kontakt">Rezervovat</a>
+                  <p class="rit__price"><span data-price>6 900 Kč</span> <small>jedno ošetření</small></p>
+                  <a class="btn btn--gold" href="https://srv1.restime.app/prestige-beauty-salon/" target="_blank" rel="noopener">Rezervovat</a>
                 </div>
-                
               </div>
             </div>
           </div>
@@ -143,8 +162,8 @@
         <article class="rit" id="collaone">
           <h3 class="rit__head">
             <button type="button" class="rit__toggle" aria-expanded="false" aria-controls="collaone-panel">
-              <span class="rit__num">04</span>
-              <span class="rit__title"><span class="rit__name">Peptaxel + Colla’One</span><span class="rit__line">Veganský kolagen pro zpevnění a lifting.</span></span>
+              <span class="rit__num">05</span>
+              <span class="rit__title"><span class="rit__name">Peptaxel + Colla’One</span><span class="rit__line">Veganský kolagen pro zpevnění a&nbsp;lifting.</span></span>
               <span class="rit__meta">6&nbsp;900&nbsp;Kč</span>
               <span class="rit__plus" aria-hidden="true"></span>
             </button>
@@ -157,12 +176,105 @@
                 <h4>Účinky</h4>
                 <ul class="rit__list"><li>Podpora tvorby kolagenu a&nbsp;elastinu</li><li>Redukce vrásek, liftingový efekt</li><li>Zpevnění a&nbsp;pružnost pleti</li><li>Hydratace a&nbsp;plnější pleť</li><li>Antioxidační ochrana</li></ul>
                 <p class="rit__fit"><b>Vhodné pro:</b> ztrátu pevnosti, výraznější vrásky, dehydrataci a&nbsp;fotostárnutí. Také jako prevence.</p>
-                
                 <div class="rit__buy">
-                  <p class="rit__price"><span data-price>6 900 Kč</span> <small>jedno ošetření</small></p>
-                  <a class="btn btn--gold" href="index.html#kontakt">Rezervovat</a>
+                  <p class="rit__price"><span data-price>6 900 Kč</span> <small>jedno ošetření</small></p>
+                  <a class="btn btn--gold" href="https://srv1.restime.app/prestige-beauty-salon/" target="_blank" rel="noopener">Rezervovat</a>
                 </div>
-                
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="rit" id="nad-peel">
+          <h3 class="rit__head">
+            <button type="button" class="rit__toggle" aria-expanded="false" aria-controls="nad-peel-panel">
+              <span class="rit__num">06</span>
+              <span class="rit__title"><span class="rit__name">INVITY NAD Peel</span><span class="rit__line">Spikulové ošetření pro hladší, zářivější a&nbsp;sjednocenější pleť.</span></span>
+              <span class="rit__meta">60 min · 3&nbsp;500&nbsp;Kč</span>
+              <span class="rit__plus" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="rit__panel" id="nad-peel-panel" role="region" aria-label="INVITY NAD Peel" hidden>
+            <div class="rit__inner">
+              <img class="rit__img" src="assets/plet-exo19.webp" alt="Ošetření pleti v salonu Prestige" style="object-position: 50% 60%" loading="lazy">
+              <div class="rit__body">
+                <p class="rit__text">Ošetření inspirované mikrojehličkováním, jen bez klasických jehel: pracuje s&nbsp;jemnými mikroskopickými spikulemi. Kombinace NAD+, peptidů, exozomů, veganského PDRN a&nbsp;kyseliny hyaluronové podporuje přirozenou obnovu pokožky a&nbsp;zlepšuje její texturu i&nbsp;jas.</p>
+                <p class="rit__text">Začínáme konzultací a&nbsp;přípravou pleti. Po aplikaci pokožku zklidníme a&nbsp;doporučíme vám domácí péči. První týden je důležitá hydratace a&nbsp;každodenní ochrana SPF 50+.</p>
+                <p class="rit__fit"><b>Vhodné pro:</b> mdlý tón pleti, nerovnoměrnou pigmentaci, viditelné póry a&nbsp;jemné linky. Výsledek závisí na výchozím stavu pokožky.</p>
+                <div class="rit__buy">
+                  <p class="rit__price"><span data-price>3 500 Kč</span> <small>60 minut</small></p>
+                  <a class="btn btn--gold" href="https://srv1.restime.app/prestige-beauty-salon/" target="_blank" rel="noopener">Rezervovat</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="rit" id="pdrn">
+          <h3 class="rit__head">
+            <button type="button" class="rit__toggle" aria-expanded="false" aria-controls="pdrn-panel">
+              <span class="rit__num">07</span>
+              <span class="rit__title"><span class="rit__name">INVITY EELXR PDRN Infusion</span><span class="rit__line">Mikroinfuzní ošetření pro hladší, pružnější a&nbsp;zářivější pleť.</span></span>
+              <span class="rit__meta">2&nbsp;990&nbsp;Kč</span>
+              <span class="rit__plus" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="rit__panel" id="pdrn-panel" role="region" aria-label="INVITY EELXR PDRN Infusion" hidden>
+            <div class="rit__inner">
+              <img class="rit__img" src="assets/plet-glutagen.webp" alt="Nanášení séra při ošetření pleti" style="object-position: 50% 30%" loading="lazy">
+              <div class="rit__body">
+                <p class="rit__text">INVITY je singapurská značka, která v&nbsp;péči o&nbsp;pleť využívá poznatky z&nbsp;výzkumu dlouhověkosti a&nbsp;pracuje s&nbsp;látkami jako NAD+, PDRN a&nbsp;peptidy.</p>
+                <p class="rit__text">Intenzivní péče pro pleť, která působí unaveně, postrádá jas nebo ztrácí pružnost. Mikroinfuzním aplikátorem nanášíme koncentrované sérum s&nbsp;EELXR™ PDRN, exozomy, peptidy a&nbsp;kyselinou hyaluronovou. Ošetření se zaměřuje na hydrataci, zjemnění textury a&nbsp;svěžejší vzhled pleti.</p>
+                <p class="rit__fit"><b>Vhodné pro:</b> unavenou pleť bez jasu a&nbsp;pleť, která ztrácí pružnost.</p>
+                <div class="rit__buy">
+                  <p class="rit__price"><span data-price>2 990 Kč</span> <small>jedno ošetření</small></p>
+                  <a class="btn btn--gold" href="https://srv1.restime.app/prestige-beauty-salon/" target="_blank" rel="noopener">Rezervovat</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="rit" id="instant-filler">
+          <h3 class="rit__head">
+            <button type="button" class="rit__toggle" aria-expanded="false" aria-controls="instant-filler-panel">
+              <span class="rit__num">08</span>
+              <span class="rit__title"><span class="rit__name">INVITY Instant Filler</span><span class="rit__line">Liftingové ošetření bez jehel pro okamžitě hladší pleť.</span></span>
+              <span class="rit__meta">3&nbsp;490&nbsp;Kč</span>
+              <span class="rit__plus" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="rit__panel" id="instant-filler-panel" role="region" aria-label="INVITY Instant Filler" hidden>
+            <div class="rit__inner">
+              <img class="rit__img" src="assets/plet-jalu.webp" alt="Masáž obličeje při ošetření pleti" style="object-position: 50% 55%" loading="lazy">
+              <div class="rit__body">
+                <p class="rit__text">Sérum INVITY Youth Activating Instant Filler kombinuje patentovanou technologii kyseliny hyaluronové, NAD+ a&nbsp;rostlinné biopolymery. Pleti dodá intenzivní hydrataci, zjemní vzhled drobných vrásek a&nbsp;pleť je na pohled hladší, plnější a&nbsp;vypnutější.</p>
+                <p class="rit__fit"><b>Vhodné pro:</b> unavenou nebo dehydratovanou pleť a&nbsp;pleť, která ztrácí pružnost. Díky rychlému efektu i&nbsp;před svatbou, focením nebo jinou důležitou událostí.</p>
+                <div class="rit__buy">
+                  <p class="rit__price"><span data-price>3 490 Kč</span> <small>jedno ošetření</small></p>
+                  <a class="btn btn--gold" href="https://srv1.restime.app/prestige-beauty-salon/" target="_blank" rel="noopener">Rezervovat</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="rit" id="skin-transformation">
+          <h3 class="rit__head">
+            <button type="button" class="rit__toggle" aria-expanded="false" aria-controls="skin-transformation-panel">
+              <span class="rit__num">09</span>
+              <span class="rit__title"><span class="rit__name">INVITY Skin Transformation</span><span class="rit__line">EELXR PDRN Infusion a&nbsp;Instant Filler v&nbsp;jedné návštěvě.</span></span>
+              <span class="rit__meta">5&nbsp;990&nbsp;Kč</span>
+              <span class="rit__plus" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="rit__panel" id="skin-transformation-panel" role="region" aria-label="INVITY Skin Transformation" hidden>
+            <div class="rit__inner">
+              <img class="rit__img" src="assets/plet-collaone.webp" alt="Pleťová maska při ošetření" style="object-position: 50% 50%" loading="lazy">
+              <div class="rit__body">
+                <p class="rit__text">Zvýhodněná kombinace dvou ošetření INVITY s&nbsp;diagnostikou pleti na začátku a&nbsp;závěrečnou péčí.</p>
+                <h4>Co obsahuje</h4>
+                <ul class="rit__list"><li>Individuální diagnostika pleti</li><li>EELXR PDRN Infusion</li><li>Instant Filler</li><li>Komplexní závěrečná péče</li></ul>
+                <div class="rit__buy">
+                  <p class="rit__price"><span data-price>5 990 Kč</span> <small>místo 6 480 Kč</small></p>
+                  <a class="btn btn--gold" href="https://srv1.restime.app/prestige-beauty-salon/" target="_blank" rel="noopener">Rezervovat</a>
+                </div>
               </div>
             </div>
           </div>
@@ -173,7 +285,7 @@
     <section class="cat-faq" aria-labelledby="faq-title">
       <div class="wrap cat-faq__grid">
         <h2 id="faq-title">Než přijdete</h2>
-        <div class="cat-faq__list"><details><summary>Které ošetření je pro mě?</summary><p>Pigmentace: Glutagen. Hydratace a&nbsp;první vrásky: Jalu. Akné a&nbsp;citlivá pleť: EXO19. Zpevnění a&nbsp;lifting: Colla’One. Nejste si jistí? Doporučíme na místě po prohlídce pleti.</p></details><details><summary>Kolik ošetření potřebuji?</summary><p>Konkrétní plán doporučíme podle stavu vaší pleti při první návštěvě.</p></details><details><summary>Jak se připravit?</summary><p>Při vytvoření rezervace vám sdělíme vhodnou přípravu před vaší plánovanou návštěvou.</p></details><details><summary>Musím přijít odlíčená?</summary><p>Nemusíte. Před ošetřením vás odlíčíme přímo v&nbsp;salonu.</p></details></div>
+        <div class="cat-faq__list"><details><summary>Které ošetření je pro mě?</summary><p>Pigmentace: Glutagen. Hydratace a&nbsp;první vrásky: Jalu. Akné a&nbsp;citlivá pleť: EXO19. Zpevnění a&nbsp;lifting: Colla’One. Mdlá a&nbsp;unavená pleť: ošetření INVITY. Nejste si jistí? Doporučíme na místě po prohlídce pleti.</p></details><details><summary>Kolik ošetření potřebuji?</summary><p>Konkrétní plán doporučíme podle stavu vaší pleti při první návštěvě.</p></details><details><summary>Jak se připravit?</summary><p>Při vytvoření rezervace vám sdělíme vhodnou přípravu před vaší plánovanou návštěvou.</p></details><details><summary>Musím přijít odlíčená?</summary><p>Nemusíte. Před ošetřením vás odlíčíme přímo v&nbsp;salonu.</p></details></div>
       </div>
     </section>
 
@@ -181,7 +293,7 @@
       <div class="wrap cat-cta__inner">
         <p>Termín rádi domluvíme i&nbsp;po telefonu.</p>
         <a class="cat-cta__tel" href="tel:+420799022333">+420&nbsp;799&nbsp;022&nbsp;333</a>
-        <a class="btn btn--gold" href="index.html#kontakt">Rezervovat</a>
+        <a class="btn btn--gold" href="https://srv1.restime.app/prestige-beauty-salon/" target="_blank" rel="noopener">Rezervovat</a>
       </div>
     </section>
   </main>
@@ -190,8 +302,6 @@
     <div class="wrap site-footer__inner">
       <span class="brand__word brand__word--light">PRESTIGE</span>
       <span class="site-footer__links">
-        <a href="index.html#sluzby">Prestige MEN</a>
-        <a href="https://www.instagram.com/salonprestigebeautycz" rel="noopener">Instagram</a>
         <span>© 2026</span>
       </span>
     </div>
