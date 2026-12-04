@@ -273,6 +273,13 @@ section[id] { scroll-margin-top: 80px; }
   .wrap { padding: 0 20px; }
   .site-nav { display: none; }
   .site-header__inner { justify-content: space-between; height: 68px; }
+  /* Phones: burger top right instead of the Rezervovat button; the menu drops down under the header. */
+  .site-header__inner > .btn { display: none; }
+  .burger { display: inline-flex; }
+  .site-nav.is-open { display: flex; flex-direction: column; gap: 0; position: absolute; left: 0; right: 0; top: 100%; margin: 0; padding: 8px 20px 24px; background: var(--white); border-bottom: 1px solid var(--linen-line); box-shadow: 0 12px 24px rgba(0,0,0,.06); }
+  .site-nav.is-open a:not(.btn) { padding: 14px 0; font-size: 17px; border-bottom: 1px solid var(--linen-line); }
+  .site-nav.is-open .site-nav__book { display: inline-flex; align-self: flex-start; margin-top: 20px; }
+  .rit.is-open .rit__toggle { padding-left: 16px; }
   :root { --header-h: 69px; }
   .slide__body { bottom: 88px; }
   /* Full category names: keep each on one line and let the row scroll sideways if it does not fit. */
@@ -599,3 +606,18 @@ a.adm-sub:hover { color: var(--accent); }
   .adm-table td.adm-del::before { content: none; }
 }
 .rit__buy + .rit__fit { margin-top: 14px; }
+
+.site-nav__book { display: none; }
+.burger { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+.burger span, .burger span::before, .burger span::after { display: block; width: 22px; height: 1.5px; background: currentColor; transition: transform .25s var(--ease), background .2s; }
+.burger span { position: relative; }
+.burger span::before, .burger span::after { content: ""; position: absolute; left: 0; }
+.burger span::before { top: -7px; }
+.burger span::after { top: 7px; }
+.burger[aria-expanded="true"] span { background: transparent; }
+.burger[aria-expanded="true"] span::before { transform: translateY(7px) rotate(45deg); }
+.burger[aria-expanded="true"] span::after { transform: translateY(-7px) rotate(-45deg); }
+@media (max-width: 900px) {
+  .burger { display: inline-flex; }
+  .site-nav.is-open .site-nav__book { display: inline-flex; }
+}
