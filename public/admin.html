@@ -51,6 +51,7 @@
           <button type="button" class="seg__opt" data-filter="paid" aria-pressed="false">Zaplacené</button>
         </div>
         <button class="adm-refresh" id="adm-refresh" type="button">Obnovit</button>
+        <button class="adm-refresh" id="adm-show-log" type="button">Historie změn</button>
       </div>
       <p class="field__err" id="adm-list-err" role="alert" hidden></p>
       <div class="adm-table-wrap">
@@ -63,6 +64,34 @@
       </div>
       <p class="adm-empty" id="adm-empty" hidden>Zatím žádné objednávky.</p>
     </section>
+
+    <section class="adm-list wrap" id="adm-log" hidden>
+      <div class="adm-list__head">
+        <h1>Historie změn</h1>
+        <input class="adm-search" id="adm-log-search" type="search" placeholder="Hledat č. objednávky, uživatele" aria-label="Hledat v historii">
+        <button class="adm-refresh adm-push" id="adm-log-refresh" type="button">Obnovit</button>
+        <button class="adm-refresh" id="adm-hide-log" type="button">Zpět na objednávky</button>
+      </div>
+      <p class="field__err" id="adm-log-err" role="alert" hidden></p>
+      <div class="adm-table-wrap">
+        <table class="adm-table">
+          <thead><tr><th>Kdy</th><th>Kdo</th><th>Objednávka</th><th>Změna</th><th>Podrobnosti</th></tr></thead>
+          <tbody id="adm-log-rows"></tbody>
+        </table>
+      </div>
+      <p class="adm-empty" id="adm-log-empty" hidden>Zatím žádné změny.</p>
+    </section>
+
+    <dialog class="adm-dialog" id="adm-confirm" aria-labelledby="adm-confirm-title">
+      <form method="dialog">
+        <h2 id="adm-confirm-title"></h2>
+        <p id="adm-confirm-text"></p>
+        <div class="adm-dialog__actions">
+          <button class="adm-btn" value="cancel" type="submit">Zrušit</button>
+          <button class="btn btn--gold" value="ok" type="submit" id="adm-confirm-ok">Potvrdit</button>
+        </div>
+      </form>
+    </dialog>
   </main>
 
   <script src="config.js"></script>

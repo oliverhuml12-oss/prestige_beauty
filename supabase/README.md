@@ -13,6 +13,14 @@ Project Settings → API (nebo tlačítko **Connect**) → zkopírovat:
 
 Tyto dva údaje jsou veřejné, to je v pořádku. **Klíč `service_role` / `secret` nikdy do webu nedávejte.**
 
+## 2b. Historie změn
+SQL Editor → vložit `002-historie.sql` → Run. Od té chvíle databáze sama zapisuje každou novou objednávku, změnu Zaplaceno / Využito, vygenerování poukazu a smazání: kdo, co a kdy. V adminu je to pod **Historie změn**. Z prohlížeče ji nejde upravit ani smazat.
+
+Historie ukazuje přihlášený účet. Když se všichni přihlašují jako `admin`, uvidíte jen „admin“. Kdo chce vidět konkrétní osobu, založí každému vlastní účet (níže).
+
+## Kde jsou přihlašovací údaje
+V Supabase projektu: **Authentication → Users**. Heslo je uložené jen jako hash (bcrypt), v kódu webu ani v gitu není. Heslo `admin` je ovšem napsané v `admin-user.sql`, a repozitář je veřejný, takže ho před ostrým provozem změňte.
+
 ## 3. Admin účet
 **Test (admin / admin):** SQL Editor → vložit `admin-user.sql` → Run. Založí uživatele `admin@prestigebeautysalon.cz` s heslem `admin` a dá mu práva admina. V přihlášení stačí napsat `admin`.
 
