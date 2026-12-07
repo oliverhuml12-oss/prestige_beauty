@@ -133,6 +133,13 @@
       }
 
       var c3 = el('td', null, itemText(v));
+      if ('dedication' in v) {
+        if (v.dedication) c3.appendChild(el('span', 'adm-sub adm-ded', '„' + v.dedication + '“'));
+        var dedBtn = el('button', 'adm-link adm-link--sm', v.dedication ? 'Upravit věnování' : 'Přidat věnování');
+        dedBtn.type = 'button';
+        dedBtn.addEventListener('click', function () { editDedication(v); });
+        c3.appendChild(dedBtn);
+      }
       c3.setAttribute('data-label', 'Poukaz');
 
       var c4 = el('td', 'num', kc(v.price));
@@ -245,6 +252,18 @@
     });
   }
 
+  function editDedication(v) {
+    ask('Věnování na poukaz', 'Objednávka č. ' + v.order_no + ', ' + itemText(v) + '. Text se vytiskne na poukaz tak, jak ho napíšete. Prázdné pole = bez věnování.',
+      'Uložit', v.dedication || '').then(function (val) {
+      if (val === null || val === (v.dedication || '')) return;
+      sb.from('vouchers').update({ dedication: val || null }).eq('id', v.id).select().then(function (res) {
+        if (res.error || !res.data.length) { alert('Nepodařilo se uložit věnování.'); return; }
+        Object.assign(v, res.data[0]);
+        render();
+      });
+    });
+  }
+
   function remove(v) {
     ask('Smazat objednávku č. ' + v.order_no + '?', v.buyer_name + ', ' + itemText(v) + '. Smazání nejde vrátit, v historii zůstane záznam.', 'Ano, smazat')
       .then(function (yes) { if (yes) doRemove(v); });
@@ -258,8 +277,12 @@
   }
 
   // ---------- Potvrzovací okno ----------
-  function ask(title, text, okLabel) {
+  // input: undefined = jen potvrzení; řetězec = okno s textovým polem (vrací zadaný text, nebo null při Zrušit).
+  function ask(title, text, okLabel, input) {
     var d = $('adm-confirm');
+    var withInput = typeof input === 'string';
+    $('adm-confirm-field').hidden = !withInput;
+    if (withInput) $('adm-confirm-input').value = input;
     $('adm-confirm-title').textContent = title;
     $('adm-confirm-text').textContent = text;
     $('adm-confirm-ok').textContent = okLabel || 'Potvrdit';
@@ -267,15 +290,23 @@
     return new Promise(function (resolve) {
       d.addEventListener('close', function onClose() {
         d.removeEventListener('close', onClose);
-        resolve(d.returnValue === 'ok');
+        var ok = d.returnValue === 'ok';
+        resolve(withInput ? (ok ? $('adm-confirm-input').value.trim() : null) : ok);
       });
       d.showModal();
+      if (withInput) $('adm-confirm-input').focus();
     });
   }
+
+  // Enter v textovém poli = Uložit (jinak by formulář vzal první tlačítko, tj. Zrušit).
+  $('adm-confirm-input').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); $('adm-confirm').close('ok'); }
+  });
 
   // ---------- Historie ----------
   var ACTIONS = {
     created: 'Nová objednávka',
+    dedication: 'Změněno věnování',
     paid: 'Označeno jako zaplacené',
     unpaid: 'Zrušeno zaplacení',
     issued: 'Vygenerován poukaz',
@@ -340,7 +371,8 @@
         var get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.arrayBuffer(); }); };
         return Promise.all([
           get('assets/fonts/BodoniModa-500.ttf'), get('assets/fonts/InstrumentSerif-Regular.ttf'),
-          get('assets/fonts/Manrope-400.ttf'), get('assets/fonts/Manrope-600.ttf'), get('assets/logo.png')
+          get('assets/fonts/Manrope-400.ttf'), get('assets/fonts/Manrope-600.ttf'), get('assets/logo.png'),
+          get('assets/fonts/InstrumentSerif-Italic.ttf'), get('assets/voucher-bg.jpg')
         ]);
       });
       libs.catch(function () { libs = null; });

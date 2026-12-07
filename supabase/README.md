@@ -18,6 +18,14 @@ SQL Editor → vložit `002-historie.sql` → Run. Od té chvíle databáze sama
 
 Historie ukazuje přihlášený účet. Když se všichni přihlašují jako `admin`, uvidíte jen „admin“. Kdo chce vidět konkrétní osobu, založí každému vlastní účet (níže).
 
+## 2c. Věnování
+SQL Editor → vložit `003-venovani.sql` → Run. Přidá věnování (zákazník ho může napsat ve formuláři, admin ho upraví) a zápis jeho změn do historie. Dokud to nespustíte, objednávky fungují dál, jen bez věnování.
+
+## Admin na subdoméně admin.<doména>
+Worker (`src/worker.js`) podává admin jen na `admin.<doména>/`. Na hlavní doméně vrací `/admin` chybu 404. Na `*.workers.dev` admin funguje dál pod `/admin` (náhled).
+Nastavení v Cloudflare (doména musí mít DNS v Cloudflare): Workers & Pages → prestige-beauty → Settings → Domains & Routes → Add → Custom domain → `admin.<doména>` (stejně jako hlavní doména webu). DNS záznam a certifikát vytvoří Cloudflare sám.
+Subdoména jen schová adresu, data chrání přihlášení a pravidla v Supabase.
+
 ## Kde jsou přihlašovací údaje
 V Supabase projektu: **Authentication → Users**. Heslo je uložené jen jako hash (bcrypt), v kódu webu ani v gitu není. Heslo `admin` je ovšem napsané v `admin-user.sql`, a repozitář je veřejný, takže ho před ostrým provozem změňte.
 

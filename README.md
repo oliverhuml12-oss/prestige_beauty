@@ -8,6 +8,7 @@ Static homepage (design direction A · Len), served by Cloudflare Workers from `
 - `public/main.js`: tab switching for the hero slider; ritual accordion and price switching on category pages
 - `public/poukazy.html` + `voucher.js`: gift voucher order form (amount or treatment, buyer details) → Supabase
 - `public/admin.html` + `admin.js` + `voucher-pdf.js`: voucher admin (Supabase Auth login, paid / used checkboxes, PDF voucher). Libraries self-hosted in `public/vendor/`, PDF fonts in `public/assets/fonts/`
+- `src/worker.js`: serves the admin only on admin.<domain> (404 for /admin on the main domain; workers.dev keeps /admin for previews)
 - `public/config.js`: Supabase URL + public key. Setup steps in `supabase/README.md`, schema in `supabase/schema.sql`
 - Colour `--olive` is a rare highlight (small tags only).
 

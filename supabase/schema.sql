@@ -59,8 +59,10 @@ create table if not exists public.vouchers (
   paid_at        timestamptz,
   issued_at      timestamptz,    -- kdy se poprvé vygenerovalo PDF
   valid_until    date,
-  redeemed_at    timestamptz     -- kdy byl poukaz v salonu uplatněn
+  redeemed_at    timestamptz,    -- kdy byl poukaz v salonu uplatněn
+  dedication     text            -- věnování na poukaz, např. "Pro Janu"
 );
+alter table public.vouchers add column if not exists dedication text;
 alter table public.vouchers add column if not exists redeemed_at timestamptz;
 alter sequence public.voucher_order_no owned by public.vouchers.order_no;
 create index if not exists vouchers_created_at_idx on public.vouchers (created_at desc);
@@ -99,13 +101,15 @@ create policy "admin vidí sám sebe" on public.admins
 
 -- 5) Jediná cesta, jak může veřejný web vytvořit objednávku.
 --    Ověří údaje, cenu vezme z ceníku (nebo zkontroluje zadanou částku) a vrátí číslo objednávky.
+drop function if exists public.order_voucher(text, integer, text, text, text, text);
 create or replace function public.order_voucher(
   p_kind text,
   p_amount integer,
   p_procedure text,
   p_name text,
   p_email text,
-  p_phone text
+  p_phone text,
+  p_dedication text default null
 ) returns table (order_no bigint, price integer)
 language plpgsql security definer set search_path = public
 as $$
@@ -120,6 +124,7 @@ begin
   p_name  := nullif(btrim(p_name), '');
   p_email := lower(nullif(btrim(p_email), ''));
   p_phone := nullif(btrim(p_phone), '');
+  p_dedication := nullif(btrim(p_dedication), '');
 
   if p_name is null or length(p_name) > 120 then raise exception 'invalid_name'; end if;
   if p_email is null or length(p_email) > 200 or p_email !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then
@@ -128,6 +133,7 @@ begin
   if p_phone is not null and (length(p_phone) > 30 or p_phone !~ '^[0-9+ ()/-]+$') then
     raise exception 'invalid_phone';
   end if;
+  if p_dedication is not null and length(p_dedication) > 60 then raise exception 'invalid_dedication'; end if;
 
   if p_kind = 'value' then
     if p_amount is null or p_amount < 500 or p_amount > 50000 then raise exception 'invalid_amount'; end if;
@@ -154,15 +160,15 @@ begin
     exit when not exists (select 1 from vouchers v where v.code = v_code);
   end loop;
 
-  insert into vouchers (code, kind, procedure_id, procedure_name, price, buyer_name, buyer_email, buyer_phone)
-  values (v_code, p_kind, case when p_kind = 'procedure' then p_procedure end, v_proc, v_price, p_name, p_email, p_phone)
+  insert into vouchers (code, kind, procedure_id, procedure_name, price, buyer_name, buyer_email, buyer_phone, dedication)
+  values (v_code, p_kind, case when p_kind = 'procedure' then p_procedure end, v_proc, v_price, p_name, p_email, p_phone, p_dedication)
   returning vouchers.order_no into v_no;
 
   return query select v_no, v_price;
 end;
 $$;
 
-revoke all on function public.order_voucher(text, integer, text, text, text, text) from public;
-grant execute on function public.order_voucher(text, integer, text, text, text, text) to anon, authenticated;
+revoke all on function public.order_voucher(text, integer, text, text, text, text, text) from public;
+grant execute on function public.order_voucher(text, integer, text, text, text, text, text) to anon, authenticated;
 revoke all on function public.is_admin() from public;
 grant execute on function public.is_admin() to anon, authenticated;

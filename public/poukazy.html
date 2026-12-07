@@ -15,7 +15,7 @@
     })();
   </script>
   <title>Dárkové poukazy · Prestige Beauty Salon Praha</title>
-  <meta name="description" content="Dárkový poukaz na libovolnou částku nebo na konkrétní ošetření. Beauty salon Prestige, Husitská 106/1, Praha 3.">
+  <meta name="description" content="Dárkový poukaz na libovolnou částku nebo na konkrétní proceduru. Beauty salon Prestige, Husitská 106/1, Praha 3.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" type="image/png" href="assets/logo.png">
@@ -53,7 +53,7 @@
           <nav class="crumbs" aria-label="Drobečková navigace"><a href="index.html">Úvod</a><span aria-hidden="true">/</span><span aria-current="page">Dárkové poukazy</span></nav>
           <h1 id="vo-title">Dárkové poukazy</h1>
         </div>
-        <p>Poukaz na libovolnou částku nebo na konkrétní ošetření. Po zaplacení převodem vám ho pošleme e-mailem v&nbsp;PDF.</p>
+        <p>Poukaz na libovolnou částku nebo na konkrétní proceduru. Po zaplacení převodem vám ho pošleme e-mailem v&nbsp;PDF.</p>
       </div>
     </section>
 
@@ -62,12 +62,12 @@
         <div class="vo__fields">
           <fieldset class="vo__step">
             <legend><span class="vo__num">01</span>Co chcete darovat</legend>
-            <div class="seg" role="group" aria-label="Typ poukazu">
-              <button type="button" class="seg__opt" data-kind="value" aria-pressed="true">Částku</button>
-              <button type="button" class="seg__opt" data-kind="procedure" aria-pressed="false">Ošetření</button>
+            <div class="kinds" role="radiogroup" aria-label="Typ poukazu">
+              <label class="kind"><input type="radio" name="kind" value="procedure" checked><span class="kind__name">Procedura</span><span class="kind__text">Poukaz na jednu vybranou proceduru.</span></label>
+              <label class="kind"><input type="radio" name="kind" value="value"><span class="kind__name">Hodnota</span><span class="kind__text">Obdarovaný si vybere z&nbsp;celého ceníku sám.</span></label>
             </div>
 
-            <div class="vo__pane" data-pane="value">
+            <div class="vo__pane" data-pane="value" hidden>
               <div class="chips" role="radiogroup" aria-label="Hodnota poukazu">
                 <label class="chip"><input type="radio" name="amount" value="1000">1&nbsp;000&nbsp;Kč</label>
                 <label class="chip"><input type="radio" name="amount" value="2000">2&nbsp;000&nbsp;Kč</label>
@@ -84,9 +84,9 @@
               </div>
             </div>
 
-            <div class="vo__pane" data-pane="procedure" hidden>
+            <div class="vo__pane" data-pane="procedure">
               <div class="field">
-                <label for="vo-proc">Ošetření</label>
+                <label for="vo-proc">Procedura</label>
                 <select id="vo-proc" name="procedure"></select>
               </div>
             </div>
@@ -111,6 +111,10 @@
                 <p class="field__err" hidden>Telefon může obsahovat jen čísla, mezery a&nbsp;+.</p>
               </div>
             </div>
+            <div class="field vo__ded">
+              <label for="vo-ded">Věnování na poukaz <span class="field__opt">nepovinné</span></label>
+              <input id="vo-ded" name="dedication" type="text" maxlength="60" placeholder="např. Pro Janu k narozeninám">
+            </div>
             <!-- Past na roboty: lidé pole nevidí. -->
             <div class="vo__hp" aria-hidden="true"><label>Web <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
           </fieldset>
@@ -118,8 +122,8 @@
 
         <aside class="vo__sum" aria-live="polite">
           <p class="vo__label">Dárkový poukaz</p>
-          <p class="vo__item" id="vo-item">Hodnota 3&nbsp;000&nbsp;Kč</p>
-          <p class="vo__price"><span id="vo-price">3&nbsp;000&nbsp;Kč</span></p>
+          <p class="vo__item" id="vo-item">Relax head spa, 60 minut</p>
+          <p class="vo__price"><span id="vo-price">1&nbsp;890&nbsp;Kč</span></p>
           <button class="btn btn--gold vo__submit" type="submit">Objednat poukaz</button>
           <p class="vo__error" id="vo-error" role="alert" hidden></p>
           <ul class="vo__how">

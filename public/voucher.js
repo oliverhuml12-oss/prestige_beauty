@@ -24,7 +24,7 @@
     { id: 'maderoterapie-30', name: 'Přístrojová maderoterapie', variant: '30 minut', price: 1490 }
   ];
 
-  var kind = 'value';
+  var kind = 'procedure';
   var procedures = [];
   var $ = function (id) { return document.getElementById(id); };
   var select = $('vo-proc');
@@ -82,10 +82,9 @@
     $('vo-price').textContent = c.price ? kc(c.price) : '–';
   }
 
-  form.querySelectorAll('[data-kind]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      kind = b.getAttribute('data-kind');
-      form.querySelectorAll('[data-kind]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+  form.querySelectorAll('input[name="kind"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      kind = r.value;
       form.querySelectorAll('[data-pane]').forEach(function (p) { p.hidden = p.getAttribute('data-pane') !== kind; });
       update();
     });
@@ -113,10 +112,11 @@
 
   var ERRORS = {
     invalid_amount: 'Zadejte částku od 500 do 50 000 Kč.',
-    invalid_procedure: 'Vybrané ošetření už není v nabídce. Obnovte stránku a vyberte znovu.',
+    invalid_procedure: 'Vybraná procedura už není v nabídce. Obnovte stránku a vyberte znovu.',
     invalid_email: 'Zadejte platný e-mail.',
     invalid_phone: 'Zkontrolujte telefon.',
     invalid_name: 'Vyplňte jméno.',
+    invalid_dedication: 'Věnování může mít nejvýš 60 znaků.',
     too_many_orders: 'Právě teď nejde objednávku odeslat. Zkuste to za pár minut, nebo nám zavolejte.'
   };
   var GENERIC = 'Objednávku se nepodařilo odeslat. Zkuste to znovu, nebo nám zavolejte na +420 799 022 333.';
@@ -127,6 +127,7 @@
     errBox.hidden = true;
 
     var name = form.elements.name, email = form.elements.email, phone = form.elements.phone;
+    var dedication = form.elements.dedication.value.trim();
     var c = current();
     var bad = false;
     if (kind === 'value' && !c.price) { $('vo-custom-err').hidden = false; bad = true; }
@@ -150,22 +151,31 @@
     btn.disabled = true;
     btn.textContent = 'Odesílám…';
 
-    api('rpc/order_voucher', {
-      method: 'POST',
-      body: JSON.stringify({
-        p_kind: kind,
-        p_amount: kind === 'value' ? c.price : null,
-        p_procedure: kind === 'procedure' ? c.procedure : null,
-        p_name: name.value.trim(),
-        p_email: email.value.trim(),
-        p_phone: phone.value.trim() || null
-      })
-    })
-      .then(function (r) {
-        return r.json().then(function (body) {
-          if (!r.ok) throw body;
-          return Array.isArray(body) ? body[0] : body;
+    var payload = {
+      p_kind: kind,
+      p_amount: kind === 'value' ? c.price : null,
+      p_procedure: kind === 'procedure' ? c.procedure : null,
+      p_name: name.value.trim(),
+      p_email: email.value.trim(),
+      p_phone: phone.value.trim() || null
+    };
+    if (dedication) payload.p_dedication = dedication;
+    function order(body) {
+      return api('rpc/order_voucher', { method: 'POST', body: JSON.stringify(body) }).then(function (r) {
+        return r.json().then(function (res) {
+          if (!r.ok) throw res;
+          return Array.isArray(res) ? res[0] : res;
         });
+      });
+    }
+    order(payload)
+      .catch(function (err) {
+        // Databáze ještě bez věnování (003-venovani.sql nespuštěn): objednat bez něj, ať objednávka neselže.
+        if (err && err.code === 'PGRST202' && payload.p_dedication) {
+          delete payload.p_dedication;
+          return order(payload);
+        }
+        throw err;
       })
       .then(function (res) {
         var done = $('vo-done');

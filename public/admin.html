@@ -86,6 +86,10 @@
       <form method="dialog">
         <h2 id="adm-confirm-title"></h2>
         <p id="adm-confirm-text"></p>
+        <div class="field adm-dialog__field" id="adm-confirm-field" hidden>
+          <label for="adm-confirm-input">Text na poukazu</label>
+          <input id="adm-confirm-input" type="text" maxlength="60" placeholder="např. Pro Janu k narozeninám">
+        </div>
         <div class="adm-dialog__actions">
           <button class="adm-btn" value="cancel" type="submit">Zrušit</button>
           <button class="btn btn--gold" value="ok" type="submit" id="adm-confirm-ok">Potvrdit</button>
