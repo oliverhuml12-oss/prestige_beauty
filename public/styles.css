@@ -683,3 +683,25 @@ a.adm-sub:hover { color: var(--accent); }
 .kind:has(input:checked) { border-color: var(--accent); background: var(--accent-tint); box-shadow: inset 0 0 0 1px var(--accent); }
 .kind:has(input:focus-visible) { outline: 2px solid var(--taupe-deep); outline-offset: 3px; }
 @media (max-width: 900px) { .kinds { grid-template-columns: minmax(0, 1fr); } }
+
+/* Partner benefits (7. 12. 2026): heading centered, each partner in its own thin gold frame, one colour. */
+.partners:not(.partners--page) .partners__head { flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.partners:not(.partners--page) .partners__head p { max-width: 36em; }
+.partners:not(.partners--page) .partners__head .perks__btn { margin: 6px 0 0; align-self: center; }
+.partners--page .partners__head { align-items: center; text-align: center; border-bottom: 0; padding-bottom: 12px; }
+.partners--page .partners__head p { max-width: 36em; }
+.partners--page .crumbs { justify-content: center; }
+.partners--page .partners__list { gap: 20px; margin-top: 24px; }
+.partners--page .partners__list li,
+.partners--page .partners__list li + li { padding: 28px 24px; border: 1px solid var(--gold); border-radius: 4px; background: var(--white); }
+.partners--page .partners__list .pl { color: var(--taupe-deep); opacity: 1; }
+.partners--page .partners__list b { color: var(--taupe-deep); }
+.partners__list--soon li { align-items: center; justify-content: center; min-height: 140px; }
+.partners__soon { margin: 0; font-family: var(--proc); font-size: 24px !important; line-height: 1.1; color: var(--taupe-deep) !important; text-align: center; }
+@media (max-width: 900px) {
+  .partners--page .partners__list { gap: 12px; }
+  .partners--page .partners__list li,
+  .partners--page .partners__list li + li,
+  .partners--page .partners__list li:nth-child(even) { padding: 20px 16px; border: 1px solid var(--gold); }
+  .partners__list--soon li { min-height: 100px; }
+}
