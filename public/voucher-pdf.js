@@ -112,10 +112,17 @@
     if (v.dedication) {
       var dSize = 28;
       while (F.ital.widthOfTextAtSize(v.dedication, dSize) > W * 0.48 && dSize > 14) dSize -= 1;
-      var dW = F.ital.widthOfTextAtSize(v.dedication, dSize) + 64, dH = dSize + 26;
+      var dW = F.ital.widthOfTextAtSize(v.dedication, dSize) + 72, dH = dSize + 30;
       // Střed mezi středem přechodu na pozadí (0,415 šířky, viz voucher-bg.jpg) a pravým okrajem.
       var dcx = (W * 0.415 + W) / 2, dy = FOOT + 22;
-      page.drawRectangle({ x: dcx - dW / 2, y: dy, width: dW, height: dH, color: C.cream });
+      var bx = dcx - dW / 2;
+      // Plný krémový box s dvojitým zlatým rámečkem a malými kosočtverci uprostřed boků.
+      page.drawRectangle({ x: bx, y: dy, width: dW, height: dH, color: C.cream, borderColor: C.gold, borderWidth: 1 });
+      page.drawRectangle({ x: bx + 4, y: dy + 4, width: dW - 8, height: dH - 8, borderColor: C.line, borderWidth: 0.5 });
+      [bx, bx + dW].forEach(function (x) {
+        var cy = dy + dH / 2, r = 5;
+        page.drawSvgPath('M 0 ' + (-r) + ' L ' + r + ' 0 L 0 ' + r + ' L ' + (-r) + ' 0 Z', { x: x, y: cy, color: C.gold });
+      });
       text(v.dedication, F.ital, dSize, dcx, dy + (dH - dSize * 0.7) / 2, C.ink);
     }
 
