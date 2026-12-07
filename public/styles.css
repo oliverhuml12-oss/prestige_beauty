@@ -725,7 +725,7 @@ a.adm-sub:hover { color: var(--accent); }
   .wa-bubble { right: 14px; bottom: 14px; padding: 7px 14px 7px 7px; gap: 9px; }
   .wa-bubble__icon { width: 36px; height: 36px; }
   .wa-bubble__icon svg { width: 19px; height: 19px; }
-  .wa-bubble__text b { font-size: 17px; }
+  .wa-bubble__text b { font-size: 15.5px; }
   .wa-bubble__text small { display: none; }
 }
 @media print { .wa-bubble { display: none; } }
