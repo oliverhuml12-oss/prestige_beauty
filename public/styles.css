@@ -495,7 +495,7 @@ section[id] { scroll-margin-top: 80px; }
 .vo-intro { padding-bottom: 48px; }
 .vo-intro .crumbs { margin-bottom: 20px; }
 .vo { padding: 64px 0 96px; }
-.vo__grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 72px; align-items: start; }
+.vo__grid { display: grid; grid-template-columns: minmax(0, 1fr) 460px; gap: 56px; align-items: start; }
 .vo__step { margin: 0 0 48px; padding: 0; border: 0; min-width: 0; }
 .vo__step legend { display: flex; align-items: baseline; gap: 16px; padding: 0; margin-bottom: 24px; font-family: var(--proc); font-size: var(--fs-h3); line-height: 1.1; }
 .vo__num { font-size: 18px; color: var(--accent); font-variant-numeric: tabular-nums; }
@@ -537,6 +537,40 @@ section[id] { scroll-margin-top: 80px; }
 .vo__done h2 { margin: 0 0 20px; font-family: var(--proc); font-weight: 400; font-size: var(--fs-h2); line-height: 1.05; }
 .vo__done p { font-size: 17px; color: var(--ink-soft); max-width: 36em; }
 .vo__done a { text-underline-offset: 4px; text-decoration-color: var(--accent); }
+
+/* Náhled poukazu: stejné rozměry jako PDF (voucher-pdf.js, 595,28 × 396,85 pt), 1 pt = var(--u). */
+@font-face { font-family: "VP Bodoni"; src: url("assets/fonts/BodoniModa-500.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "VP Serif"; src: url("assets/fonts/InstrumentSerif-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "VP Serif"; font-style: italic; src: url("assets/fonts/InstrumentSerif-Italic.ttf") format("truetype"); font-display: swap; }
+.vp { margin: 0 0 28px; container-type: inline-size; }
+.vp figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
+.vp__card { --u: calc(100cqw / 595.28); position: relative; aspect-ratio: 595.28 / 396.85; overflow: hidden; background: var(--cream) url("assets/voucher-bg.jpg") center / cover; box-shadow: 0 1px 2px rgba(46, 39, 35, .08), 0 12px 28px -12px rgba(46, 39, 35, .28); color: #2E2723; font-family: "Manrope", sans-serif; line-height: 1; }
+.vp__col { position: absolute; left: calc(var(--u) * 21); top: 0; width: calc(var(--u) * 202); height: 100%; text-align: center; }
+.vp__logo { position: absolute; left: 50%; top: calc(var(--u) * 22); height: calc(var(--u) * 46); width: auto; transform: translateX(-50%); }
+.vp__t { position: absolute; left: 0; right: 0; top: calc(var(--u) * (var(--b) - var(--s) * .8)); font-size: calc(var(--u) * var(--s)); letter-spacing: calc(var(--u) * var(--k)); padding-left: calc(var(--u) * var(--k)); white-space: nowrap; }
+.vp__brand { font-family: "VP Bodoni", serif; }
+.vp__brandsub { font-weight: 600; color: #4D433D; }
+.vp__kicker { font-family: "VP Bodoni", serif; color: #7A5C47; }
+.vp__rule { position: absolute; left: calc(50% - var(--u) * 70); top: calc(var(--u) * 157); width: calc(var(--u) * 140); height: max(1px, calc(var(--u) * .7)); background: #C9A46E; }
+.vp__body { position: absolute; left: calc(var(--u) * -20); right: calc(var(--u) * -20); top: calc(var(--u) * 165); display: flex; flex-direction: column; align-items: center; }
+.vp__title { font-family: "VP Serif", serif; line-height: .98; white-space: nowrap; }
+.vp__sub { margin-top: calc(var(--u) * 12); font-size: calc(var(--u) * 8); font-weight: 600; letter-spacing: calc(var(--u) * 2.4); padding-left: calc(var(--u) * 2.4); color: #4D433D; }
+.vp__sub:empty { display: none; }
+.vp__pill { margin-top: calc(var(--u) * 16); padding: 0 calc(var(--u) * 22) 0 calc(var(--u) * 24.2); height: calc(var(--u) * 24); display: inline-flex; align-items: center; background: #C9A46E; border: max(1px, calc(var(--u) * .8)) solid #E6CA93; color: #fff; font-size: calc(var(--u) * 10); font-weight: 600; letter-spacing: calc(var(--u) * 2.2); }
+.vp__pill:empty { display: none; }
+.vp__ded { position: absolute; left: 70.75%; bottom: calc(var(--u) * 87.5); transform: translateX(-50%); padding: 0 calc(var(--u) * 36); background: #FBF6F1; border: max(1px, calc(var(--u) * 1)) solid #C9A46E; box-shadow: inset 0 0 0 calc(var(--u) * 3) #FBF6F1, inset 0 0 0 calc(var(--u) * 3.5) #D9BFA9; display: flex; align-items: center; font-family: "VP Serif", serif; font-style: italic; white-space: nowrap; }
+.vp__ded::before, .vp__ded::after { content: ""; position: absolute; top: 50%; width: calc(var(--u) * 7.07); height: calc(var(--u) * 7.07); background: #C9A46E; transform: translate(-50%, -50%) rotate(45deg); }
+.vp__ded::before { left: 0; }
+.vp__ded::after { left: 100%; }
+.vp__foot { position: absolute; left: 0; right: 0; bottom: 0; height: 16.5%; padding: 0 calc(var(--u) * 18); background: #fff; border-top: max(1px, calc(var(--u) * 1)) solid #C9A46E; display: flex; align-items: center; justify-content: space-between; font-size: calc(var(--u) * 9); }
+.vp__sep { align-self: stretch; margin: calc(var(--u) * 14) 0; width: max(1px, calc(var(--u) * .5)); background: #D9BFA9; }
+.vp__lab { display: block; margin-bottom: calc(var(--u) * 4); font-size: calc(var(--u) * 6); font-weight: 600; letter-spacing: calc(var(--u) * 1.2); color: #6E625A; }
+.vp__code { width: calc(var(--u) * 92); text-align: center; }
+.vp__codebox { display: block; padding: calc(var(--u) * 6) 0; border: max(1px, calc(var(--u) * .8)) solid #C9A46E; font-size: calc(var(--u) * 11); font-weight: 600; letter-spacing: calc(var(--u) * .8); }
+.vp__it { display: flex; align-items: center; gap: calc(var(--u) * 8); line-height: 1.25; white-space: nowrap; }
+.vp__it .vp__lab { margin-bottom: calc(var(--u) * 2); }
+.vp__it b { font-weight: 600; }
+.vp__it svg { flex: none; width: calc(var(--u) * 17); height: calc(var(--u) * 17); fill: none; stroke: #7A5C47; stroke-width: 1.6; }
 
 @media (max-width: 900px) {
   .vo-intro { padding-bottom: 32px; }
