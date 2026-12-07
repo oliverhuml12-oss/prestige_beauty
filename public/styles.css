@@ -521,6 +521,7 @@ section[id] { scroll-margin-top: 80px; }
 .field__err, .vo__error { margin: 0; font-size: 14px; color: #A4452F; }
 .vo__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .vo__wide { grid-column: 1 / -1; }
+.vo__ded { margin-top: 20px; }
 .vo__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .vo__sum { position: sticky; top: calc(var(--header-h) + 24px); padding: 32px; border-radius: 6px; background: var(--cream); border: 1px solid var(--linen-line); }
 .vo__label { margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
@@ -636,3 +637,6 @@ a.adm-sub:hover { color: var(--accent); }
 /* Homepage partner teaser: heading, two sentences, button to partneri.html. */
 .partners:not(.partners--page) { padding: 40px 0 88px; }
 .partners:not(.partners--page) .partners__head { align-items: center; padding: 32px 0; margin: 0; border-top: 1px solid var(--linen-line); border-bottom: 1px solid var(--linen-line); }
+.adm-ded { margin-top: 4px; font-style: italic; color: var(--ink-soft); }
+.adm-link--sm { display: block; padding: 4px 0 0; font-size: 13px; font-weight: 500; }
+.adm-dialog__field { margin: -8px 0 24px; }

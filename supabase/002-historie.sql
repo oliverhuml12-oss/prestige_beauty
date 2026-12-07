@@ -56,6 +56,10 @@ begin
     insert into voucher_log (voucher_id, order_no, user_id, user_email, action, detail)
     values (new.id, new.order_no, v_uid, v_email, 'issued', new.code || ', platí do ' || to_char(new.valid_until, 'FMDD. FMMM. YYYY'));
   end if;
+  if new.dedication is distinct from old.dedication then
+    insert into voucher_log (voucher_id, order_no, user_id, user_email, action, detail)
+    values (new.id, new.order_no, v_uid, v_email, 'dedication', coalesce(new.dedication, '(bez věnování)'));
+  end if;
   if new.redeemed_at is distinct from old.redeemed_at then
     insert into voucher_log (voucher_id, order_no, user_id, user_email, action)
     values (new.id, new.order_no, v_uid, v_email, case when new.redeemed_at is not null then 'redeemed' else 'unredeemed' end);
