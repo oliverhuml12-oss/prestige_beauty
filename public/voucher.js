@@ -80,7 +80,69 @@
     var c = current();
     $('vo-item').textContent = c.item;
     $('vo-price').textContent = c.price ? kc(c.price) : '–';
+    preview(c);
   }
+
+  // ---- Náhled poukazu: stejná pravidla jako voucher-pdf.js (velikosti v bodech PDF, 1 pt = --u) ----
+  var measureCtx = document.createElement('canvas').getContext('2d');
+  function textW(str, font, size) { measureCtx.font = font.replace('%', '100px'); return measureCtx.measureText(str).width * size / 100; }
+  var SERIF = '%"VP Serif", Georgia, serif', ITAL = 'italic %"VP Serif", Georgia, serif';
+  function u(n) { return 'calc(var(--u) * ' + n + ')'; }
+  function wrap(str, size, maxW) {
+    var lines = [], line = '';
+    str.split(' ').forEach(function (w) {
+      var t = line ? line + ' ' + w : w;
+      if (line && textW(t, SERIF, size) > maxW) { lines.push(line); line = w; } else line = t;
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+  var validDate = (function () {
+    var now = new Date(), d = new Date(now.getFullYear(), now.getMonth() + (cfg.voucherValidMonths || 6), now.getDate());
+    return d.getDate() + '. ' + (d.getMonth() + 1) + '. ' + d.getFullYear();
+  })();
+  function preview(c) {
+    var titleEl = $('vp-title');
+    if (!titleEl || !measureCtx) return; // volá se i před inicializací (záložní ceník)
+    var title, sub = '', pill = '';
+    if (kind === 'value') {
+      title = c.price ? kc(c.price) : '– Kč';
+      sub = 'NA LIBOVOLNÉ OŠETŘENÍ';
+    } else {
+      var m = (c.item || '').match(/^(.*?)(?:,\s(.+))?$/);
+      title = m[1];
+      var parts = m[2] ? m[2].split(/,\s*/) : [];
+      pill = parts.filter(function (p) { return /minut/i.test(p); })[0] || '';
+      sub = parts.filter(function (p) { return p !== pill; }).join(', ');
+    }
+    var colW = 595.28 * 0.34, size = 40, lines = [title];
+    while (textW(title, SERIF, size) > colW && size > 30) size -= 1;
+    if (textW(title, SERIF, size) > colW) {
+      size = 36;
+      do { lines = wrap(title, size, colW); size -= 1; }
+      while ((lines.length > 2 || lines.some(function (l) { return textW(l, SERIF, size + 1) > colW; })) && size > 18);
+      size += 1;
+    }
+    titleEl.style.fontSize = u(size);
+    titleEl.textContent = '';
+    lines.forEach(function (l, i) { if (i) titleEl.appendChild(document.createElement('br')); titleEl.appendChild(document.createTextNode(l)); });
+    $('vp-sub').textContent = sub.toUpperCase();
+    $('vp-pill').textContent = pill.toUpperCase();
+    $('vp-valid').textContent = validDate;
+
+    var ded = form.elements.dedication.value.trim(), box = $('vp-ded');
+    box.hidden = !ded;
+    if (ded) {
+      var dSize = 28;
+      while (textW(ded, ITAL, dSize) > 595.28 * 0.48 && dSize > 14) dSize -= 1;
+      box.style.fontSize = u(dSize);
+      box.style.height = u(dSize + 30);
+      $('vp-ded-text').textContent = ded;
+    }
+  }
+  form.elements.dedication.addEventListener('input', update);
+  update();
+  if (document.fonts) Promise.all([document.fonts.load('40px "VP Serif"'), document.fonts.load('italic 28px "VP Serif"')]).then(update, function () {});
 
   form.querySelectorAll('input[name="kind"]').forEach(function (r) {
     r.addEventListener('change', function () {
