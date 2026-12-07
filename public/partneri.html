@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // iPhone Safari "Úplná verze stránky" only swaps the user agent to a Mac one and keeps the
+    // mobile viewport, so the phone layout stayed. Detect that (Mac UA + touch + phone-sized
+    // screen) and give the page a desktop-width viewport instead.
+    (function () {
+      if (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 0 &&
+          Math.min(screen.width, screen.height) < 600) {
+        document.querySelector('meta[name="viewport"]').setAttribute('content', 'width=1280');
+      }
+    })();
+  </script>
+  <title>Prestige partnerské benefity · Prestige Beauty Salon</title>
+  <meta name="description" content="Bonusy a speciální výhody pro klienty Prestige Beauty Salon u našich partnerů.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Instrument+Serif&family=Manrope:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#obsah">Přeskočit na obsah</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html" aria-label="Prestige Beauty Salon, úvod">
+        <img src="assets/logo.png" alt="" width="24" height="30">
+        <span class="brand__text"><span class="brand__word">PRESTIGE</span><span class="brand__sub">Beauty Salon</span></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Hlavní navigace">
+        <a href="headspa.html">Head spa</a>
+        <a href="plet.html">Péče o pleť</a>
+        <a href="telo.html">Péče o tělo</a>
+        <a href="poukazy.html">Dárkové poukazy</a>
+        <a href="pruvodce.html">Salon</a>
+        <a class="btn btn--gold site-nav__book" href="https://srv1.restime.app/prestige-beauty-salon/" target="_blank" rel="noopener">Rezervovat</a>
+      </nav>
+      <a class="btn btn--gold" href="https://srv1.restime.app/prestige-beauty-salon/" target="_blank" rel="noopener">Rezervovat</a>
+      <button type="button" class="burger" aria-expanded="false" aria-controls="site-nav" aria-label="Otevřít menu"><span aria-hidden="true"></span></button>
+    </div>
+  </header>
+
+  <main id="obsah" class="page-partners">
+    <section class="partners partners--page" aria-labelledby="partneri-title">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Drobečková navigace"><a href="index.html">Úvod</a><span aria-hidden="true">/</span><span aria-current="page">Partneři</span></nav>
+        <div class="partners__head">
+          <h1 id="partneri-title">Prestige partnerské benefity</h1>
+          <p>Péče o&nbsp;vás nekončí u&nbsp;nás. Díky našim partnerům můžete využívat zajímavé bonusy a&nbsp;speciální výhody i&nbsp;na dalších místech.</p>
+        </div>
+        <!-- Ukázkové nabídky a loga (kromě Form Factory vymyšlené): před spuštěním nahradit skutečnými partnery, jejich benefity a odkazy na jejich weby (každá dlaždice pak bude odkaz). -->
+        <ul class="partners__list">
+          <li><span class="pl pl--ff"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="4" width="4" height="4" fill="currentColor"/></svg><span>FORM<br>FACTORY</span></span><p><b>Fitness</b>Členové mají 10&nbsp;% slevu na tělo a&nbsp;regeneraci.</p></li>
+          <li><span class="pl pl--lino"><small>atelier</small>lino</span><p><b>Kadeřnictví</b>K&nbsp;head spa střih se slevou 15&nbsp;%.</p></li>
+          <li><span class="pl pl--koren"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M6 13V5M6 7C6 3.5 8.5 1.5 11 1.5 11 4.5 9 7 6 7ZM6 9C6 6.5 4 5 1.5 5 1.5 7.5 3.5 9 6 9Z" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>KOŘEN</span><p><b>Bistro</b>S&nbsp;poukazem od nás káva a&nbsp;dezert zdarma.</p></li>
+          <li><span class="pl pl--ohm"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="7" cy="7" r="1.6" fill="currentColor"/></svg>ohm studio</span><p><b>Jóga</b>První lekce zdarma pro naše klienty.</p></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <span class="brand__word brand__word--light">PRESTIGE</span>
+      <span class="site-footer__links">
+        <span>© 2026</span>
+      </span>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+  <script src="nav.js" defer></script>
+</body>
+</html>
