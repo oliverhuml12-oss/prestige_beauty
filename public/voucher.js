@@ -24,7 +24,7 @@
     { id: 'maderoterapie-30', name: 'Přístrojová maderoterapie', variant: '30 minut', price: 1490 }
   ];
 
-  var kind = 'value';
+  var kind = 'procedure';
   var procedures = [];
   var $ = function (id) { return document.getElementById(id); };
   var select = $('vo-proc');
@@ -82,10 +82,9 @@
     $('vo-price').textContent = c.price ? kc(c.price) : '–';
   }
 
-  form.querySelectorAll('[data-kind]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      kind = b.getAttribute('data-kind');
-      form.querySelectorAll('[data-kind]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+  form.querySelectorAll('input[name="kind"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      kind = r.value;
       form.querySelectorAll('[data-pane]').forEach(function (p) { p.hidden = p.getAttribute('data-pane') !== kind; });
       update();
     });
@@ -113,7 +112,7 @@
 
   var ERRORS = {
     invalid_amount: 'Zadejte částku od 500 do 50 000 Kč.',
-    invalid_procedure: 'Vybrané ošetření už není v nabídce. Obnovte stránku a vyberte znovu.',
+    invalid_procedure: 'Vybraná procedura už není v nabídce. Obnovte stránku a vyberte znovu.',
     invalid_email: 'Zadejte platný e-mail.',
     invalid_phone: 'Zkontrolujte telefon.',
     invalid_name: 'Vyplňte jméno.',
