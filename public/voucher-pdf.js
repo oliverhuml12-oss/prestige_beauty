@@ -111,15 +111,11 @@
     // ---- Věnování (vpravo dole nad patičkou) ----
     if (v.dedication) {
       var dSize = 28;
-      while (F.ital.widthOfTextAtSize(v.dedication, dSize) > W * 0.44 && dSize > 14) dSize -= 1;
+      while (F.ital.widthOfTextAtSize(v.dedication, dSize) > W * 0.48 && dSize > 14) dSize -= 1;
       var dW = F.ital.widthOfTextAtSize(v.dedication, dSize) + 64, dH = dSize + 26;
-      var dcx = W * 0.62, dy = FOOT + 22;
-      var r = dH / 2;
-      page.drawSvgPath(
-        'M ' + r + ' 0 H ' + (dW - r) + ' A ' + r + ' ' + r + ' 0 0 1 ' + (dW - r) + ' ' + dH +
-        ' H ' + r + ' A ' + r + ' ' + r + ' 0 0 1 ' + r + ' 0 Z',
-        { x: dcx - dW / 2, y: dy + dH, color: C.cream, opacity: 0.88 }
-      );
+      // Střed mezi středem přechodu na pozadí (0,415 šířky, viz voucher-bg.jpg) a pravým okrajem.
+      var dcx = (W * 0.415 + W) / 2, dy = FOOT + 22;
+      page.drawRectangle({ x: dcx - dW / 2, y: dy, width: dW, height: dH, color: C.cream });
       text(v.dedication, F.ital, dSize, dcx, dy + (dH - dSize * 0.7) / 2, C.ink);
     }
 
