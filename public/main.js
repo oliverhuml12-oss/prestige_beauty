@@ -25,13 +25,21 @@
 
   var warmTimer;
   function load(v) { if (v && !v.src) { v.preload = 'auto'; v.src = v.getAttribute('data-use'); } }
+  var lastVideo = null;
   function playVideo(index) {
     if (!useVideo) return;
+    // A slide that shares its clip with the previous slide continues it.
+    var prev = lastVideo, next = videos[index];
+    var resumeAt = prev && next && prev !== next && prev.getAttribute('data-use') === next.getAttribute('data-use') ? prev.currentTime : 0;
+    if (next) lastVideo = next;
     videos.forEach(function (v, i) {
       if (!v) return;
       if (i === index) {
         load(v);
-        if (v.currentTime) v.currentTime = 0;
+        if (resumeAt) {
+          if (v.readyState >= 1) v.currentTime = resumeAt;
+          else v.addEventListener('loadedmetadata', function () { v.currentTime = resumeAt; }, { once: true });
+        } else if (v.currentTime) v.currentTime = 0;
         if (!hero.classList.contains('is-offscreen')) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
       } else {
         v.pause();
