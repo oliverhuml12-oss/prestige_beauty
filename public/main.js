@@ -129,10 +129,12 @@
 // desktop when present. Reduced motion or data saver keeps the still image.
 (function () {
   var clips = Array.prototype.slice.call(document.querySelectorAll('video.ambient'));
+  var wide = window.matchMedia('(min-width: 901px)').matches;
+  // data-poster: the phone still, when phones get a different clip.
+  if (!wide) clips.forEach(function (v) { if (v.getAttribute('data-poster')) v.poster = v.getAttribute('data-poster'); });
   if (!clips.length || !('IntersectionObserver' in window)) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (navigator.connection && navigator.connection.saveData) return;
-  var wide = window.matchMedia('(min-width: 901px)').matches;
   function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
   clips.forEach(function (v) {
     v.addEventListener('playing', function () { v.classList.add('is-playing'); });
