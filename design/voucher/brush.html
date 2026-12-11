@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>*{margin:0}body{width:320px;height:66px;background:transparent;overflow:hidden}svg{display:block}</style></head><body>
+<svg width="320" height="66" viewBox="0 0 320 66">
+<defs>
+ <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#E3CDAE" stop-opacity="0"/><stop offset=".1" stop-color="#E6D2B6" stop-opacity=".9"/>
+  <stop offset=".5" stop-color="#ECDCC5" stop-opacity=".97"/><stop offset=".88" stop-color="#E8D6BD" stop-opacity=".95"/><stop offset="1" stop-color="#DCC3A0" stop-opacity=".0"/>
+ </linearGradient>
+ <filter id="r" x="-5%" y="-30%" width="110%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.015 0.3" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6"/></filter>
+ <filter id="r2" x="-5%" y="-50%" width="110%" height="200%"><feTurbulence type="fractalNoise" baseFrequency="0.03 0.7" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter>
+</defs>
+<filter id="soft" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="3.2"/></filter>
+<path d="M18,17 C90,12 220,11 300,15 C308,26 308,40 300,51 C220,56 90,56 22,51 C12,40 12,27 18,17 Z" fill="url(#g)" filter="url(#soft)"/>
+<g filter="url(#r)" opacity=".7"><path d="M22,20 C90,15 220,14 296,18 C302,28 302,38 296,48 C220,52 90,52 26,48 C18,38 18,28 22,20 Z" fill="url(#g)"/></g>
+<g id="br" filter="url(#r2)"></g>
+</svg>
+<script>
+let seed=21;const r=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};let h='';
+for(let i=0;i<80;i++){const y=11+r()*44;const e=Math.min(y-11,55-y)/22;
+ const x0=4+r()*20+(1-e)*r()*40, x1=316-r()*14-(1-e)*r()*60;const w=.5+r()*2.2,o=(.15+r()*.45)*(.4+e*.6);
+ const c=r()<.45?'#F5ECDF':(r()<.5?'#E2CCAD':'#D5BB95');const bend=(r()-.5)*3;
+ h+=`<path d="M${x0},${y} Q${(x0+x1)/2},${y+bend-1.5} ${x1},${y-.8+bend}" stroke="${c}" stroke-opacity="${o.toFixed(2)}" stroke-width="${w.toFixed(2)}" fill="none" stroke-linecap="round"/>`;}
+document.getElementById('br').innerHTML=h;
+</script></body></html>

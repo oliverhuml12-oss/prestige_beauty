@@ -370,9 +370,10 @@
       libs = Promise.all([loadScript('vendor/pdf-lib-1.17.1.min.js'), loadScript('vendor/fontkit-1.1.1.umd.min.js'), loadScript('voucher-pdf.js')]).then(function () {
         var get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.arrayBuffer(); }); };
         var files = {
-          cinzel500: 'assets/fonts/Cinzel-500.ttf', cinzel600: 'assets/fonts/Cinzel-600.ttf',
-          text: 'assets/fonts/Manrope-400.ttf', bold: 'assets/fonts/Manrope-600.ttf', ital: 'assets/fonts/InstrumentSerif-Italic.ttf',
-          bg: 'assets/voucher-bg.jpg', brush: 'assets/voucher-brush.png', gold: 'assets/voucher-gold.png', pill: 'assets/voucher-pill.png'
+          cinzel600: 'assets/fonts/Cinzel-600.ttf', cinzel700: 'assets/fonts/Cinzel-700.ttf',
+          serif: 'assets/fonts/Playfair-600.ttf', ital: 'assets/fonts/Playfair-Italic.ttf',
+          bg: 'assets/voucher-bg.jpg', brush: 'assets/voucher-brush.png',
+          gold: 'assets/voucher-gold.png', goldDark: 'assets/voucher-gold-dark.png', pill: 'assets/voucher-pill.png'
         };
         var keys = Object.keys(files);
         return Promise.all(keys.map(function (k) { return get(files[k]); })).then(function (bufs) {
