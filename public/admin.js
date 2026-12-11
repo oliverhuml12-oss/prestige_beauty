@@ -369,11 +369,17 @@
     if (!libs) {
       libs = Promise.all([loadScript('vendor/pdf-lib-1.17.1.min.js'), loadScript('vendor/fontkit-1.1.1.umd.min.js'), loadScript('voucher-pdf.js')]).then(function () {
         var get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.arrayBuffer(); }); };
-        return Promise.all([
-          get('assets/fonts/BodoniModa-500.ttf'), get('assets/fonts/InstrumentSerif-Regular.ttf'),
-          get('assets/fonts/Manrope-400.ttf'), get('assets/fonts/Manrope-600.ttf'), get('assets/logo.png'),
-          get('assets/fonts/InstrumentSerif-Italic.ttf'), get('assets/voucher-bg.jpg')
-        ]);
+        var files = {
+          cinzel500: 'assets/fonts/Cinzel-500.ttf', cinzel600: 'assets/fonts/Cinzel-600.ttf',
+          text: 'assets/fonts/Manrope-400.ttf', bold: 'assets/fonts/Manrope-600.ttf', ital: 'assets/fonts/InstrumentSerif-Italic.ttf',
+          bg: 'assets/voucher-bg.jpg', brush: 'assets/voucher-brush.png', gold: 'assets/voucher-gold.png', pill: 'assets/voucher-pill.png'
+        };
+        var keys = Object.keys(files);
+        return Promise.all(keys.map(function (k) { return get(files[k]); })).then(function (bufs) {
+          var out = {};
+          keys.forEach(function (k, i) { out[k] = bufs[i]; });
+          return out;
+        });
       });
       libs.catch(function () { libs = null; });
     }
