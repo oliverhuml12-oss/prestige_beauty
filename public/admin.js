@@ -371,7 +371,7 @@
         var get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.arrayBuffer(); }); };
         var files = {
           cinzel600: 'assets/fonts/Cinzel-600.ttf', cinzel700: 'assets/fonts/Cinzel-700.ttf',
-          serif: 'assets/fonts/Playfair-600.ttf', ital: 'assets/fonts/Playfair-Italic.ttf',
+          serif: 'assets/fonts/Playfair-600.ttf', ital: 'assets/fonts/EBGaramond-Italic.ttf',
           bg: 'assets/voucher-bg.jpg', brush: 'assets/voucher-brush.png',
           gold: 'assets/voucher-gold.png', goldDark: 'assets/voucher-gold-dark.png', pill: 'assets/voucher-pill.png'
         };
