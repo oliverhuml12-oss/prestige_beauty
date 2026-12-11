@@ -127,11 +127,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--taupe-deep); ou
 .slide.is-active { opacity: 1; visibility: visible; transition: opacity .8s ease, visibility 0s; }
 .slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .slide__video { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-/* Phones: the hero plays short clips instead of photos (set up in main.js). */
-.hero.has-video .slide__video { display: block; }
-/* The photo underneath is the clip's first frame on phones, so nothing flashes while it loads. Darker shade for legible text over moving footage. */
-.hero.has-video .slide img { object-position: center !important; } /* match the clip framing; beats the photos' inline crop */
-.hero.has-video .slide__shade { background: linear-gradient(0deg, rgba(46,39,35,.88) 0%, rgba(46,39,35,.64) 50%, rgba(46,39,35,.5) 100%); }
+/* Slides with a clip for this screen size play it over the photo (set up in main.js): phones get clips for every slide, desktop only where a wide clip exists. */
+.slide.has-video .slide__video { display: block; }
+/* The photo underneath is the clip's first frame, so nothing flashes while it loads. Darker shade for legible text over moving footage. */
+.slide.has-video img { object-position: center !important; } /* match the clip framing; beats the photos' inline crop */
+.slide.has-video .slide__shade { background: linear-gradient(0deg, rgba(46,39,35,.88) 0%, rgba(46,39,35,.64) 50%, rgba(46,39,35,.5) 100%); }
+@media (min-width: 901px) { .slide.has-video .slide__shade { background: linear-gradient(0deg, rgba(46,39,35,.78) 0%, rgba(46,39,35,.4) 45%, rgba(46,39,35,.18) 100%); } } /* desktop: text sits bottom-left only */
 .slide__shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(46,39,35,.6) 0%, rgba(46,39,35,.14) 55%, rgba(46,39,35,0) 75%); }
 .slide__body { position: absolute; left: 0; right: 0; bottom: 96px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .slide__title { margin: 0; font-family: var(--proc); font-weight: 400; font-size: var(--fs-display); line-height: 1; letter-spacing: -.015em; }
@@ -211,13 +212,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--taupe-deep); ou
 .guide__btn { grid-area: btn; align-self: end; justify-self: end; white-space: nowrap; }
 .cats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
 .cat { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 6px; text-decoration: none; }
-.cat > img {
+.cat > img, .cat > video {
   display: block; width: 100%; aspect-ratio: 1 / 1.08; object-fit: cover;
   -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
   mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
   transition: transform .8s var(--ease);
 }
-.cat:hover > img { transform: scale(1.04); }
+.cat:hover > img, .cat:hover > video { transform: scale(1.04); }
 /* Label sits on the plain background below the faded photo, not over it. */
 .cat__text { margin-top: 14px; display: grid; grid-template-columns: 52px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 14px; align-items: center; }
 .cat__icon { grid-row: span 2; width: 52px; height: 52px; object-fit: contain; }
@@ -329,6 +330,8 @@ section[id] { scroll-margin-top: 80px; }
 /* Category intro: photo across the full band, darkened, white text on top. */
 .cat-intro { position: relative; overflow: hidden; background: var(--ink); color: var(--white); }
 .cat-intro__img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; }
+.cat-intro video.cat-intro__img { opacity: 0; transition: opacity .6s ease; }
+.cat-intro video.cat-intro__img.is-playing { opacity: 1; }
 .cat-intro::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(46,39,35,.78) 0%, rgba(46,39,35,.55) 45%, rgba(46,39,35,.25) 100%); }
 .cat-intro__grid { display: flex; align-items: flex-end; min-height: 480px; padding-top: 56px; padding-bottom: 64px; }
 .cat-intro__text { position: relative; z-index: 2; max-width: 600px; }
