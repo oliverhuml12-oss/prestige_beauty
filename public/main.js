@@ -8,18 +8,27 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var current = 0;
 
-  // Phones only: swap the hero photos for short muted clips. Each clip loads
-  // just before it is needed, and only the visible one plays.
-  var videos = Array.prototype.slice.call(hero.querySelectorAll('.slide__video'));
+  // Each slide may carry a muted clip: data-src for phones, data-src-wide for
+  // desktop. A slide without a clip for this screen keeps its photo. Each clip
+  // loads just before it is needed, and only the visible one plays.
+  var wide = window.matchMedia('(min-width: 901px)').matches;
   var saveData = navigator.connection && navigator.connection.saveData;
-  var useVideo = videos.length && !reduceMotion && !saveData &&
-    window.matchMedia('(max-width: 900px)').matches;
+  var videos = Array.prototype.slice.call(hero.querySelectorAll('.slide__video')).map(function (v) {
+    var src = v.getAttribute(wide ? 'data-src-wide' : 'data-src');
+    if (!src) return null;
+    v.setAttribute('data-use', src);
+    v.parentNode.classList.add('has-video');
+    return v;
+  });
+  var useVideo = !reduceMotion && !saveData && videos.some(Boolean);
+  if (!useVideo) hero.querySelectorAll('.slide.has-video').forEach(function (s) { s.classList.remove('has-video'); });
 
   var warmTimer;
-  function load(v) { if (v && !v.src) { v.preload = 'auto'; v.src = v.getAttribute('data-src'); } }
+  function load(v) { if (v && !v.src) { v.preload = 'auto'; v.src = v.getAttribute('data-use'); } }
   function playVideo(index) {
     if (!useVideo) return;
     videos.forEach(function (v, i) {
+      if (!v) return;
       if (i === index) {
         load(v);
         if (v.currentTime) v.currentTime = 0;
@@ -31,17 +40,17 @@
     // Fetch the next clip once this one has had time to start, so they never
     // compete for bandwidth during the cross-fade.
     clearTimeout(warmTimer);
-    warmTimer = setTimeout(function () { load(videos[(index + 1) % videos.length]); }, 1500);
+    warmTimer = setTimeout(function () { load(videos[(index + 1) % videos.length]); }, 1500); // load() ignores slides without a clip
   }
   // Decode nothing while the hero is scrolled away or the tab is hidden.
   function syncPlayback() {
     if (!useVideo) return;
     var v = videos[current];
+    if (!v) return;
     if (hero.classList.contains('is-offscreen') || document.hidden) v.pause();
     else if (v.src && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
   }
   document.addEventListener('visibilitychange', syncPlayback);
-  if (useVideo) hero.classList.add('has-video');
 
   function run(tab) {
     tabs.forEach(function (t) { t.classList.remove('is-running'); });
@@ -104,6 +113,37 @@
     hero.querySelectorAll('.slide img').forEach(function (img) { if (img.decode) img.decode().catch(function () {}); });
     run(tabs[0]);
   }
+})();
+
+
+// Ambient clips outside the hero (head spa card, category intro): load once
+// near the viewport, play only while visible. data-src-wide is used on
+// desktop when present. Reduced motion or data saver keeps the still image.
+(function () {
+  var clips = Array.prototype.slice.call(document.querySelectorAll('video.ambient'));
+  if (!clips.length || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (navigator.connection && navigator.connection.saveData) return;
+  var wide = window.matchMedia('(min-width: 901px)').matches;
+  function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  clips.forEach(function (v) {
+    v.addEventListener('playing', function () { v.classList.add('is-playing'); });
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) {
+        if (!v.src) { v.preload = 'auto'; v.src = (wide && v.getAttribute('data-src-wide')) || v.getAttribute('data-src'); }
+        if (!document.hidden) play(v);
+      } else if (v.src) {
+        v.pause();
+      }
+    });
+  }, { rootMargin: '200px 0px' });
+  clips.forEach(function (v) { io.observe(v); });
+  document.addEventListener('visibilitychange', function () {
+    clips.forEach(function (v) { if (!v.src) return; if (document.hidden) v.pause(); });
+  });
 })();
 
 
