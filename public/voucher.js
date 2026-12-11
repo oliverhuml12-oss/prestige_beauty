@@ -90,7 +90,7 @@
   // (ascent 100 %, descent 0), takže s line-height 1 leží účaří přesně na spodní hraně prvku.
   var V = window.PrestigeVoucherPdf, Lt = V && V.layout;
   var measureCtx = document.createElement('canvas').getContext('2d');
-  var CINZEL = '600 %"VP Cinzel", Georgia, serif', SANS = '600 %"VP Sans", sans-serif', ITAL = 'italic %"VP Italic", Georgia, serif';
+  var CINZEL = '700 %"VP Cinzel", Georgia, serif', ITAL = 'italic %"VP Italic", Georgia, serif';
   function textW(str, font, size, track) {
     measureCtx.font = font.replace('%', '100px');
     return measureCtx.measureText(str).width * size / 100 + (track || 0) * (Array.from(str).length - 1);
@@ -151,7 +151,7 @@
     pillEl.hidden = !cnt.pill;
     if (cnt.pill) {
       var P = Lt.pill, top = y + (cnt.sub ? P.afterSub : P.afterTitle);
-      var pw = textW(cnt.pill, SANS, P.size, P.track) + P.padL + P.padR;
+      var pw = textW(cnt.pill, CINZEL, P.size, P.track) + P.padL + P.padR;
       pillEl.style.left = u(Lt.cx - pw / 2); pillEl.style.top = u(top);
       pillEl.style.width = u(pw); pillEl.style.height = u(P.h);
       var pt = $('vp-pill-text');
@@ -172,7 +172,7 @@
   }
   form.elements.dedication.addEventListener('input', update);
   update();
-  if (document.fonts) Promise.all([document.fonts.load('600 40px "VP Cinzel"'), document.fonts.load('600 10px "VP Sans"'), document.fonts.load('italic 28px "VP Italic"')]).then(update, function () {});
+  if (document.fonts) Promise.all([document.fonts.load('700 40px "VP Cinzel"'), document.fonts.load('600 20px "VP Cinzel"'), document.fonts.load('italic 28px "VP Italic"')]).then(update, function () {});
 
   form.querySelectorAll('input[name="kind"]').forEach(function (r) {
     r.addEventListener('change', function () {

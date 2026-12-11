@@ -18,15 +18,15 @@
 
   // Rozměry v bodech PDF, y měřené od horního okraje (stejně jako v CSS náhledu).
   var L = {
-    W: 595.28, H: 396.85, FOOT: 62, cx: 126, colW: 196,
-    brand: { y: 95, size: 21.5, track: 3.4 },
-    brandSub: { y: 112.5, size: 6.4, track: 3.4 },
-    kicker: { y: 152.5, size: 16, track: 1.3 },
-    titleTop: 183.5, titleTrack: 0.4, lead: 0.98, cap: 0.7,
-    sub: { gap: 22.5, size: 7.6, track: 2.6 },
-    pill: { h: 24.3, size: 10, track: 2.4, padL: 28.4, padR: 26, afterSub: 18.4, afterTitle: 31 },
-    brush: { x: 245, y: 240, w: 350, h: 80 },
-    ded: { cx: 425, cy: 281, max: 27, min: 14, maxW: 270 }
+    W: 595.28, H: 396.85, FOOT: 55, cx: 122, colW: 192,
+    brand: { y: 96, size: 23.5, track: 1.2 },
+    brandSub: { y: 109, size: 7.4, track: 2.7 },
+    kicker: { y: 149, size: 19.5, track: 0.2 },
+    titleTop: 178.5, titleTrack: 0.2, lead: 0.97, cap: 0.7,
+    sub: { gap: 19, size: 8.8, track: 2.4 },
+    pill: { h: 21, size: 11.5, track: 1.8, padL: 27.8, padR: 26, afterSub: 13, afterTitle: 22 },
+    brush: { x: 176, y: 251, w: 320, h: 66 },
+    ded: { cx: 336, cy: 284, max: 25, min: 13, maxW: 270 }
   };
 
   // Velikost a řádky názvu: nejdřív jeden řádek (42 → 30 pt), pak dva řádky (36 → 18 pt).
@@ -63,7 +63,7 @@
     var rgb = PDFLib.rgb;
     var hex = function (h) { return rgb(parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255); };
     var C = {
-      ink: hex('#2F2722'), soft: hex('#4D433D'), sub: hex('#3F342D'), label: hex('#7A6A5E'), pillInk: hex('#3A2A18'),
+      ink: hex('#2B211C'), soft: hex('#3A2E27'), sub: hex('#3A2E27'), label: hex('#5E4B3C'), pillInk: hex('#2E2014'),
       gold: hex('#C29A5A'), icon: hex('#A57B3E'), shadow: hex('#5A3C19'), white: hex('#FFFFFF')
     };
 
@@ -72,16 +72,16 @@
     doc.setTitle('Dárkový poukaz ' + v.code);
     doc.setAuthor('Prestige Beauty Salon');
     var F = {
-      brand: await doc.embedFont(A.cinzel500, { subset: true }),
-      cinzel: await doc.embedFont(A.cinzel600, { subset: true }),
-      text: await doc.embedFont(A.text, { subset: true }),
-      bold: await doc.embedFont(A.bold, { subset: true }),
+      brand: await doc.embedFont(A.cinzel600, { subset: true }),
+      cinzel: await doc.embedFont(A.cinzel700, { subset: true }),
+      serif: await doc.embedFont(A.serif, { subset: true }),
       ital: await doc.embedFont(A.ital, { subset: true })
     };
     var img = {
       bg: await doc.embedJpg(A.bg),
       brush: await doc.embedPng(A.brush),
       gold: await doc.embedPng(A.gold),
+      goldDark: await doc.embedPng(A.goldDark),
       pill: await doc.embedPng(A.pill)
     };
 
@@ -109,7 +109,7 @@
     }
     // Zlatý text: řádky jako ořezová cesta, přes ně svislý zlatý přechod (voucher-gold.png).
     // box = { top, bottom } v PDF souřadnicích, přes který se přechod natáhne.
-    function goldText(lines, font, size, track, baselines, box) {
+    function goldText(lines, font, size, track, baselines, box, grad) {
       var O = PDFLib, key = page.node.newFontDictionary(font.name, font.ref);
       var ops = [O.pushGraphicsState(), O.beginText(), O.setFontAndSize(key, size), O.setCharacterSpacing(track),
         O.setTextRenderingMode(O.TextRenderingMode.Clip)];
@@ -121,16 +121,16 @@
       });
       ops.push(O.endText());
       page.pushOperators.apply(page, ops);
-      page.drawImage(img.gold, { x: minX - 2, y: box.bottom, width: maxX - minX + 4, height: box.top - box.bottom });
+      page.drawImage(grad || img.gold, { x: minX - 2, y: box.bottom, width: maxX - minX + 4, height: box.top - box.bottom });
       page.pushOperators(O.popGraphicsState());
     }
 
     // ---- Levý sloupec ----
     var cx = L.cx;
     text('PRESTIGE', F.brand, L.brand.size, cx, Y(L.brand.y), C.ink, L.brand.track);
-    text('BEAUTY SALON', F.bold, L.brandSub.size, cx, Y(L.brandSub.y), C.soft, L.brandSub.track);
+    text('BEAUTY SALON', F.brand, L.brandSub.size, cx, Y(L.brandSub.y), C.soft, L.brandSub.track);
     var k = L.kicker;
-    goldText(['DÁRKOVÝ POUKAZ'], F.cinzel, k.size, k.track, [Y(k.y)], { top: Y(k.y - k.size * 1.05), bottom: Y(k.y + k.size * 0.05) });
+    goldText(['DÁRKOVÝ POUKAZ'], F.cinzel, k.size, k.track, [Y(k.y)], { top: Y(k.y - k.size * 1.05), bottom: Y(k.y + k.size * 0.05) }, img.goldDark);
 
     var c = content(v);
     var fit = fitTitle(c.title, function (s, sz) { return width(s, F.cinzel, sz, L.titleTrack); });
@@ -146,16 +146,15 @@
     goldText(fit.lines, F.cinzel, size, L.titleTrack, bases.map(Y), { top: Y(L.titleTop - size * 0.3), bottom: Y(last + size * 0.08) });
 
     var y = last;
-    if (c.sub) { y += L.sub.gap; text(c.sub, F.bold, L.sub.size, cx, Y(y), C.sub, L.sub.track); }
+    if (c.sub) { y += L.sub.gap; text(c.sub, F.brand, L.sub.size, cx, Y(y), C.sub, L.sub.track); }
     if (c.pill) {
       var P = L.pill;
       var top = y + (c.sub ? P.afterSub : P.afterTitle);
-      var pw = width(c.pill, F.bold, P.size, P.track) + P.padL + P.padR;
+      var pw = width(c.pill, F.cinzel, P.size, P.track) + P.padL + P.padR;
       var px = cx - pw / 2;
-      page.drawRectangle({ x: px, y: Y(top + P.h + 1), width: pw, height: P.h, color: C.shadow, opacity: 0.14 });
+      page.drawRectangle({ x: px, y: Y(top + P.h + 0.8), width: pw, height: P.h, color: C.shadow, opacity: 0.1 });
       page.drawImage(img.pill, { x: px, y: Y(top + P.h), width: pw, height: P.h });
-      page.drawRectangle({ x: px + 0.3, y: Y(top + P.h - 0.3), width: pw - 0.6, height: P.h - 0.6, borderColor: hex('#FFF0CD'), borderWidth: 0.6, borderOpacity: 0.8 });
-      text(c.pill, F.bold, P.size, px + P.padL - P.track, Y(top + P.h / 2 + P.size * 0.36), C.pillInk, P.track, 'left');
+      text(c.pill, F.cinzel, P.size, px + P.padL - P.track, Y(top + P.h / 2 + P.size * 0.36), C.pillInk, P.track, 'left');
     }
 
     // ---- Věnování na tahu štětcem ----
@@ -174,10 +173,10 @@
       tel: 'M6.5 3.5l3 3-2 2.5c1.2 2.6 3.3 4.7 5.5 5.5l2.5-2 3 3-2 3C10 18 6 14 3.5 6.5z',
       web: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M3 12h18 M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9 M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9'
     };
-    var VAL = 8.6, LAB = 5.8, LT = 1.3, IC = 17, GAP = 8;
+    var VAL = 8.4, LAB = 5.8, LT = 0.9, IC = 16, GAP = 7;
     // Sloupce: kód, platnost, adresa, telefon, web. Šířky podle obsahu, volné místo rozdělit rovnoměrně.
     var items = [
-      { code: true, w: 96 },
+      { code: true, w: 92 },
       { icon: 'cal', l1: 'PLATNOST DO', l2: czDate(v.valid_until), label: true },
       { icon: 'pin', l1: 'Husitská 106/1', l2: 'Praha 3' },
       { icon: 'tel', l1: '+420 799 022 333' },
@@ -185,8 +184,8 @@
     ];
     items.forEach(function (it) {
       if (it.code) return;
-      var t1 = it.label ? width(it.l1, F.bold, LAB, LT) : width(it.l1, F.text, VAL);
-      var t2 = it.l2 ? width(it.l2, it.label ? F.bold : F.text, VAL) : 0;
+      var t1 = it.label ? width(it.l1, F.cinzel, LAB, LT) : width(it.l1, F.serif, VAL);
+      var t2 = it.l2 ? width(it.l2, F.serif, VAL) : 0;
       it.w = IC + GAP + Math.max(t1, t2);
     });
     var PAD = 20;
@@ -200,20 +199,20 @@
       }
       if (it.code) {
         var c0 = x + it.w / 2;
-        text('KÓD POUKAZU', F.bold, LAB, c0, midY + 12, C.label, LT);
-        page.drawRectangle({ x: x, y: midY - 18, width: it.w, height: 24, color: C.white, opacity: 0.7, borderColor: C.gold, borderWidth: 0.8 });
-        text(v.code, F.bold, 11, c0, midY - 10, C.ink, 1.4);
+        text('KÓD POUKAZU', F.cinzel, LAB, c0, midY + 11, C.label, LT);
+        page.drawRectangle({ x: x, y: midY - 16, width: it.w, height: 21, color: C.white, opacity: 0.85, borderColor: C.gold, borderWidth: 0.8 });
+        text(v.code, F.cinzel, 11, c0, midY - 9.5, C.ink, 1.2);
       } else {
         page.drawSvgPath(ICON[it.icon], { x: x - 0.5, y: midY + IC / 2, scale: IC / 24, borderColor: C.icon, borderWidth: 1.5 });
         var tx = x + IC + GAP;
         if (it.label) {
-          text(it.l1, F.bold, LAB, tx, midY + 2, C.label, LT, 'left');
-          text(it.l2, F.bold, VAL, tx, midY - 10, C.ink, 0, 'left');
+          text(it.l1, F.cinzel, LAB, tx, midY + 2, C.label, LT, 'left');
+          text(it.l2, F.serif, VAL, tx, midY - 9, C.ink, 0, 'left');
         } else if (it.l2) {
-          text(it.l1, F.text, VAL, tx, midY + 1.5, C.ink, 0, 'left');
-          text(it.l2, F.text, VAL, tx, midY - 10, C.ink, 0, 'left');
+          text(it.l1, F.serif, VAL, tx, midY + 1.5, C.ink, 0, 'left');
+          text(it.l2, F.serif, VAL, tx, midY - 10, C.ink, 0, 'left');
         } else {
-          text(it.l1, F.text, VAL, tx, midY - 3.5, C.ink, 0, 'left');
+          text(it.l1, F.serif, VAL, tx, midY - 3.5, C.ink, 0, 'left');
         }
       }
       x += it.w + space;
