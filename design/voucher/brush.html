@@ -2,8 +2,8 @@
 <svg width="320" height="66" viewBox="0 0 320 66">
 <defs>
  <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
-  <stop offset="0" stop-color="#E3CDAE" stop-opacity="0"/><stop offset=".1" stop-color="#E6D2B6" stop-opacity=".9"/>
-  <stop offset=".5" stop-color="#ECDCC5" stop-opacity=".97"/><stop offset=".88" stop-color="#E8D6BD" stop-opacity=".95"/><stop offset="1" stop-color="#DCC3A0" stop-opacity=".0"/>
+  <stop offset="0" stop-color="#C99D58" stop-opacity="0"/><stop offset=".1" stop-color="#D2AA66" stop-opacity=".92"/>
+  <stop offset=".5" stop-color="#E6C98F" stop-opacity=".98"/><stop offset=".88" stop-color="#D8B474" stop-opacity=".96"/><stop offset="1" stop-color="#C39553" stop-opacity="0"/>
  </linearGradient>
  <filter id="r" x="-5%" y="-30%" width="110%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.015 0.3" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6"/></filter>
  <filter id="r2" x="-5%" y="-50%" width="110%" height="200%"><feTurbulence type="fractalNoise" baseFrequency="0.03 0.7" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter>
@@ -17,7 +17,7 @@
 let seed=21;const r=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};let h='';
 for(let i=0;i<80;i++){const y=11+r()*44;const e=Math.min(y-11,55-y)/22;
  const x0=4+r()*20+(1-e)*r()*40, x1=316-r()*14-(1-e)*r()*60;const w=.5+r()*2.2,o=(.15+r()*.45)*(.4+e*.6);
- const c=r()<.45?'#F5ECDF':(r()<.5?'#E2CCAD':'#D5BB95');const bend=(r()-.5)*3;
+ const c=r()<.4?'#F3DFB2':(r()<.5?'#CFA35E':'#B98A45');const bend=(r()-.5)*3;
  h+=`<path d="M${x0},${y} Q${(x0+x1)/2},${y+bend-1.5} ${x1},${y-.8+bend}" stroke="${c}" stroke-opacity="${o.toFixed(2)}" stroke-width="${w.toFixed(2)}" fill="none" stroke-linecap="round"/>`;}
 document.getElementById('br').innerHTML=h;
 </script></body></html>

@@ -25,8 +25,8 @@
     titleTop: 178.5, titleTrack: 0.2, lead: 0.97, cap: 0.7,
     sub: { gap: 19, size: 8.8, track: 2.4 },
     pill: { h: 21, size: 11.5, track: 1.8, padL: 27.8, padR: 26, afterSub: 13, afterTitle: 22 },
-    brush: { x: 176, y: 251, w: 320, h: 66 },
-    ded: { cx: 336, cy: 284, max: 25, min: 13, maxW: 270 }
+    brush: { x: 252, y: 251, w: 320, h: 66 },
+    ded: { cx: 412, cy: 284, max: 25, min: 13, maxW: 265 }
   };
 
   // Velikost a řádky názvu: nejdřív jeden řádek (42 → 30 pt), pak dva řádky (36 → 18 pt).
