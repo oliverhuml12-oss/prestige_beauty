@@ -133,6 +133,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--taupe-deep); ou
 .slide.has-video img { object-position: center !important; } /* match the clip framing; beats the photos' inline crop */
 .slide.has-video .slide__shade { background: linear-gradient(0deg, rgba(46,39,35,.88) 0%, rgba(46,39,35,.64) 50%, rgba(46,39,35,.5) 100%); }
 @media (min-width: 901px) { .slide.has-video .slide__shade { background: linear-gradient(0deg, rgba(46,39,35,.78) 0%, rgba(46,39,35,.4) 45%, rgba(46,39,35,.18) 100%); } } /* desktop: text sits bottom-left only */
+/* Phones: the skin care slide is a still photo with a slow Ken Burns zoom while it is shown.
+   The zoom resets only after the slide has faded out, so it never jumps back on screen. */
+@media (max-width: 900px) {
+  .slide--zoom img { transform: scale(1); transform-origin: 62% 30%; transition: transform 0s linear .8s; will-change: transform; }
+  .slide--zoom.is-active img { transform: scale(1.14); transition: transform 7s cubic-bezier(.33, 0, .4, 1); }
+  .slide--zoom .slide__shade { background: linear-gradient(0deg, rgba(46,39,35,.88) 0%, rgba(46,39,35,.64) 50%, rgba(46,39,35,.5) 100%); } /* same shade as the other phone slides */
+}
 .slide__shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(46,39,35,.6) 0%, rgba(46,39,35,.14) 55%, rgba(46,39,35,0) 75%); }
 .slide__body { position: absolute; left: 0; right: 0; bottom: 96px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .slide__title { margin: 0; font-family: var(--proc); font-weight: 400; font-size: var(--fs-display); line-height: 1; letter-spacing: -.015em; }
@@ -485,6 +492,7 @@ section[id] { scroll-margin-top: 80px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .slide, .slide.is-active, .cat > img, .btn { transition: none; }
+  .slide--zoom img, .slide--zoom.is-active img { transform: none; transition: none; }
   .rit.is-open .rit__panel { animation: none; }
 }
 
