@@ -1,11 +1,14 @@
-# Podklady dárkového poukazu
+# Dárkový poukaz – šablony
 
-Zdroj grafiky, kterou PDF (`public/voucher-pdf.js`) i náhled na `poukazy.html` jen skládají dohromady.
+Grafika poukazu je Oliverova šablona z InDesignu (DL, 210 × 95 mm), převzatá 1:1:
 
-- `bg.html`: pozadí poukazu 595,28 × 396,85 pt bez textů (fotka polic `public/assets/police.webp` s teplým laděním, krémový přechod, zlaté saténové stuhy, zlaté logo `logo-gold.png`, linka pod nadpisem, podklad patičky).
-- `brush.py` (`python3 design/voucher/brush.py`, potřebuje numpy + Pillow): béžový tah štětcem pod věnováním (320 × 66 pt, 1280 × 264 px, průhledný) → `bake-brush.png`.
-- `bake.js` (`node design/voucher/bake.js`, potřebuje Playwright): vyrenderuje `bake-bg.png`.
-  Potom `bake-bg.png` zmenšit na 2400 × 1600 → `public/assets/voucher-bg.jpg` (JPEG ~88) a `bake-brush.png` → `public/assets/voucher-brush.png`.
-- Písma: Cinzel 600/700, Playfair Display 600 a EB Garamond Italic (věnování, zúžené na latinku) jako statické řezy v `public/assets/fonts/`
-  (z proměnných fontů Google Fonts přes `fonttools varLib.instancer … wght=700`), protože pdf-lib proměnné fonty neumí.
-- Zlaté přechody textu a štítku: `public/assets/voucher-gold.png`, `voucher-gold-dark.png`, `voucher-pill.png` (svislé proužky 4 px).
+- `public/assets/voucher/dl-web.pdf` – poukaz bez věnování, `dl-web-venovani.pdf` – s tahem štětcem pro věnování.
+- `public/assets/voucher/dl-web.jpg`, `dl-web-venovani.jpg` – tytéž stránky vyrenderované pro náhled na webu:
+  `pdftoppm -r 220 -jpeg -jpegopt quality=86 -singlefile dl-web.pdf dl-web`.
+
+`public/voucher-pdf.js` vloží šablonu do PDF jako vektorovou stránku (pdf-lib `embedPdf`) a dopíše jen proměnné texty:
+procedura nebo částka (Cinzel 900, měděný přechod `voucher-copper.png`), délka (Cinzel 700), věnování (EB Garamond Italic)
+a kód poukazu svisle vedle textu o platnosti (Open Sans). Rozložení počítá `plan()`, které používá i náhled (`voucher.js`).
+
+Při nové verzi šablony z InDesignu stačí vyměnit oba PDF a znovu vyrenderovat JPG; pokud se posune volné místo pro texty,
+upravit `L.band`, `L.cx`, `L.ded` a `L.code` ve `voucher-pdf.js`.

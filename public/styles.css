@@ -549,36 +549,23 @@ section[id] { scroll-margin-top: 80px; }
 .vo__done p { font-size: 17px; color: var(--ink-soft); max-width: 36em; }
 .vo__done a { text-underline-offset: 4px; text-decoration-color: var(--accent); }
 
-/* Náhled poukazu: stejné rozměry jako PDF (voucher-pdf.js, 595,28 × 396,85 pt), 1 pt = var(--u).
-   Pozice textů nastavuje voucher.js podle PrestigeVoucherPdf.layout. Písma VP* mají ascent 100 % a descent 0,
+/* Náhled poukazu: Oliverova šablona DL (assets/voucher/dl-web*.jpg z dl-web*.pdf), 595,276 × 269,291 pt, 1 pt = var(--u).
+   Pozice textů nastavuje voucher.js podle PrestigeVoucherPdf.plan(). Písma VP* mají ascent 100 % a descent 0,
    takže s line-height 1 je účaří na spodní hraně prvku (top = účaří − velikost). */
-@font-face { font-family: "VP Cinzel"; font-weight: 600; src: url("assets/fonts/Cinzel-600.ttf") format("truetype"); font-display: swap; ascent-override: 100%; descent-override: 0%; line-gap-override: 0%; }
 @font-face { font-family: "VP Cinzel"; font-weight: 700; src: url("assets/fonts/Cinzel-700.ttf") format("truetype"); font-display: swap; ascent-override: 100%; descent-override: 0%; line-gap-override: 0%; }
-@font-face { font-family: "VP Serif"; font-weight: 600; src: url("assets/fonts/Playfair-600.ttf") format("truetype"); font-display: swap; ascent-override: 100%; descent-override: 0%; line-gap-override: 0%; }
+@font-face { font-family: "VP Cinzel"; font-weight: 900; src: url("assets/fonts/Cinzel-900.ttf") format("truetype"); font-display: swap; ascent-override: 100%; descent-override: 0%; line-gap-override: 0%; }
 @font-face { font-family: "VP Italic"; font-style: italic; src: url("assets/fonts/EBGaramond-Italic.ttf") format("truetype"); font-display: swap; ascent-override: 100%; descent-override: 0%; line-gap-override: 0%; }
+@font-face { font-family: "VP Sans"; src: url("assets/fonts/OpenSans-400.ttf") format("truetype"); font-display: swap; }
 .vp { margin: 0 0 28px; container-type: inline-size; }
 .vp figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
-.vp__card { --u: calc(100cqw / 595.28); position: relative; aspect-ratio: 595.28 / 396.85; overflow: hidden; background: #F8EEE1 url("assets/voucher-bg.jpg") center / cover; box-shadow: 0 1px 2px rgba(46, 39, 35, .08), 0 12px 28px -12px rgba(46, 39, 35, .28); color: #2B211C; font-family: "VP Cinzel", serif; font-weight: 600; line-height: 1; }
-.vp__t { position: absolute; line-height: 1; white-space: nowrap; box-sizing: border-box; }
-.vp__brandsub, .vp__sub { color: #3A2E27; }
-.vp__gold { position: absolute; left: 0; right: 0; font-weight: 700; color: transparent; background: linear-gradient(180deg, #8B6430 0%, #C1934B 30%, #EBCF93 50%, #B9894A 66%, #7E5728 100%); -webkit-background-clip: text; background-clip: text; }
-#vp-kicker { background-image: linear-gradient(180deg, #6B4A20 0%, #9C7438 45%, #6E4B1F 100%); }
-.vp__title { filter: drop-shadow(calc(var(--u) * .2) calc(var(--u) * .6) 0 rgba(90, 60, 25, .18)); }
-.vp__sub:empty { display: none; }
-.vp__pill { position: absolute; background: linear-gradient(180deg, #EBD29C 0%, #D3AF6C 50%, #C49C58 100%); box-shadow: 0 calc(var(--u) * .8) 0 rgba(90, 60, 25, .1); color: #2E2014; font-weight: 700; }
-.vp__pill[hidden], .vp__ded[hidden] { display: none; }
-.vp__ded { position: absolute; inset: 0; pointer-events: none; }
-.vp__brush { position: absolute; display: block; max-width: none; }
-.vp__ded .vp__t { font-family: "VP Italic", serif; font-style: italic; font-weight: 400; color: #2B211C; }
-.vp__foot { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--u) * 55); padding: 0 calc(var(--u) * 20); display: flex; align-items: center; justify-content: space-between; font-family: "VP Serif", serif; font-size: calc(var(--u) * 8.4); font-weight: 600; }
-.vp__sep { align-self: stretch; margin: calc(var(--u) * 17) 0; width: max(1px, calc(var(--u) * .7)); background: #C29A5A; }
-.vp__lab { display: block; margin-bottom: calc(var(--u) * 4); font-family: "VP Cinzel", serif; font-size: calc(var(--u) * 5.8); font-weight: 700; letter-spacing: calc(var(--u) * .9); color: #5E4B3C; }
-.vp__code { width: calc(var(--u) * 92); text-align: center; }
-.vp__codebox { display: block; padding: calc(var(--u) * 5) 0; border: max(1px, calc(var(--u) * .8)) solid #C29A5A; background: rgba(255, 255, 255, .85); font-family: "VP Cinzel", serif; font-size: calc(var(--u) * 11); font-weight: 700; letter-spacing: calc(var(--u) * 1.2); }
-.vp__it { display: flex; align-items: center; gap: calc(var(--u) * 7); line-height: 1.3; white-space: nowrap; }
-.vp__it .vp__lab { margin-bottom: calc(var(--u) * 2); }
-.vp__it b { font-weight: 600; }
-.vp__it svg { flex: none; width: calc(var(--u) * 16); height: calc(var(--u) * 16); fill: none; stroke: #A57B3E; stroke-width: 1.5; }
+.vp__card { --u: calc(100cqw / 595.276); position: relative; aspect-ratio: 595.276 / 269.291; overflow: hidden; background: #F6E9E1 url("assets/voucher/dl-web.jpg") center / cover; box-shadow: 0 1px 2px rgba(46, 39, 35, .08), 0 12px 28px -12px rgba(46, 39, 35, .28); color: #2B211C; font-family: "VP Cinzel", serif; line-height: 1; }
+.vp__card--ded { background-image: url("assets/voucher/dl-web-venovani.jpg"); }
+.vp__t { position: absolute; line-height: 1; white-space: nowrap; box-sizing: border-box; text-align: center; }
+.vp__gold { position: absolute; left: 0; right: 0; font-weight: 900; color: transparent; background: linear-gradient(180deg, #C05A36 0%, #A3452A 30%, #9C4026 55%, #B8532F 72%, #8E3720 100%); -webkit-background-clip: text; background-clip: text; }
+.vp__dur { font-weight: 700; color: #8E3E26; }
+.vp__dur:empty, .vp__ded:empty { display: none; }
+.vp__ded { font-family: "VP Italic", serif; font-style: italic; font-weight: 400; color: #2B211C; }
+.vp__code { position: absolute; transform-origin: 0 0; transform: rotate(-90deg); font-family: "VP Sans", sans-serif; line-height: 1; white-space: nowrap; color: #52432F; }
 
 @media (max-width: 900px) {
   .vo-intro { padding-bottom: 32px; }
