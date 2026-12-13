@@ -569,7 +569,7 @@ section[id] { scroll-margin-top: 80px; }
 .vp__pill[hidden], .vp__ded[hidden] { display: none; }
 .vp__ded { position: absolute; inset: 0; pointer-events: none; }
 .vp__brush { position: absolute; display: block; max-width: none; }
-.vp__ded .vp__t { font-family: "VP Italic", serif; font-style: italic; font-weight: 400; color: transparent; padding-bottom: .3em; background: linear-gradient(180deg, #6B4A20 0%, #9C7438 45%, #6E4B1F 77%, #6E4B1F 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-stroke: .018em #7D5726; }
+.vp__ded .vp__t { font-family: "VP Italic", serif; font-style: italic; font-weight: 400; color: transparent; padding-bottom: .3em; background: linear-gradient(180deg, #8B6430 0%, #C1934B 23%, #EBCF93 38%, #B9894A 51%, #7E5728 77%, #7E5728 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-stroke: .014em #B0854A; }
 .vp__foot { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--u) * 55); padding: 0 calc(var(--u) * 20); display: flex; align-items: center; justify-content: space-between; font-family: "VP Serif", serif; font-size: calc(var(--u) * 8.4); font-weight: 600; }
 .vp__sep { align-self: stretch; margin: calc(var(--u) * 17) 0; width: max(1px, calc(var(--u) * .7)); background: #C29A5A; }
 .vp__lab { display: block; margin-bottom: calc(var(--u) * 4); font-family: "VP Cinzel", serif; font-size: calc(var(--u) * 5.8); font-weight: 700; letter-spacing: calc(var(--u) * .9); color: #5E4B3C; }
