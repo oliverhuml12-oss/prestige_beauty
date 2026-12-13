@@ -221,48 +221,6 @@
     return doc.save();
   }
 
-  // Tisková verze: stejný poukaz na stránce se spadávkou 3 mm a ořezovými značkami
-  // (TrimBox = formát poukazu 210 × 140 mm, BleedBox = +3 mm, okraj stránky pro značky).
-  // Spadávku tvoří zrcadlené pokračování pozadí (voucher-bg.jpg) za hranou ořezu, takže na hraně nevznikne skok.
-  var BLEED = 8.504, MARGIN = 21; // 3 mm; ořez začíná 21 pt od kraje stránky
-  build.print = async function (PDFLib, fontkit, A, v) {
-    var web = await build(PDFLib, fontkit, A, v);
-    var doc = await PDFLib.PDFDocument.create();
-    doc.setTitle('Dárkový poukaz ' + v.code + ' – tisk');
-    doc.setAuthor('Prestige Beauty Salon');
-    var W = L.W, H = L.H, M = MARGIN, B = BLEED;
-    var page = doc.addPage([W + 2 * M, H + 2 * M]);
-    page.setTrimBox(M, M, W, H);
-    page.setBleedBox(M - B, M - B, W + 2 * B, H + 2 * B);
-
-    // Spadávka: 8 zrcadlených kopií pozadí kolem ořezu, ořezaných na BleedBox.
-    var bg = await doc.embedJpg(A.bg), O = PDFLib;
-    page.pushOperators(O.pushGraphicsState(), O.rectangle(M - B, M - B, W + 2 * B, H + 2 * B), O.clip(), O.endPath());
-    [-1, 0, 1].forEach(function (i) {
-      [-1, 0, 1].forEach(function (j) {
-        if (!i && !j) return;
-        // Zrcadlo přes hranu: kopie vlevo/vpravo je převrácená vodorovně, nahoře/dole svisle.
-        var x = i === 0 ? M : (i < 0 ? M : M + 2 * W), w = i === 0 ? W : -W;
-        var y = j === 0 ? M : (j < 0 ? M : M + 2 * H), h = j === 0 ? H : -H;
-        page.drawImage(bg, { x: x, y: y, width: w, height: h });
-      });
-    });
-    page.pushOperators(O.popGraphicsState());
-
-    // Samotný poukaz jako vektorová stránka přesně do ořezu.
-    var front = (await doc.embedPdf(web, [0]))[0];
-    page.drawPage(front, { x: M, y: M, width: W, height: H });
-
-    // Ořezové značky (registrační černá, 0,25 pt), mimo spadávku.
-    var reg = O.cmyk(1, 1, 1, 1), len = M - B - 2;
-    [[M, M], [M + W, M], [M, M + H], [M + W, M + H]].forEach(function (c) {
-      var sx = c[0] === M ? -1 : 1, sy = c[1] === M ? -1 : 1;
-      page.drawLine({ start: { x: c[0] + sx * (B + 2), y: c[1] }, end: { x: c[0] + sx * (B + 2 + len), y: c[1] }, thickness: 0.25, color: reg });
-      page.drawLine({ start: { x: c[0], y: c[1] + sy * (B + 2) }, end: { x: c[0], y: c[1] + sy * (B + 2 + len) }, thickness: 0.25, color: reg });
-    });
-    return doc.save();
-  };
-
   build.layout = L;
   build.fitTitle = fitTitle;
   build.content = content;

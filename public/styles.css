@@ -632,8 +632,8 @@ a.adm-sub:hover { color: var(--accent); }
 }
 .adm-tip__text::after { content: ""; position: absolute; left: 20px; top: 100%; border: 6px solid transparent; border-top-color: var(--ink); }
 .adm-tip:hover .adm-tip__text, .adm-tip:focus-within .adm-tip__text, .adm-tip.is-open .adm-tip__text { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-.adm-tip + .adm-sub, .adm-btn--print + .adm-sub { margin-top: 6px; font-size: 13px; }
-.adm-btn--print { margin-left: 8px; }
+.adm-tip + .adm-sub { margin-top: 6px; font-size: 13px; }
+.adm-tip--print { margin-left: 8px; }
 .adm-push { margin-left: auto; }
 .adm-dialog { width: min(440px, calc(100% - 32px)); padding: 28px; border: 0; border-radius: 6px; background: var(--white); color: var(--ink); box-shadow: 0 30px 60px -20px rgba(46,39,35,.45); }
 .adm-dialog::backdrop { background: rgba(46,39,35,.45); }

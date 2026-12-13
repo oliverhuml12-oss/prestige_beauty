@@ -190,11 +190,25 @@
       }
       c6.appendChild(tip);
       if (v.paid) {
-        // Tisková verze: stejný poukaz se spadávkou 3 mm a ořezovými značkami.
-        var prn = el('button', 'adm-btn adm-btn--print', 'Tisková verze');
+        // Tisková verze podle Oliverovy předlohy DL: přední strana se spadávkou a značkami + zadní s QR.
+        var ptip = el('span', 'adm-tip adm-tip--print');
+        var prn = el('button', 'adm-btn', 'Tisková verze');
         prn.type = 'button';
-        prn.addEventListener('click', function () { downloadPdf(v, prn, true); });
-        c6.appendChild(prn);
+        ptip.appendChild(prn);
+        if (v.dedication) {
+          // Tisková předloha nemá místo pro věnování.
+          prn.setAttribute('aria-disabled', 'true');
+          prn.setAttribute('aria-describedby', 'ptip-' + v.id);
+          var pb = el('span', 'adm-tip__text', 'Tisková předloha pro poukaz s věnováním zatím není.');
+          pb.id = 'ptip-' + v.id;
+          pb.setAttribute('role', 'tooltip');
+          ptip.appendChild(pb);
+          prn.addEventListener('click', function () { ptip.classList.add('is-open'); });
+          prn.addEventListener('blur', function () { ptip.classList.remove('is-open'); });
+        } else {
+          prn.addEventListener('click', function () { downloadPdf(v, prn, true); });
+        }
+        c6.appendChild(ptip);
       }
       if (v.valid_until) c6.appendChild(el('span', 'adm-sub', v.code + ' · platí do ' + date(v.valid_until)));
 
@@ -394,6 +408,27 @@
     return libs;
   }
 
+  var printLibs;
+  function printAssets() {
+    if (!printLibs) {
+      printLibs = pdfLibs().then(function () { return loadScript('voucher-print.js'); }).then(function () {
+        var get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.arrayBuffer(); }); };
+        var files = {
+          print: 'assets/voucher/dl-print.pdf', title: 'assets/fonts/Cinzel-900.ttf', sub: 'assets/fonts/Cinzel-700.ttf',
+          ital: 'assets/fonts/EBGaramond-Italic.ttf', sans: 'assets/fonts/OpenSans-400.ttf', copper: 'assets/voucher-copper.png'
+        };
+        var keys = Object.keys(files);
+        return Promise.all(keys.map(function (k) { return get(files[k]); })).then(function (bufs) {
+          var out = {};
+          keys.forEach(function (k, i) { out[k] = bufs[i]; });
+          return out;
+        });
+      });
+      printLibs.catch(function () { printLibs = null; });
+    }
+    return printLibs;
+  }
+
   // Platnost se nastaví při prvním stažení PDF a pak už se nemění.
   function ensureIssued(v) {
     if (v.valid_until) return Promise.resolve(v);
@@ -410,10 +445,10 @@
     var label = btn.textContent;
     btn.disabled = true;
     btn.textContent = 'Připravuji…';
-    Promise.all([pdfLibs(), ensureIssued(v)])
+    Promise.all([print ? printAssets() : pdfLibs(), ensureIssued(v)])
       .then(function (r) {
-        var P = window.PrestigeVoucherPdf;
-        return (print ? P.print : P)(window.PDFLib, window.fontkit, r[0], v);
+        var P = print ? window.PrestigeVoucherPrint : window.PrestigeVoucherPdf;
+        return P(window.PDFLib, window.fontkit, r[0], v);
       })
       .then(function (bytes) {
         var a = document.createElement('a');
