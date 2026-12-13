@@ -185,10 +185,30 @@
         pdf.addEventListener('click', function () { tip.classList.add('is-open'); });
         pdf.addEventListener('blur', function () { tip.classList.remove('is-open'); });
       } else {
-        pdf.addEventListener('click', function () { downloadPdf(v, pdf); });
+        pdf.addEventListener('click', function () { downloadPdf(v, pdf, false); });
         tip.appendChild(pdf);
       }
       c6.appendChild(tip);
+      if (v.paid) {
+        // Kompletní tisková verze (přední se spadávkou a značkami, zadní s QR, fólie).
+        var ptip = el('span', 'adm-tip');
+        var prn = el('button', 'adm-btn', 'Tisková verze');
+        prn.type = 'button';
+        ptip.appendChild(prn);
+        if (v.dedication) {
+          prn.setAttribute('aria-disabled', 'true');
+          prn.setAttribute('aria-describedby', 'ptip-' + v.id);
+          var pb = el('span', 'adm-tip__text', 'Tiskový podklad pro poukaz s věnováním zatím nemáme.');
+          pb.id = 'ptip-' + v.id;
+          pb.setAttribute('role', 'tooltip');
+          ptip.appendChild(pb);
+          prn.addEventListener('click', function () { ptip.classList.add('is-open'); });
+          prn.addEventListener('blur', function () { ptip.classList.remove('is-open'); });
+        } else {
+          prn.addEventListener('click', function () { downloadPdf(v, prn, true); });
+        }
+        c6.appendChild(ptip);
+      }
       if (v.valid_until) c6.appendChild(el('span', 'adm-sub', v.code + ' · platí do ' + date(v.valid_until)));
 
       // Uplatnění v salonu: jde až u vystaveného poukazu.
@@ -399,15 +419,29 @@
     });
   }
 
-  function downloadPdf(v, btn) {
+  var printTpl;
+  function printTemplate() {
+    if (!printTpl) {
+      printTpl = fetch('assets/voucher/dl-print.pdf').then(function (r) { if (!r.ok) throw new Error('dl-print'); return r.arrayBuffer(); });
+      printTpl.catch(function () { printTpl = null; });
+    }
+    return printTpl;
+  }
+
+  function downloadPdf(v, btn, print) {
+    var label = btn.textContent;
     btn.disabled = true;
     btn.textContent = 'Připravuji…';
-    Promise.all([pdfLibs(), ensureIssued(v)])
-      .then(function (r) { return window.PrestigeVoucherPdf(window.PDFLib, window.fontkit, r[0], v); })
+    Promise.all([pdfLibs(), ensureIssued(v), print ? printTemplate() : null])
+      .then(function (r) {
+        var P = window.PrestigeVoucherPdf;
+        if (print) return P.print(window.PDFLib, window.fontkit, Object.assign({ print: r[2] }, r[0]), v);
+        return P(window.PDFLib, window.fontkit, r[0], v);
+      })
       .then(function (bytes) {
         var a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
-        a.download = 'poukaz-' + v.code + '.pdf';
+        a.download = 'poukaz-' + v.code + (print ? '-tisk' : '') + '.pdf';
         document.body.appendChild(a);
         a.click();
         setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
@@ -417,7 +451,7 @@
         console.error(e);
         alert('PDF se nepodařilo vytvořit. Zkuste to znovu.');
         btn.disabled = false;
-        btn.textContent = 'Generovat poukaz';
+        btn.textContent = label;
       });
   }
 })();

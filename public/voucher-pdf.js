@@ -11,6 +11,8 @@
     W: 595.276, H: 269.291,
     cx: 126, colW: 205,                 // střed a šířka levého sloupce (pod „DÁRKOVÝ POUKAZ“)
     band: { top: 150, bottom: 221 },    // volné místo mezi linkou pod nadpisem a kontakty
+    printBand: { top: 155, bottom: 236 }, // tisková přední strana nemá kontakty, částka sedí níž
+    bleed: 21,                          // tisková verze: ořez (TrimBox) začíná 21 pt od kraje stránky
     value: { max: 44, min: 24, track: 0.5, colW: 215 },
     one: { max: 32, min: 22 }, two: { max: 25, min: 14 }, track: 0.4, lead: 1.02, cap: 0.7,
     dur: { size: 10, track: 2.2, gap: 13 },
@@ -30,7 +32,8 @@
   }
 
   // measure(text, font, size, track) → šířka v pt; font: 'title' | 'sub' | 'ital' | 'sans'
-  function plan(v, measure) {
+  function plan(v, measure, band) {
+    band = band || L.band;
     var c = content(v), colW = L.colW, lines = [c.title], size, track = L.track;
     if (c.value) {
       track = L.value.track;
@@ -57,7 +60,7 @@
     }
     var step = size * L.lead, D = L.dur;
     var height = size * L.cap + (lines.length - 1) * step + (c.dur ? D.gap + D.size * L.cap : 0);
-    var top = (L.band.top + L.band.bottom) / 2 - height / 2;
+    var top = (band.top + band.bottom) / 2 - height / 2;
     var bases = lines.map(function (l, i) { return top + size * L.cap + i * step; });
     var last = bases[bases.length - 1];
     var out = {
@@ -73,14 +76,17 @@
     return out;
   }
 
-  async function build(PDFLib, fontkit, A, v) {
+  // print = false: webová verze (1 stránka bez spadávky, šablona s věnováním nebo bez).
+  // print = true: kompletní tisková verze z assets/voucher/dl-print.pdf (3 stránky: přední se spadávkou
+  // a ořezovými značkami, zadní s QR, stránka pro fólii); proměnné texty jdou jen na přední stranu.
+  async function render(PDFLib, fontkit, A, v, print) {
     var rgb = PDFLib.rgb;
     var hex = function (h) { return rgb(parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255); };
     var C = { dur: hex('#8E3E26'), ink: hex('#2B211C'), code: hex('#52432F') };
 
     var doc = await PDFLib.PDFDocument.create();
     doc.registerFontkit(fontkit);
-    doc.setTitle('Dárkový poukaz ' + v.code);
+    doc.setTitle('Dárkový poukaz ' + v.code + (print ? ' – tisk' : ''));
     doc.setAuthor('Prestige Beauty Salon');
     var F = {
       title: await doc.embedFont(A.title, { subset: true }),
@@ -88,12 +94,22 @@
       ital: await doc.embedFont(A.ital, { subset: true }),
       sans: await doc.embedFont(A.sans, { subset: true })
     };
-    var tpl = (await doc.embedPdf(v.dedication ? A.tplDed : A.tpl, [0]))[0];
     var copper = await doc.embedPng(A.copper);
 
-    var W = L.W, H = L.H, Y = function (top) { return H - top; };
-    var page = doc.addPage([W, H]);
-    page.drawPage(tpl, { x: 0, y: 0, width: W, height: H });
+    var W = L.W, H = L.H, page, off = 0;
+    if (print) {
+      // Stránky se kopírují celé (CMYK, TrimBox/BleedBox, značky), nic se nepřevzorkovává.
+      var src = await PDFLib.PDFDocument.load(A.print);
+      var pages = await doc.copyPages(src, src.getPageIndices());
+      pages.forEach(function (pg) { doc.addPage(pg); });
+      page = pages[0];
+      off = L.bleed;
+    } else {
+      var tpl = (await doc.embedPdf(v.dedication ? A.tplDed : A.tpl, [0]))[0];
+      page = doc.addPage([W, H]);
+      page.drawPage(tpl, { x: 0, y: 0, width: W, height: H });
+    }
+    var Y = function (top) { return off + H - top; }, X = function (x) { return off + x; };
 
     function width(str, font, size, track) {
       var chars = Array.from(str);
@@ -101,7 +117,7 @@
     }
     var measure = function (s, f, size, track) { return width(s, F[f], size, track); };
     function centered(str, font, size, cx, y, color, track) {
-      var x = cx - width(str, font, size, track) / 2;
+      var x = X(cx) - width(str, font, size, track) / 2;
       Array.from(str).forEach(function (ch) {
         page.drawText(ch, { x: x, y: y, size: size, font: font, color: color });
         x += font.widthOfTextAtSize(ch, size) + (track || 0);
@@ -112,9 +128,9 @@
       var O = PDFLib, key = page.node.newFontDictionary(font.name, font.ref);
       var ops = [O.pushGraphicsState(), O.beginText(), O.setFontAndSize(key, size), O.setCharacterSpacing(track),
         O.setTextRenderingMode(O.TextRenderingMode.Clip)];
-      var minX = W, maxX = 0;
+      var minX = Infinity, maxX = 0;
       lines.forEach(function (l, i) {
-        var w = width(l, font, size, track), x = L.cx - w / 2;
+        var w = width(l, font, size, track), x = X(L.cx) - w / 2;
         minX = Math.min(minX, x); maxX = Math.max(maxX, x + w);
         ops.push(O.setTextMatrix(1, 0, 0, 1, x, baselines[i]), O.showText(font.encodeText(l)));
       });
@@ -124,16 +140,18 @@
       page.pushOperators(O.popGraphicsState());
     }
 
-    var p = plan(v, measure), T = p.title;
+    var p = plan(v, measure, print ? L.printBand : L.band), T = p.title;
     copperText(T.lines, F.title, T.size, T.track, T.baselines.map(Y), { top: Y(T.box.top), bottom: Y(T.box.bottom) });
     if (p.dur) centered(p.dur.text, F.sub, p.dur.size, L.cx, Y(p.dur.baseline), C.dur, p.dur.track);
-    if (p.ded) centered(p.ded.text, F.ital, p.ded.size, L.ded.cx, Y(p.ded.baseline), C.ink, 0);
+    if (p.ded && !print) centered(p.ded.text, F.ital, p.ded.size, L.ded.cx, Y(p.ded.baseline), C.ink, 0);
     if (v.code) {
-      page.drawText('Kód poukazu: ' + v.code, { x: L.code.x, y: Y(L.code.y), size: L.code.size, font: F.sans, color: C.code, rotate: PDFLib.degrees(90) });
+      page.drawText('Kód poukazu: ' + v.code, { x: X(L.code.x), y: Y(L.code.y), size: L.code.size, font: F.sans, color: C.code, rotate: PDFLib.degrees(90) });
     }
     return doc.save();
   }
 
+  function build(PDFLib, fontkit, A, v) { return render(PDFLib, fontkit, A, v, false); }
+  build.print = function (PDFLib, fontkit, A, v) { return render(PDFLib, fontkit, A, v, true); };
   build.layout = L;
   build.plan = plan;
   build.content = content;
