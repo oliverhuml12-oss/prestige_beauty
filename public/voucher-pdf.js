@@ -109,13 +109,13 @@
     }
     // Zlatý text: řádky jako ořezová cesta, přes ně svislý zlatý přechod (voucher-gold.png).
     // box = { top, bottom } v PDF souřadnicích, přes který se přechod natáhne.
-    function goldText(lines, font, size, track, baselines, box, grad, cx) {
+    function goldText(lines, font, size, track, baselines, box, grad) {
       var O = PDFLib, key = page.node.newFontDictionary(font.name, font.ref);
       var ops = [O.pushGraphicsState(), O.beginText(), O.setFontAndSize(key, size), O.setCharacterSpacing(track),
         O.setTextRenderingMode(O.TextRenderingMode.Clip)];
       var minX = W, maxX = 0;
       lines.forEach(function (l, i) {
-        var w = width(l, font, size, track), x = (cx == null ? L.cx : cx) - w / 2;
+        var w = width(l, font, size, track), x = L.cx - w / 2;
         minX = Math.min(minX, x); maxX = Math.max(maxX, x + w);
         ops.push(O.setTextMatrix(1, 0, 0, 1, x, baselines[i]), O.showText(font.encodeText(l)));
       });
