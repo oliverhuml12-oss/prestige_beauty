@@ -185,10 +185,17 @@
         pdf.addEventListener('click', function () { tip.classList.add('is-open'); });
         pdf.addEventListener('blur', function () { tip.classList.remove('is-open'); });
       } else {
-        pdf.addEventListener('click', function () { downloadPdf(v, pdf); });
+        pdf.addEventListener('click', function () { downloadPdf(v, pdf, false); });
         tip.appendChild(pdf);
       }
       c6.appendChild(tip);
+      if (v.paid) {
+        // Tisková verze: stejný poukaz se spadávkou 3 mm a ořezovými značkami.
+        var prn = el('button', 'adm-btn adm-btn--print', 'Tisková verze');
+        prn.type = 'button';
+        prn.addEventListener('click', function () { downloadPdf(v, prn, true); });
+        c6.appendChild(prn);
+      }
       if (v.valid_until) c6.appendChild(el('span', 'adm-sub', v.code + ' · platí do ' + date(v.valid_until)));
 
       // Uplatnění v salonu: jde až u vystaveného poukazu.
@@ -399,15 +406,19 @@
     });
   }
 
-  function downloadPdf(v, btn) {
+  function downloadPdf(v, btn, print) {
+    var label = btn.textContent;
     btn.disabled = true;
     btn.textContent = 'Připravuji…';
     Promise.all([pdfLibs(), ensureIssued(v)])
-      .then(function (r) { return window.PrestigeVoucherPdf(window.PDFLib, window.fontkit, r[0], v); })
+      .then(function (r) {
+        var P = window.PrestigeVoucherPdf;
+        return (print ? P.print : P)(window.PDFLib, window.fontkit, r[0], v);
+      })
       .then(function (bytes) {
         var a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
-        a.download = 'poukaz-' + v.code + '.pdf';
+        a.download = 'poukaz-' + v.code + (print ? '-tisk' : '') + '.pdf';
         document.body.appendChild(a);
         a.click();
         setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
@@ -417,7 +428,7 @@
         console.error(e);
         alert('PDF se nepodařilo vytvořit. Zkuste to znovu.');
         btn.disabled = false;
-        btn.textContent = 'Generovat poukaz';
+        btn.textContent = label;
       });
   }
 })();
