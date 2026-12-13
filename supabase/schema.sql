@@ -15,7 +15,7 @@ create table if not exists public.voucher_procedures (
 );
 
 insert into public.voucher_procedures (id, name, variant, price, sort) values
-  ('relax-60',         'Relax head spa',                 '60 minut',           1890, 10),
+  ('relax-60',         'Relax head spa',                 '60 minut',           2290, 10),
   ('relax-90',         'Relax head spa',                 '90 minut',           2890, 11),
   ('idenel-60',        'Prestige by Idenel',             '60 minut',           2990, 20),
   ('idenel-90',        'Prestige by Idenel',             '90 minut',           3990, 21),

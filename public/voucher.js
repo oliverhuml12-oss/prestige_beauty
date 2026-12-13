@@ -10,7 +10,7 @@
 
   // Záloha pro náhled webu, než bude Supabase napojený. Po napojení se ceník načítá z databáze.
   var FALLBACK = [
-    { id: 'relax-60', name: 'Relax head spa', variant: '60 minut', price: 1890 },
+    { id: 'relax-60', name: 'Relax head spa', variant: '60 minut', price: 2290 },
     { id: 'relax-90', name: 'Relax head spa', variant: '90 minut', price: 2890 },
     { id: 'idenel-60', name: 'Prestige by Idenel', variant: '60 minut', price: 2990 },
     { id: 'idenel-90', name: 'Prestige by Idenel', variant: '90 minut', price: 3990 },
