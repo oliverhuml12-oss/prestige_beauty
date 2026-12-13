@@ -162,14 +162,10 @@
       var D = L.ded, B = L.brush, dSize = D.max;
       while (F.ital.widthOfTextAtSize(v.dedication, dSize) > D.maxW && dSize > D.min) dSize -= 1;
       page.drawImage(img.brush, { x: B.x, y: Y(B.y + B.h), width: B.w, height: B.h });
-      // Zlatě jako název procedury vlevo (světlý zlatý přechod), aby se věnování na světlém tahu neztrácelo.
-      var dBase = D.cy + dSize * 0.3, O = PDFLib, dKey = page.node.newFontDictionary(F.ital.name, F.ital.ref);
-      var dw = F.ital.widthOfTextAtSize(v.dedication, dSize);
-      // Tenký zlatý obrys pod přechodem zesílí tahy kurzívy.
-      page.pushOperators(O.pushGraphicsState(), O.setStrokingRgbColor(0.69, 0.52, 0.27), O.setLineWidth(dSize * 0.022),
-        O.beginText(), O.setFontAndSize(dKey, dSize), O.setTextRenderingMode(O.TextRenderingMode.Outline),
-        O.setTextMatrix(1, 0, 0, 1, D.cx - dw / 2, Y(dBase)), O.showText(F.ital.encodeText(v.dedication)), O.endText(), O.popGraphicsState());
-      goldText([v.dedication], F.ital, dSize, 0, [Y(dBase)], { top: Y(dBase - dSize * 0.95), bottom: Y(dBase + dSize * 0.3) }, img.gold, D.cx);
+      // Bílý text s jemným tmavším stínem, aby na světlém tahu nezanikl.
+      var dy = Y(D.cy + dSize * 0.3);
+      text(v.dedication, F.ital, dSize, D.cx + dSize * 0.03, dy - dSize * 0.05, C.shadow, 0, null, 0.45);
+      text(v.dedication, F.ital, dSize, D.cx, dy, C.white);
     }
 
     // ---- Patička (podklad a zlatá linka jsou v pozadí) ----
