@@ -10,7 +10,7 @@
 
   // Záloha pro náhled webu, než bude Supabase napojený. Po napojení se ceník načítá z databáze.
   var FALLBACK = [
-    { id: 'relax-60', name: 'Relax head spa', variant: '60 minut', price: 1890 },
+    { id: 'relax-60', name: 'Relax head spa', variant: '60 minut', price: 2290 },
     { id: 'relax-90', name: 'Relax head spa', variant: '90 minut', price: 2890 },
     { id: 'idenel-60', name: 'Prestige by Idenel', variant: '60 minut', price: 2990 },
     { id: 'idenel-90', name: 'Prestige by Idenel', variant: '90 minut', price: 3990 },
@@ -85,61 +85,94 @@
     preview(c);
   }
 
-  // ---- Náhled poukazu: Oliverova šablona (assets/voucher/dl-web*.jpg, vyrenderovaná z dl-web*.pdf) a přes ni
-  // texty podle PrestigeVoucherPdf.plan(), stejně jako v PDF. Velikosti v bodech PDF, 1 pt = --u. Písma VP* mají
-  // v styles.css upravené metriky (ascent 100 %, descent 0), takže s line-height 1 leží účaří na spodní hraně prvku.
+  // ---- Náhled poukazu: rozměry a pravidla bere přímo z voucher-pdf.js (PrestigeVoucherPdf.layout),
+  // takže sedí s PDF. Velikosti v bodech PDF, 1 pt = --u. Písma VP* mají v styles.css upravené metriky
+  // (ascent 100 %, descent 0), takže s line-height 1 leží účaří přesně na spodní hraně prvku.
   var V = window.PrestigeVoucherPdf, Lt = V && V.layout;
   var measureCtx = document.createElement('canvas').getContext('2d');
-  var FONTS = { title: '900 %"VP Cinzel", Georgia, serif', sub: '700 %"VP Cinzel", Georgia, serif', ital: 'italic %"VP Italic", Georgia, serif', sans: '%"VP Sans", sans-serif' };
-  function measure(str, font, size, track) {
-    measureCtx.font = FONTS[font].replace('%', '100px');
+  var CINZEL = '700 %"VP Cinzel", Georgia, serif', ITAL = 'italic %"VP Italic", Georgia, serif';
+  function textW(str, font, size, track) {
+    measureCtx.font = font.replace('%', '100px');
     return measureCtx.measureText(str).width * size / 100 + (track || 0) * (Array.from(str).length - 1);
   }
   function u(n) { return 'calc(var(--u) * ' + n + ')'; }
-  // Centrovaný text: pruh 340 pt kolem středu s text-align center (bez transform: Chrome s background-clip: text
-  // kreslí posunuté potomky na špatném místě). y = účaří v pt od horního okraje.
-  function place(el, x, y, size, track, offsetTop) {
-    el.style.left = u(x - 170);
-    el.style.width = u(340);
+  // Umístí text: x = střed (nebo levý okraj s align 'left'), y = účaří, obojí v pt od levého horního rohu.
+  // Centrovaný text je pruh 340 pt kolem středu s text-align center (bez transform: Chrome s background-clip: text
+  // kreslí posunuté potomky na špatném místě).
+  function place(el, x, y, size, track, align, offsetTop) {
+    var left = align === 'left';
+    el.style.left = u(left ? x : x - 170);
+    el.style.width = left ? '' : u(340);
+    el.style.textAlign = left ? 'left' : 'center';
     el.style.top = u(y - size - (offsetTop || 0));
     el.style.fontSize = u(size);
     el.style.letterSpacing = track ? u(track) : '';
-    el.style.paddingLeft = track ? u(track) : '';
+    el.style.paddingLeft = track && !left ? u(track) : '';
   }
+  function goldBox(el, top, bottom) { el.style.top = u(top); el.style.height = u(bottom - top); }
+  function initStatic() {
+    var k = Lt.kicker;
+    place(document.querySelector('.vp__brand'), Lt.cx, Lt.brand.y, Lt.brand.size, Lt.brand.track);
+    place(document.querySelector('.vp__brandsub'), Lt.cx, Lt.brandSub.y, Lt.brandSub.size, Lt.brandSub.track);
+    var kTop = k.y - k.size * 1.05;
+    goldBox($('vp-kicker'), kTop, k.y + k.size * 0.05);
+    place($('vp-kicker').firstElementChild, Lt.cx, k.y, k.size, k.track, null, kTop);
+    var B = Lt.brush, img = document.querySelector('.vp__brush');
+    img.style.left = u(B.x); img.style.top = u(B.y); img.style.width = u(B.w); img.style.height = u(B.h);
+  }
+  if (Lt) initStatic();
+  var validDate = (function () {
+    var now = new Date(), d = new Date(now.getFullYear(), now.getMonth() + (cfg.voucherValidMonths || 6), now.getDate());
+    return d.getDate() + '. ' + (d.getMonth() + 1) + '. ' + d.getFullYear();
+  })();
   function preview(c) {
     var titleEl = $('vp-title');
     if (!titleEl || !Lt) return; // volá se i před inicializací (záložní ceník)
-    var ded = form.elements.dedication.value.trim();
-    var v = kind === 'value'
-      ? { kind: 'value', price: c.price || 0 }
-      : { kind: 'procedure', procedure_name: c.item || '' };
-    v.dedication = ded;
-    var p = V.plan(v, measure), T = p.title;
-    if (kind === 'value' && !c.price) T.lines = ['– KČ'];
-    $('vp-card').classList.toggle('vp__card--ded', !!ded);
-    titleEl.style.top = u(T.box.top); titleEl.style.height = u(T.box.bottom - T.box.top);
+    var cnt = kind === 'value'
+      ? (c.price ? V.content({ kind: 'value', price: c.price }) : { title: '– Kč', sub: 'NA LIBOVOLNÉ OŠETŘENÍ', pill: '' })
+      : V.content({ kind: 'procedure', procedure_name: c.item || '' });
+    var fit = V.fitTitle(cnt.title, function (s, sz) { return textW(s, CINZEL, sz, Lt.titleTrack); });
+    var size = fit.size, step = size * Lt.lead, first = Lt.titleTop + size * Lt.cap;
+    var last = first + (fit.lines.length - 1) * step;
+    var boxTop = Lt.titleTop - size * 0.3;
+    goldBox(titleEl, boxTop, last + size * 0.08);
     titleEl.textContent = '';
-    T.lines.forEach(function (l, i) {
+    fit.lines.forEach(function (l, i) {
       var sp = document.createElement('span');
       sp.className = 'vp__t';
       sp.textContent = l;
-      place(sp, Lt.cx, T.baselines[i], T.size, T.track, T.box.top);
+      place(sp, Lt.cx, first + i * step, size, Lt.titleTrack, null, boxTop);
       titleEl.appendChild(sp);
     });
-    var durEl = $('vp-dur');
-    durEl.textContent = p.dur ? p.dur.text : '';
-    if (p.dur) place(durEl, Lt.cx, p.dur.baseline, p.dur.size, p.dur.track);
-    var dt = $('vp-ded-text');
-    dt.textContent = ded;
-    if (p.ded) place(dt, Lt.ded.cx, p.ded.baseline, p.ded.size);
-  }
-  if (Lt) {
-    var code = $('vp-code'), K = Lt.code;
-    code.style.left = u(K.x - K.size * 0.8); code.style.top = u(K.y); code.style.fontSize = u(K.size);
+
+    var y = last, subEl = $('vp-sub'), pillEl = $('vp-pill');
+    subEl.textContent = cnt.sub;
+    if (cnt.sub) { y += Lt.sub.gap; place(subEl, Lt.cx, y, Lt.sub.size, Lt.sub.track); }
+    pillEl.hidden = !cnt.pill;
+    if (cnt.pill) {
+      var P = Lt.pill, top = y + (cnt.sub ? P.afterSub : P.afterTitle);
+      var pw = textW(cnt.pill, CINZEL, P.size, P.track) + P.padL + P.padR;
+      pillEl.style.left = u(Lt.cx - pw / 2); pillEl.style.top = u(top);
+      pillEl.style.width = u(pw); pillEl.style.height = u(P.h);
+      var pt = $('vp-pill-text');
+      pt.textContent = cnt.pill;
+      place(pt, P.padL - P.track, P.h / 2 + P.size * 0.36, P.size, P.track, 'left');
+    }
+    $('vp-valid').textContent = validDate;
+
+    var ded = form.elements.dedication.value.trim(), box = $('vp-ded');
+    box.hidden = !ded;
+    if (ded) {
+      var D = Lt.ded, dSize = D.max;
+      while (textW(ded, ITAL, dSize) > D.maxW && dSize > D.min) dSize -= 1;
+      var dt = $('vp-ded-text');
+      dt.textContent = ded;
+      place(dt, D.cx, D.cy + dSize * 0.3, dSize);
+    }
   }
   form.elements.dedication.addEventListener('input', update);
   update();
-  if (document.fonts) Promise.all([document.fonts.load('900 40px "VP Cinzel"'), document.fonts.load('700 10px "VP Cinzel"'), document.fonts.load('italic 24px "VP Italic"')]).then(update, function () {});
+  if (document.fonts) Promise.all([document.fonts.load('700 40px "VP Cinzel"'), document.fonts.load('600 20px "VP Cinzel"'), document.fonts.load('italic 28px "VP Italic"')]).then(update, function () {});
 
   form.querySelectorAll('input[name="kind"]').forEach(function (r) {
     r.addEventListener('change', function () {

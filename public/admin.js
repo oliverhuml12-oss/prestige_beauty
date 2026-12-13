@@ -190,24 +190,11 @@
       }
       c6.appendChild(tip);
       if (v.paid) {
-        // Kompletní tisková verze (přední se spadávkou a značkami, zadní s QR, fólie).
-        var ptip = el('span', 'adm-tip');
-        var prn = el('button', 'adm-btn', 'Tisková verze');
+        // Tisková verze: stejný poukaz se spadávkou 3 mm a ořezovými značkami.
+        var prn = el('button', 'adm-btn adm-btn--print', 'Tisková verze');
         prn.type = 'button';
-        ptip.appendChild(prn);
-        if (v.dedication) {
-          prn.setAttribute('aria-disabled', 'true');
-          prn.setAttribute('aria-describedby', 'ptip-' + v.id);
-          var pb = el('span', 'adm-tip__text', 'Tiskový podklad pro poukaz s věnováním zatím nemáme.');
-          pb.id = 'ptip-' + v.id;
-          pb.setAttribute('role', 'tooltip');
-          ptip.appendChild(pb);
-          prn.addEventListener('click', function () { ptip.classList.add('is-open'); });
-          prn.addEventListener('blur', function () { ptip.classList.remove('is-open'); });
-        } else {
-          prn.addEventListener('click', function () { downloadPdf(v, prn, true); });
-        }
-        c6.appendChild(ptip);
+        prn.addEventListener('click', function () { downloadPdf(v, prn, true); });
+        c6.appendChild(prn);
       }
       if (v.valid_until) c6.appendChild(el('span', 'adm-sub', v.code + ' · platí do ' + date(v.valid_until)));
 
@@ -390,10 +377,10 @@
       libs = Promise.all([loadScript('vendor/pdf-lib-1.17.1.min.js'), loadScript('vendor/fontkit-1.1.1.umd.min.js'), loadScript('voucher-pdf.js')]).then(function () {
         var get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.arrayBuffer(); }); };
         var files = {
-          tpl: 'assets/voucher/dl-web.pdf', tplDed: 'assets/voucher/dl-web-venovani.pdf',
-          title: 'assets/fonts/Cinzel-900.ttf', sub: 'assets/fonts/Cinzel-700.ttf',
-          ital: 'assets/fonts/EBGaramond-Italic.ttf', sans: 'assets/fonts/OpenSans-400.ttf',
-          copper: 'assets/voucher-copper.png'
+          cinzel600: 'assets/fonts/Cinzel-600.ttf', cinzel700: 'assets/fonts/Cinzel-700.ttf',
+          serif: 'assets/fonts/Playfair-600.ttf', ital: 'assets/fonts/EBGaramond-Italic.ttf',
+          bg: 'assets/voucher-bg.jpg', brush: 'assets/voucher-brush.png',
+          gold: 'assets/voucher-gold.png', goldDark: 'assets/voucher-gold-dark.png', pill: 'assets/voucher-pill.png'
         };
         var keys = Object.keys(files);
         return Promise.all(keys.map(function (k) { return get(files[k]); })).then(function (bufs) {
@@ -419,24 +406,14 @@
     });
   }
 
-  var printTpl;
-  function printTemplate() {
-    if (!printTpl) {
-      printTpl = fetch('assets/voucher/dl-print.pdf').then(function (r) { if (!r.ok) throw new Error('dl-print'); return r.arrayBuffer(); });
-      printTpl.catch(function () { printTpl = null; });
-    }
-    return printTpl;
-  }
-
   function downloadPdf(v, btn, print) {
     var label = btn.textContent;
     btn.disabled = true;
     btn.textContent = 'Připravuji…';
-    Promise.all([pdfLibs(), ensureIssued(v), print ? printTemplate() : null])
+    Promise.all([pdfLibs(), ensureIssued(v)])
       .then(function (r) {
         var P = window.PrestigeVoucherPdf;
-        if (print) return P.print(window.PDFLib, window.fontkit, Object.assign({ print: r[2] }, r[0]), v);
-        return P(window.PDFLib, window.fontkit, r[0], v);
+        return (print ? P.print : P)(window.PDFLib, window.fontkit, r[0], v);
       })
       .then(function (bytes) {
         var a = document.createElement('a');
