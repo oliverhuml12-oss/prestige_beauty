@@ -162,10 +162,7 @@
       var D = L.ded, B = L.brush, dSize = D.max;
       while (F.ital.widthOfTextAtSize(v.dedication, dSize) > D.maxW && dSize > D.min) dSize -= 1;
       page.drawImage(img.brush, { x: B.x, y: Y(B.y + B.h), width: B.w, height: B.h });
-      // Bílý text s jemným tmavším stínem, aby na světlém tahu nezanikl.
-      var dy = Y(D.cy + dSize * 0.3);
-      text(v.dedication, F.ital, dSize, D.cx + dSize * 0.03, dy - dSize * 0.05, C.shadow, 0, null, 0.45);
-      text(v.dedication, F.ital, dSize, D.cx, dy, C.white);
+      text(v.dedication, F.ital, dSize, D.cx, Y(D.cy + dSize * 0.3), C.ink);
     }
 
     // ---- Patička (podklad a zlatá linka jsou v pozadí) ----
