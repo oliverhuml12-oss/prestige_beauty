@@ -31,7 +31,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 /* Bodoni Moda: at high optical sizes its hairlines vanish on screen, so pin a mid value. */
 .brand__word, .section-head h2, .services__head h2, .partners__head h2, .guide h3, .about__body h2,
-.rituals__head h2, .cat-faq h2, .cat-cta p, .review::before, .tour-intro h1, .tour-offer h2, .tour-pick h2 { font-variation-settings: "opsz" 18; }
+.rituals__head h2, .cat-faq h2, .cat-cta p, .review::before, .tour-intro h1, .tour-offer h2, .tour-pick h2, .procs-intro h1, .procs__aside h2 { font-variation-settings: "opsz" 18; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
@@ -738,3 +738,82 @@ a.adm-sub:hover { color: var(--accent); }
   .wa-bubble__text small { display: none; }
 }
 @media print { .wa-bubble { display: none; } }
+
+/* ---------- Procedures overview (procedury.html): every treatment with prices, grouped by category ---------- */
+.procs-intro { background: var(--cream); padding: 48px 0 56px; }
+.procs-intro__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: end; }
+.procs-intro h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: var(--fs-display); line-height: 1; }
+.procs-intro__head p { margin: 0; font-size: 17px; color: var(--ink-soft); max-width: 32em; }
+.procs-jump { position: sticky; top: var(--header-h); z-index: 4; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--linen-line); }
+.procs-jump__inner { display: flex; gap: 32px; overflow-x: auto; scrollbar-width: none; }
+.procs-jump__inner::-webkit-scrollbar { display: none; }
+.procs-jump a { flex: none; padding: 16px 0; font-size: 15px; text-decoration: none; white-space: nowrap; }
+.procs-jump a:hover { color: var(--accent); }
+.procs-jump a:last-child { margin-left: auto; color: var(--accent); }
+.procs { padding: 80px 0; scroll-margin-top: calc(var(--header-h) + 52px); }
+.procs + .procs { border-top: 1px solid var(--linen-line); }
+.procs__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 64px; align-items: start; }
+.procs__aside { position: sticky; top: calc(var(--header-h) + 52px + 32px); }
+.procs__aside h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: var(--fs-h2); line-height: 1.05; }
+.procs__aside p { margin: 16px 0 0; font-size: 15px; color: var(--ink-soft); max-width: 26em; }
+.procs__img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-top: 28px; border-radius: 6px; }
+.procs__more { display: inline-block; margin-top: 18px; font-size: 15px; text-underline-offset: 4px; text-decoration-color: var(--taupe); }
+.procs__more::after { content: " →"; color: var(--accent); }
+.procs__more:hover { color: var(--accent); }
+.procs__list { list-style: none; margin: 0; padding: 0; counter-reset: proc; }
+.proc { counter-increment: proc; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 40px; padding: 28px 0; border-top: 1px solid var(--linen-line); }
+.proc:first-child { border-top: 0; padding-top: 0; }
+.proc__name { margin: 0; font-family: var(--proc); font-weight: 400; font-size: var(--fs-h4); line-height: 1.1; }
+.proc__name a { text-decoration: none; }
+.proc__name a:hover { color: var(--accent); }
+.proc__name::before { content: counter(proc, decimal-leading-zero); display: block; margin-bottom: 6px; font: 500 12px/1 var(--sans); letter-spacing: .08em; color: var(--accent); }
+.proc__line { margin: 8px 0 0; font-size: 15px; color: var(--ink-soft); }
+.proc__prices { margin: 22px 0 0; font-variant-numeric: tabular-nums; }
+.proc__prices div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 16px; padding: 7px 0; border-bottom: 1px dotted var(--taupe-light); }
+.proc__prices--pack div { grid-template-columns: minmax(0, 1fr) auto 7.5em; }
+.proc__prices dt { font-size: 15px; color: var(--ink-soft); }
+.proc__prices dd { margin: 0; font-family: var(--proc); font-size: 21px; line-height: 1.2; white-space: nowrap; text-align: right; }
+.proc__prices dd.proc__pack { font-family: var(--sans); font-size: 13px; color: var(--accent); }
+.proc__act { grid-column: 2; display: flex; justify-content: flex-end; gap: 24px; font-size: 14px; font-weight: 500; }
+.proc__act a { text-underline-offset: 4px; text-decoration-color: var(--taupe); }
+.proc__act a:hover { color: var(--accent); }
+.proc__book::after { content: " ↗"; color: var(--accent); }
+@media (max-width: 1100px) {
+  .proc { grid-template-columns: minmax(0, 1fr); }
+  .proc__act { grid-column: 1; justify-content: flex-start; margin-top: 6px; }
+  .proc__prices { margin-top: 12px; }
+}
+@media (max-width: 900px) {
+  .procs-intro { padding: 28px 0 36px; }
+  .procs-intro__head { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .procs-jump__inner { gap: 24px; }
+  .procs-jump a { padding: 14px 0; font-size: 14px; }
+  .procs-jump a:last-child { display: none; }
+  .procs { padding: 48px 0; scroll-margin-top: calc(var(--header-h) + 48px); }
+  .procs__grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .procs__aside { position: static; display: grid; grid-template-columns: minmax(0, 1fr) 112px; gap: 0 20px; align-items: start; }
+  .procs__aside h2 { font-size: var(--fs-h3); }
+  .procs__img { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; aspect-ratio: 1; }
+  .procs__aside > :not(img) { grid-column: 1; }
+  .proc { padding: 22px 0; }
+  .proc:first-child { padding-top: 22px; border-top: 1px solid var(--linen-line); }
+  .proc__name { font-size: 26px; }
+  .proc__prices dd { font-size: 19px; }
+  .proc__prices--pack div { grid-template-columns: minmax(0, 1fr) auto; }
+  .proc__prices dd.proc__pack { grid-column: 2; padding-top: 0; }
+  .proc__prices dd.proc__pack:empty { display: none; }
+}
+.cats__all { margin: 28px 0 0; text-align: center; font-size: 15px; }
+.cats__all a { text-underline-offset: 4px; text-decoration-color: var(--taupe); }
+.cats__all a::after { content: " →"; color: var(--accent); }
+.cats__all a:hover { color: var(--accent); }
+/* Six nav links + Rezervovat: tighten on narrow desktops so labels stay on one line. */
+.site-nav a { white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1180px) {
+  .site-header__inner { gap: 24px; }
+  .site-nav { gap: 20px; font-size: 15px; }
+}
+@media (min-width: 901px) and (max-width: 1000px) {
+  .site-nav { gap: 14px; font-size: 14px; }
+  .site-header .btn--gold { padding: 10px 16px; }
+}
