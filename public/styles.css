@@ -817,3 +817,17 @@ a.adm-sub:hover { color: var(--accent); }
   .site-nav { gap: 14px; font-size: 14px; }
   .site-header .btn--gold { padding: 10px 16px; }
 }
+
+/* Head spa: stacked price list (variant → 60 / 90 min → price) */
+.hs-menu { align-self: stretch; max-width: 34em; margin: 0 0 24px; }
+.hs-menu__group + .hs-menu__group { margin-top: 20px; }
+.hs-menu__name { margin: 0 0 4px; font-family: var(--proc); font-weight: 400; font-size: 23px; line-height: 1.15; }
+.hs-menu__name span { display: block; margin-top: 2px; font-family: var(--sans); font-size: 13px; letter-spacing: .02em; color: var(--muted); }
+.hs-menu__rows { margin: 0; padding: 0; list-style: none; }
+.hs-menu__rows li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 0; border-bottom: 1px dashed var(--linen-line); }
+.hs-menu__rows li:first-child { border-top: 1px solid var(--linen-line); }
+.hs-menu__len { font-size: 15px; color: var(--ink-soft); }
+.hs-menu__len small { margin-left: 6px; font-size: 13px; color: var(--accent); }
+.hs-menu__price { font-family: var(--proc); font-size: 20px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hs-menu__unit { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+.hs-menu + .rit__buy { margin-bottom: 32px; }
