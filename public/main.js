@@ -200,6 +200,11 @@
     var row = document.getElementById(a.getAttribute('href').slice(1));
     if (row && row.classList.contains('rit')) setOpen(row, true);
   });
-  var fromHash = location.hash && document.getElementById(location.hash.slice(1));
-  if (fromHash && fromHash.classList.contains('rit')) setOpen(fromHash, true);
+  // Old links to the single Relax / Idenel rows now land on "pro jednotlivce".
+  var hashId = { relax: 'jednotlivci', idenel: 'jednotlivci' }[location.hash.slice(1)] || location.hash.slice(1);
+  var fromHash = hashId && document.getElementById(hashId);
+  if (fromHash && fromHash.classList.contains('rit')) {
+    setOpen(fromHash, true);
+    if (hashId !== location.hash.slice(1)) fromHash.scrollIntoView();
+  }
 })();
