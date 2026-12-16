@@ -13,7 +13,7 @@ window.PRESTIGE_CONFIG = {
   // Klíč vygenerujete na https://web3forms.com zadáním e-mailu, kam mají upozornění chodit.
   // Změna adresy = vygenerovat nový klíč pro novou adresu a vyměnit ho tady.
   // Prázdné = upozornění se neposílají. Klíč je veřejný z principu, smí být tady.
-  notifyKey: '',
+  notifyKey: '7c143b7b-5e10-41fa-91a4-8ef391bc9a32',
 
   // Kolik měsíců platí poukaz od vystavení PDF.
   voucherValidMonths: 6
