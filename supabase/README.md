@@ -21,6 +21,12 @@ Historie ukazuje přihlášený účet. Když se všichni přihlašují jako `ad
 ## 2c. Věnování
 SQL Editor → vložit `003-venovani.sql` → Run. Přidá věnování (zákazník ho může napsat ve formuláři, admin ho upraví) a zápis jeho změn do historie. Dokud to nespustíte, objednávky fungují dál, jen bez věnování.
 
+## 2d. Novinky
+SQL Editor → vložit `006-novinky.sql` → Run. Vytvoří tabulku novinek a úložiště fotek `novinky` (Storage). Pak v adminu přepněte nahoře na **Novinky** → **Přidat novinku**: nadpis, podnadpis, text (odstavce oddělte prázdným řádkem), fotka, datum a zaškrtnutí Zveřejnit na webu.
+- Web: `novinky.html` (rozklikávací karty, nejnovější otevřená) a pruh s nejnovější novinkou pod hero na úvodní stránce. Dokud žádná zveřejněná novinka není, pruh se nezobrazí.
+- Fotku admin před nahráním zmenší (max 1800 px, WebP). Při smazání novinky nebo výměně fotky se stará fotka z úložiště smaže.
+- Odkaz na jednu novinku: `novinky.html#novinka-xxxxxxxx` (prvních 8 znaků id).
+
 ## Admin na subdoméně admin.<doména>
 Worker (`src/worker.js`) podává admin jen na `admin.<doména>/`. Na hlavní doméně vrací `/admin` chybu 404. Na `*.workers.dev` admin funguje dál pod `/admin` (náhled).
 Nastavení v Cloudflare (doména musí mít DNS v Cloudflare): Workers & Pages → prestige-beauty → Settings → Domains & Routes → Add → Custom domain → `admin.<doména>` (stejně jako hlavní doména webu). DNS záznam a certifikát vytvoří Cloudflare sám.
