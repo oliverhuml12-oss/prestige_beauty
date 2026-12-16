@@ -19,7 +19,10 @@
         <img src="assets/logo.png" alt="" width="24" height="30">
         <span class="brand__text"><span class="brand__word">PRESTIGE</span><span class="brand__sub">Beauty Salon</span></span>
       </a>
-      <span class="adm-tag">Dárkové poukazy</span>
+      <nav class="seg adm-tabs" id="adm-tabs" aria-label="Sekce administrace" hidden>
+        <button type="button" class="seg__opt" data-view="list" aria-pressed="true">Dárkové poukazy</button>
+        <button type="button" class="seg__opt" data-view="news" aria-pressed="false">Novinky</button>
+      </nav>
       <button class="adm-logout" id="adm-logout" type="button" hidden>Odhlásit</button>
     </div>
   </header>
@@ -82,6 +85,59 @@
       <p class="adm-empty" id="adm-log-empty" hidden>Zatím žádné změny.</p>
     </section>
 
+    <section class="adm-list wrap" id="adm-news" hidden>
+      <div class="adm-list__head">
+        <h1>Novinky</h1>
+        <a class="adm-link" href="novinky.html" target="_blank" rel="noopener">Zobrazit na webu</a>
+        <button class="btn btn--gold adm-push adm-news__add" id="adm-news-new" type="button">Přidat novinku</button>
+      </div>
+      <p class="field__err" id="adm-news-err" role="alert" hidden></p>
+
+      <form class="adm-news-form" id="adm-news-form" novalidate hidden>
+        <h2 id="adm-news-form-title">Nová novinka</h2>
+        <div class="field">
+          <label for="news-title">Nadpis</label>
+          <input id="news-title" name="title" type="text" maxlength="160" required>
+        </div>
+        <div class="field">
+          <label for="news-subtitle">Podnadpis <span class="field__opt">(nepovinné)</span></label>
+          <input id="news-subtitle" name="subtitle" type="text" maxlength="300">
+        </div>
+        <div class="field">
+          <label for="news-body">Text</label>
+          <textarea id="news-body" name="body" rows="9" maxlength="20000"></textarea>
+          <span class="adm-hint">Nový odstavec = prázdný řádek.</span>
+        </div>
+        <div class="field">
+          <span class="adm-label">Fotka <span class="field__opt">(nepovinné)</span></span>
+          <div class="adm-photo">
+            <img class="adm-photo__img" id="news-photo-img" alt="" hidden>
+            <div class="adm-photo__actions">
+              <label class="adm-btn" for="news-photo" id="news-photo-label">Vybrat fotku</label>
+              <input class="sr" id="news-photo" type="file" accept="image/jpeg,image/png,image/webp">
+              <button class="adm-link" id="news-photo-remove" type="button" hidden>Odebrat fotku</button>
+              <span class="adm-hint">JPG, PNG nebo WebP. Velkou fotku web sám zmenší.</span>
+            </div>
+          </div>
+        </div>
+        <div class="adm-news-form__row">
+          <div class="field">
+            <label for="news-date">Datum</label>
+            <input id="news-date" name="date" type="date" required>
+          </div>
+          <label class="adm-check"><input id="news-published" type="checkbox" checked> Zveřejnit na webu</label>
+        </div>
+        <p class="field__err" id="adm-news-form-err" role="alert" hidden></p>
+        <div class="adm-dialog__actions">
+          <button class="adm-btn" id="adm-news-cancel" type="button">Zrušit</button>
+          <button class="btn btn--gold" id="adm-news-save" type="submit">Uložit</button>
+        </div>
+      </form>
+
+      <ul class="adm-news-list" id="adm-news-rows"></ul>
+      <p class="adm-empty" id="adm-news-empty" hidden>Zatím žádné novinky. Přidejte první tlačítkem Přidat novinku.</p>
+    </section>
+
     <dialog class="adm-dialog" id="adm-confirm" aria-labelledby="adm-confirm-title">
       <form method="dialog">
         <h2 id="adm-confirm-title"></h2>
@@ -101,5 +157,6 @@
   <script src="config.js"></script>
   <script src="vendor/supabase-js-2.119.2.js"></script>
   <script src="admin.js" defer></script>
+  <script src="admin-news.js" defer></script>
 </body>
 </html>
