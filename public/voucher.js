@@ -213,6 +213,33 @@
   };
   var GENERIC = 'Objednávku se nepodařilo odeslat. Zkuste to znovu, nebo nám zavolejte na +420 799 022 333.';
 
+  // Upozornění salonu e-mailem přes Web3Forms (klíč notifyKey v config.js).
+  // Posílá se až po uložení objednávky a jeho chyba objednávku nijak neovlivní.
+  function notifySalon(res, c, p) {
+    if (!cfg.notifyKey) return;
+    var what = kind === 'value' ? 'Hodnota ' + kc(res.price) : c.item + ' (' + kc(res.price) + ')';
+    var data = {
+      access_key: cfg.notifyKey,
+      subject: 'Nová objednávka poukazu ' + res.order_no,
+      from_name: 'Web Prestige',
+      'Číslo objednávky': res.order_no,
+      'Poukaz': what,
+      'Jméno': p.p_name,
+      'E-mail': p.p_email,
+      'Telefon': p.p_phone || '–',
+      'Věnování': p.p_dedication || '–',
+      replyto: p.p_email
+    };
+    try {
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var errBox = $('vo-error');
@@ -270,6 +297,7 @@
         throw err;
       })
       .then(function (res) {
+        notifySalon(res, c, payload);
         var done = $('vo-done');
         done.querySelector('[data-done="no"]').textContent = res.order_no;
         done.querySelector('[data-done="summary"]').textContent = kind === 'value'

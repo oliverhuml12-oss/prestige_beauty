@@ -8,6 +8,11 @@ window.PRESTIGE_CONFIG = {
   // Admin: když se do pole Uživatel napíše jen jméno (např. "admin"), doplní se tato doména.
   adminEmailDomain: 'prestigebeautysalon.cz',
 
+  // E-mail salonu při nové objednávce poukazu (Web3Forms, zdarma do 250 e-mailů měsíčně).
+  // Klíč vygenerujete na https://web3forms.com zadáním e-mailu, kam mají upozornění chodit.
+  // Prázdné = upozornění se neposílají. Klíč je veřejný z principu, smí být tady.
+  notifyKey: '',
+
   // Kolik měsíců platí poukaz od vystavení PDF.
   voucherValidMonths: 6
 };
