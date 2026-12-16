@@ -98,8 +98,9 @@
       </div>
     </section>
 
-    <!-- Nejnovější novinka (plní news.js ze Supabase, spravuje se v adminu). Bez novinky zůstane skrytý. -->
-    <section class="news-strip" aria-label="Nejnovější novinka" data-news-latest hidden>
+    <!-- Nejnovější novinka (plní news.js ze Supabase, spravuje se v adminu). Bez novinky zůstane skrytý.
+         ZATÍM VYPNUTO (Oliver 16. 12. 2026, novinky ještě nepublikujeme): pro zapnutí přidat zpět atribut data-news-latest. -->
+    <section class="news-strip" aria-label="Nejnovější novinka" data-news-off hidden>
       <div class="wrap news-strip__inner">
         <a class="news-strip__main" href="novinky.html" data-news-link>
           <img class="news-strip__img" alt="" width="72" height="72" data-news-img hidden>
@@ -109,7 +110,7 @@
             <span class="news-strip__sub" data-news-sub></span>
           </span>
         </a>
-        <a class="news-strip__all" href="novinky.html">Všechny novinky <span aria-hidden="true">→</span></a>
+        <a class="news-strip__all" href="novinky.html"><span class="news-strip__all-text">Všechny novinky</span> <span aria-hidden="true">→</span></a>
       </div>
     </section>
 

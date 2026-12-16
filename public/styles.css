@@ -844,12 +844,16 @@ a.adm-sub:hover { color: var(--accent); }
 .news-strip__main:hover .news-strip__title { color: var(--taupe-deep); }
 .news-strip__all { flex: none; text-decoration: none; font-size: 14px; font-weight: 500; white-space: nowrap; padding: 8px 14px; border: 1px solid var(--taupe-light); border-radius: 4px; color: var(--ink); transition: background .2s, border-color .2s, color .2s; }
 .news-strip__all:hover { background: var(--accent-tint); border-color: var(--accent); color: var(--accent); }
+/* Phones: one compact row (photo, title, round arrow to all news); subtitle hidden. */
 @media (max-width: 900px) {
-  .news-strip__inner { flex-direction: column; align-items: stretch; gap: 14px; padding-top: 20px; padding-bottom: 22px; }
-  .news-strip__main { align-items: flex-start; gap: 16px; }
-  .news-strip__img { width: 64px; height: 64px; }
-  .news-strip__title { font-size: 24px; }
-  .news-strip__all { align-self: flex-end; }
+  .news-strip__inner { gap: 12px; padding-top: 16px; padding-bottom: 16px; }
+  .news-strip__main { gap: 14px; }
+  .news-strip__img { width: 52px; height: 52px; }
+  .news-strip__sub { display: none; }
+  .news-strip__title { font-size: 21px; }
+  .news-strip__all { width: 44px; height: 44px; padding: 0; border-radius: 50%; display: grid; place-items: center; }
+  .news-strip__all-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .news-strip__all span[aria-hidden] { font-size: 18px; }
 }
 
 .news { padding-top: 40px; }
