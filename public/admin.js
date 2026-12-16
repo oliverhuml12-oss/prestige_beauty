@@ -30,8 +30,22 @@
     $('adm-login').hidden = view !== 'login';
     $('adm-list').hidden = view !== 'list';
     $('adm-log').hidden = view !== 'log';
+    $('adm-news').hidden = view !== 'news';
     $('adm-logout').hidden = view === 'login';
+    $('adm-tabs').hidden = view === 'login';
+    document.querySelectorAll('[data-view]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === (view === 'log' ? 'list' : view)));
+    });
   }
+
+  // Přepínání Dárkové poukazy / Novinky (novinky řeší admin-news.js).
+  document.querySelectorAll('[data-view]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var view = b.getAttribute('data-view');
+      show(view);
+      if (view === 'list') load(); else window.PrestigeAdminNews.load();
+    });
+  });
 
   $('adm-login').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -304,6 +318,8 @@
       if (withInput) $('adm-confirm-input').focus();
     });
   }
+
+  window.PrestigeAdmin = { sb: sb, ask: ask, el: el };
 
   // Enter v textovém poli = Uložit (jinak by formulář vzal první tlačítko, tj. Zrušit).
   $('adm-confirm-input').addEventListener('keydown', function (e) {
