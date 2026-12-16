@@ -227,8 +227,7 @@
       'Jméno': p.p_name,
       'E-mail': p.p_email,
       'Telefon': p.p_phone || '–',
-      'Věnování': p.p_dedication || '–',
-      replyto: p.p_email
+      'Věnování': p.p_dedication || '–'
     };
     try {
       fetch('https://api.web3forms.com/submit', {
