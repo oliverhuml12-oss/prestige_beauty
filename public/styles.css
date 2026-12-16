@@ -849,7 +849,7 @@ a.adm-sub:hover { color: var(--accent); }
   .news-strip__main { align-items: flex-start; gap: 16px; }
   .news-strip__img { width: 64px; height: 64px; }
   .news-strip__title { font-size: 24px; }
-  .news-strip__all { align-self: flex-start; }
+  .news-strip__all { align-self: flex-end; }
 }
 
 .news { padding-top: 40px; }
