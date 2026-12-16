@@ -852,7 +852,7 @@ a.adm-sub:hover { color: var(--accent); }
   .news-strip__all { align-self: flex-start; }
 }
 
-.news { padding-top: 24px; }
+.news { padding-top: 40px; }
 .news__status { margin: 0; padding: 32px 0; color: var(--muted); }
 .news-item .rit__toggle { grid-template-columns: minmax(0, 1fr) 44px; }
 .news-item.is-open .rit__head { box-shadow: inset 3px 0 0 var(--accent); }
