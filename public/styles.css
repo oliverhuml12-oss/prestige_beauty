@@ -832,6 +832,34 @@ a.adm-sub:hover { color: var(--accent); }
 .hs-menu__unit { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
 .hs-menu + .rit__buy { margin-bottom: 32px; }
 
+/* Head spa: Relax vs Idenel comparison cards above the full price list */
+.rit__inner--cmp .rit__body { grid-column: 2 / -1; padding-left: 0; align-items: stretch; }
+.rit__inner--cmp .rit__text { max-width: 44em; }
+.hs-cmp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-bottom: 48px; }
+.hs-card { display: flex; flex-direction: column; align-items: flex-start; }
+.hs-card__img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; margin-bottom: 20px; }
+.hs-card__name { margin: 0; font-family: var(--proc); font-weight: 400; font-size: var(--fs-h3); line-height: 1.05; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.rit__body .hs-card__name { margin: 0; font-family: var(--proc); font-weight: 400; font-size: var(--fs-h3); line-height: 1.05; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.hs-card__len { margin: 6px 0 14px; font-size: 14px; color: var(--muted); }
+.hs-card__price { margin: 0 0 14px; font-family: var(--proc); font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+.hs-card__price small { font-family: var(--sans); font-size: 14px; color: var(--muted); }
+.hs-card__tag { margin: 0 0 12px; padding: 5px 12px; border-radius: 99px; background: var(--accent-tint); color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.hs-card__desc { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-soft); max-width: 30em; }
+.hs-detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; padding-top: 32px; border-top: 1px solid var(--linen-line); }
+.hs-detail .hs-menu { max-width: none; }
+@media (max-width: 900px) {
+  .rit__inner--cmp .rit__body { grid-column: 1; }
+  .hs-cmp { gap: 16px; margin-bottom: 36px; }
+  .hs-card__img { aspect-ratio: 4 / 5; margin-bottom: 14px; }
+  .rit__body .hs-card__name { font-size: 24px; }
+  .hs-card__len { margin: 4px 0 10px; font-size: 13px; }
+  .hs-card__price { font-size: 24px; margin-bottom: 10px; }
+  .hs-card__price small { display: block; margin-top: 4px; font-size: 12px; }
+  .hs-card__price small:first-child { display: inline; }
+  .hs-card__tag { font-size: 10px; padding: 4px 9px; }
+  .hs-card__desc { font-size: 14px; line-height: 1.5; }
+  .hs-detail { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 28px; }
+}
 /* ---------- Novinky: pruh pod hero na úvodní stránce + stránka novinky.html ---------- */
 .news-strip { background: var(--white); border-bottom: 1px solid var(--linen-line); }
 .news-strip__inner { display: flex; align-items: center; gap: 32px; padding-top: 22px; padding-bottom: 22px; }
