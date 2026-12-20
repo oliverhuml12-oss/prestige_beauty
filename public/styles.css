@@ -739,6 +739,40 @@ a.adm-sub:hover { color: var(--accent); }
 }
 @media print { .wa-bubble { display: none; } }
 
+/* ---------- Cookie lišta (consent.js) ---------- */
+.cc { position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; background: var(--white); border-top: 1px solid var(--gold); box-shadow: 0 -10px 30px rgba(46, 39, 35, .10); color: var(--ink); }
+.cc__inner { max-width: 1240px; margin: 0 auto; padding: 22px 32px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 40px; align-items: center; }
+.cc__title { margin: 0 0 4px; font-family: var(--proc); font-size: 28px; line-height: 1.1; }
+.cc__text p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); max-width: 46em; }
+.cc__text a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: var(--taupe); }
+.cc__detail { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.cc__detail[hidden] { display: none; }
+.cc__opt { display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border: 1px solid var(--linen-line); border-radius: 6px; background: var(--cream); font-size: 13.5px; line-height: 1.45; color: var(--ink-soft); cursor: pointer; }
+.cc__opt b { display: block; color: var(--ink); font-weight: 600; font-size: 14px; }
+.cc__opt input { margin-top: 3px; accent-color: var(--accent); width: 16px; height: 16px; flex: none; }
+.cc__actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.cc__detail:not([hidden]) ~ .cc__actions { grid-column: 1 / -1; }
+.cc__btn { font: 500 14px/1 var(--sans); padding: 13px 22px; border-radius: 999px; border: 1px solid var(--ink-soft); background: var(--white); color: var(--ink); cursor: pointer; white-space: nowrap; transition: background .2s, color .2s; }
+.cc__btn:hover { background: var(--accent-tint); }
+.cc__btn--main { background: var(--ink-soft); border-color: var(--ink-soft); color: var(--white); }
+.cc__btn--main:hover { background: var(--ink); color: var(--white); }
+.cc__btn:focus-visible { outline: 2px solid var(--taupe-deep); outline-offset: 2px; }
+.cc__btn[hidden] { display: none; }
+html.has-cc .wa-bubble { display: none; }
+.site-footer__cc { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--taupe); }
+.site-footer__cc:hover { color: var(--accent); }
+@media (max-width: 760px) {
+  .cc__inner { grid-template-columns: minmax(0, 1fr); padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); gap: 14px; }
+  .cc__title { font-size: 21px; }
+  .cc__text p { font-size: 13.5px; }
+  .cc__detail { grid-template-columns: minmax(0, 1fr); gap: 8px; max-height: 40vh; overflow-y: auto; }
+  .cc__opt { padding: 11px 13px; }
+  .cc__actions { justify-content: stretch; }
+  .cc__btn { flex: 1 1 auto; padding: 13px 14px; }
+  .cc__btn--main { flex-basis: 100%; order: -1; }
+}
+@media print { .cc { display: none; } }
+
 /* ---------- Procedures overview (procedury.html): every treatment with prices, grouped by category ---------- */
 .procs-intro { background: var(--cream); padding: 48px 0 56px; }
 .procs-intro__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: end; }
@@ -948,3 +982,11 @@ a.adm-sub:hover { color: var(--accent); }
 .news-item .rit__name { font-size: var(--fs-h3); line-height: 1.1; }
 .adm-body .site-header__inner { height: auto; min-height: 80px; row-gap: 4px; }
 @media (max-width: 900px) { .adm-body .site-header__inner { min-height: 68px; padding-top: 10px; padding-bottom: 12px; } }
+
+/* ---------- Cookies (cookies.html) ---------- */
+.legal { padding: 48px 0 96px; background: var(--cream); }
+.legal__wrap { max-width: 760px; }
+.legal h1 { margin: 16px 0 20px; font-family: var(--serif); font-weight: 400; font-size: var(--fs-display); line-height: 1; }
+.legal h2 { margin: 40px 0 10px; font-family: var(--proc); font-weight: 400; font-size: var(--fs-h4); }
+.legal p { margin: 0 0 14px; font-size: 16px; line-height: 1.65; color: var(--ink-soft); }
+.legal code { font-size: .9em; background: var(--white); padding: 1px 5px; border-radius: 4px; }

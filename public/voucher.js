@@ -297,6 +297,12 @@
       })
       .then(function (res) {
         notifySalon(res, c, payload);
+        if (window.prestigeTrack) {
+          window.prestigeTrack('Purchase', 'purchase', {
+            meta: { value: res.price, currency: 'CZK', content_name: c.item, content_type: 'product' },
+            ga: { transaction_id: res.order_no, value: res.price, currency: 'CZK', items: [{ item_name: c.item, price: res.price, quantity: 1 }] }
+          });
+        }
         var done = $('vo-done');
         done.querySelector('[data-done="no"]').textContent = res.order_no;
         done.querySelector('[data-done="summary"]').textContent = kind === 'value'
