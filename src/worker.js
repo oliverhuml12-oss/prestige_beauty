@@ -30,6 +30,11 @@ export default {
     if (adminPath && !isPreview) {
       return new Response('Stránka nenalezena', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
     }
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    if (!isPreview) return res;
+    // Náhledová adresa (*.workers.dev) se nemá dostat do vyhledávačů vedle ostré domény.
+    const out = new Response(res.body, res);
+    out.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return out;
   }
 };
