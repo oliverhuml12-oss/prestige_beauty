@@ -165,25 +165,24 @@
     bar.className = 'cc';
     bar.setAttribute('role', 'dialog');
     bar.setAttribute('aria-label', 'Nastavení cookies');
+    bar.setAttribute('aria-modal', 'true');
     bar.innerHTML =
       '<div class="cc__inner">' +
-        '<div class="cc__text">' +
-          '<p class="cc__title">Cookies</p>' +
-          '<p>Rádi bychom měřili návštěvnost a zobrazovali vám relevantní reklamu na Facebooku a&nbsp;Instagramu. ' +
-          'K&nbsp;tomu potřebujeme váš souhlas. Nezbytné cookies pro chod webu používáme vždy. ' +
-          '<a href="cookies.html">Více o cookies</a></p>' +
-        '</div>' +
+        '<p class="cc__title">Cookies</p>' +
+        '<p class="cc__text">Rádi bychom vám na Facebooku a&nbsp;Instagramu zobrazovali relevantní nabídky a&nbsp;měřili, jak fungují. ' +
+        'K&nbsp;tomu potřebujeme váš souhlas. Nezbytné cookies pro chod webu používáme vždy. ' +
+        '<a href="cookies.html">Více o&nbsp;cookies</a></p>' +
         '<div class="cc__detail"' + (showDetail ? '' : ' hidden') + '>' +
-          '<label class="cc__opt"><input type="checkbox" checked disabled> <span><b>Nezbytné</b>Chod webu a uložení této volby.</span></label>' +
-          '<label class="cc__opt"><input type="checkbox" name="analytics"' + (c.analytics ? ' checked' : '') + '> <span><b>Analytické</b>Anonymní statistiky návštěvnosti (Google Analytics).</span></label>' +
+          '<label class="cc__opt"><input type="checkbox" checked disabled> <span><b>Nezbytné</b>Chod webu a&nbsp;uložení této volby.</span></label>' +
+          (CONFIG.ga4Id ? '<label class="cc__opt"><input type="checkbox" name="analytics"' + (c.analytics ? ' checked' : '') + '> <span><b>Analytické</b>Anonymní statistiky návštěvnosti (Google Analytics).</span></label>' : '') +
           '<label class="cc__opt"><input type="checkbox" name="marketing"' + (c.marketing ? ' checked' : '') + '> <span><b>Marketingové</b>Měření a&nbsp;cílení reklam na Facebooku a&nbsp;Instagramu (Meta Pixel).</span></label>' +
         '</div>' +
         '<div class="cc__actions">' +
-          '<button type="button" class="cc__btn" data-cc="settings"' + (showDetail ? ' hidden' : '') + '>Nastavení</button>' +
-          '<button type="button" class="cc__btn" data-cc="save"' + (showDetail ? '' : ' hidden') + '>Uložit výběr</button>' +
           '<button type="button" class="cc__btn" data-cc="reject">Odmítnout vše</button>' +
-          '<button type="button" class="cc__btn cc__btn--main" data-cc="accept">Přijmout vše</button>' +
+          '<button type="button" class="cc__btn" data-cc="accept">Přijmout vše</button>' +
         '</div>' +
+        '<button type="button" class="cc__link" data-cc="settings"' + (showDetail ? ' hidden' : '') + '>Nastavení</button>' +
+        '<button type="button" class="cc__link" data-cc="save"' + (showDetail ? '' : ' hidden') + '>Uložit výběr</button>' +
       '</div>';
     bar.addEventListener('click', function (e) {
       var b = e.target.closest('[data-cc]');
@@ -198,12 +197,18 @@
       var saved;
       if (act === 'accept') saved = save(true, true);
       else if (act === 'reject') saved = save(false, false);
-      else saved = save(bar.querySelector('[name="analytics"]').checked, bar.querySelector('[name="marketing"]').checked);
+      else {
+        var an = bar.querySelector('[name="analytics"]');
+        saved = save(an ? an.checked : false, bar.querySelector('[name="marketing"]').checked);
+      }
       close();
       apply(saved);
     });
     document.body.appendChild(bar);
     document.documentElement.classList.add('has-cc');
+    var panel = bar.querySelector('.cc__inner');
+    panel.setAttribute('tabindex', '-1');
+    panel.focus({ preventScroll: true });
   }
   window.prestigeCookies = function () { open(true); };
 
