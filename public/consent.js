@@ -14,7 +14,9 @@
 (function () {
   var CONFIG = {
     metaPixelId: '702589695823599',
-    ga4Id: ''
+    ga4Id: '',
+    // true = v prvním kroku lišty i malý textový odkaz "Odmítnout vše" (vedle Přijmout vše a Upravit nastavení).
+    rejectLink: false
   };
   var KEY = 'prestige-consent';
   var VERSION = 1;
@@ -158,6 +160,15 @@
     document.documentElement.classList.remove('has-cc');
   }
 
+  // Jedna kategorie: popis vlevo, přepínač vpravo.
+  function opt(name, title, text, on, locked) {
+    return '<label class="cc__opt">' +
+      '<span class="cc__opt-text"><b>' + title + '</b>' + text + '</span>' +
+      '<span class="cc__switch"><input type="checkbox" role="switch"' + (name ? ' name="' + name + '"' : '') +
+        (on ? ' checked' : '') + (locked ? ' disabled' : '') + '><span aria-hidden="true"></span></span>' +
+    '</label>';
+  }
+
   function open(showDetail) {
     close();
     var c = read() || { analytics: false, marketing: false };
@@ -168,30 +179,43 @@
     bar.setAttribute('aria-modal', 'true');
     bar.innerHTML =
       '<div class="cc__inner">' +
-        '<p class="cc__title">Cookies</p>' +
-        '<p class="cc__text">Rádi bychom vám na Facebooku a&nbsp;Instagramu zobrazovali relevantní nabídky a&nbsp;měřili, jak fungují. ' +
-        'K&nbsp;tomu potřebujeme váš souhlas. Nezbytné cookies pro chod webu používáme vždy. ' +
-        '<a href="cookies.html">Více o&nbsp;cookies</a></p>' +
+        // Krok 1: Přijmout vše, nebo Upravit nastavení.
+        '<div class="cc__intro"' + (showDetail ? ' hidden' : '') + '>' +
+          '<p class="cc__title">Cookies</p>' +
+          '<p class="cc__text">Rádi bychom vám na Facebooku a&nbsp;Instagramu zobrazovali relevantní nabídky a&nbsp;měřili, jak fungují. ' +
+          'K&nbsp;tomu potřebujeme váš souhlas. Nezbytné cookies pro chod webu používáme vždy. ' +
+          '<a href="cookies.html">Více o&nbsp;cookies</a></p>' +
+        '</div>' +
+        // Krok 2: jednotlivé kategorie, volitelné jsou vypnuté a návštěvník je zapíná sám.
         '<div class="cc__detail"' + (showDetail ? '' : ' hidden') + '>' +
-          '<label class="cc__opt"><input type="checkbox" checked disabled> <span><b>Nezbytné</b>Chod webu a&nbsp;uložení této volby.</span></label>' +
-          (CONFIG.ga4Id ? '<label class="cc__opt"><input type="checkbox" name="analytics"' + (c.analytics ? ' checked' : '') + '> <span><b>Analytické</b>Anonymní statistiky návštěvnosti (Google Analytics).</span></label>' : '') +
-          '<label class="cc__opt"><input type="checkbox" name="marketing"' + (c.marketing ? ' checked' : '') + '> <span><b>Marketingové</b>Měření a&nbsp;cílení reklam na Facebooku a&nbsp;Instagramu (Meta Pixel).</span></label>' +
+          '<p class="cc__title">Nastavení cookies</p>' +
+          '<p class="cc__text">Vyberte, které cookies můžeme používat. Volbu můžete kdykoli změnit v&nbsp;patičce webu. <a href="cookies.html">Více o&nbsp;cookies</a></p>' +
+          '<div class="cc__opts">' +
+            opt('', 'Nezbytné', 'Chod webu a&nbsp;uložení této volby. Bez nich web nefunguje, proto jsou vždy zapnuté.', true, true) +
+            (CONFIG.ga4Id ? opt('analytics', 'Analytické', 'Anonymní statistiky návštěvnosti (Google Analytics), podle kterých web zlepšujeme.', c.analytics) : '') +
+            opt('marketing', 'Marketingové', 'Měření a&nbsp;cílení reklam na Facebooku a&nbsp;Instagramu (Meta Pixel), abychom vám ukazovali nabídky, které vás zajímají.', c.marketing) +
+          '</div>' +
         '</div>' +
+        // Přijmout vše je vidět v obou krocích.
         '<div class="cc__actions">' +
-          '<button type="button" class="cc__btn" data-cc="reject">Odmítnout vše</button>' +
           '<button type="button" class="cc__btn" data-cc="accept">Přijmout vše</button>' +
+          '<button type="button" class="cc__btn cc__btn--line" data-cc="settings"' + (showDetail ? ' hidden' : '') + '>Upravit nastavení</button>' +
+          '<button type="button" class="cc__btn cc__btn--line" data-cc="save"' + (showDetail ? '' : ' hidden') + '>Uložit výběr</button>' +
+          (CONFIG.rejectLink ? '<button type="button" class="cc__link" data-cc="reject"' + (showDetail ? ' hidden' : '') + '>Odmítnout vše</button>' : '') +
         '</div>' +
-        '<button type="button" class="cc__link" data-cc="settings"' + (showDetail ? ' hidden' : '') + '>Nastavení</button>' +
-        '<button type="button" class="cc__link" data-cc="save"' + (showDetail ? '' : ' hidden') + '>Uložit výběr</button>' +
       '</div>';
     bar.addEventListener('click', function (e) {
       var b = e.target.closest('[data-cc]');
       if (!b) return;
       var act = b.getAttribute('data-cc');
       if (act === 'settings') {
+        bar.querySelector('.cc__intro').hidden = true;
         bar.querySelector('.cc__detail').hidden = false;
         b.hidden = true;
         bar.querySelector('[data-cc="save"]').hidden = false;
+        var rj = bar.querySelector('[data-cc="reject"]');
+        if (rj) rj.hidden = true;
+        bar.querySelector('.cc__inner').scrollTop = 0;
         return;
       }
       var saved;
