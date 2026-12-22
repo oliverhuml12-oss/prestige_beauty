@@ -5,6 +5,11 @@
 // Kódy měření:
 // - metaPixelId: Meta Events Manager → Zdroje dat → Pixel ID.
 // - ga4Id: Google Analytics → Správce → Datové proudy → ID měření (G-XXXXXXX). Prázdné = GA se nenačítá.
+// - gtmId: Google Tag Manager (GTM-XXXXXXX). Načte se až po souhlasu (analytické nebo marketingové cookies).
+//   Consent Mode v2 je nastavený před načtením, Google značky v kontejneru ho respektují samy.
+//   Ostatní značky v GTM navázat na událost "prestige_consent" (proměnné consent_analytics / consent_marketing).
+//   Meta Pixel už běží odsud: v GTM ho znovu nepřidávat, jinak se události počítají dvakrát.
+//   Události webu jdou do dataLayer pod stejnými názvy jako v GA (rezervace_klik, kontakt, purchase).
 //
 // Události pro reklamy (posílají se jen se souhlasem):
 // - klik na Rezervovat (Restime)   → Meta "Schedule",  GA "rezervace_klik"
@@ -15,6 +20,7 @@
   var CONFIG = {
     metaPixelId: '702589695823599',
     ga4Id: '',
+    gtmId: 'GTM-M7PGC43F',
     // true = v prvním kroku lišty i malý textový odkaz "Odmítnout vše" (vedle Přijmout vše a Upravit nastavení).
     rejectLink: false
   };
@@ -39,7 +45,7 @@
 
   // ---------- Načtení měření ----------
   var state = { analytics: false, marketing: false };
-  var loaded = { meta: false, ga: false };
+  var loaded = { meta: false, ga: false, gtm: false };
 
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
@@ -81,6 +87,14 @@
     window.gtag('config', CONFIG.ga4Id);
   }
 
+  function loadGTM() {
+    if (!CONFIG.gtmId || loaded.gtm) return;
+    loaded.gtm = true;
+    /* Oficiální zavaděč Google Tag Manageru */
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    addScript('https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(CONFIG.gtmId));
+  }
+
   function dropCookies(prefixes) {
     var host = location.hostname.replace(/^www\./, '');
     document.cookie.split(';').forEach(function (c) {
@@ -106,6 +120,8 @@
       if (loaded.meta) window.fbq('consent', 'revoke');
       dropCookies(['_fbp', '_fbc']);
     }
+    if (c.analytics || c.marketing) loadGTM();
+    window.dataLayer.push({ event: 'prestige_consent', consent_analytics: c.analytics, consent_marketing: c.marketing });
     if (c.analytics) loadGA();
     else dropCookies(['_ga']);
   }
@@ -117,6 +133,17 @@
     try {
       if (state.marketing && loaded.meta && metaEvent) window.fbq('track', metaEvent, params.meta || {});
       if (state.analytics && loaded.ga && gaEvent) window.gtag('event', gaEvent, params.ga || {});
+      if (loaded.gtm && gaEvent && (state.analytics || state.marketing)) {
+        if (gaEvent === 'purchase') {
+          window.dataLayer.push({ ecommerce: null });
+          window.dataLayer.push({ event: 'purchase', ecommerce: params.ga || {} });
+        } else {
+          var ev = { event: gaEvent };
+          var g = params.ga || {};
+          for (var k in g) ev[k] = g[k];
+          window.dataLayer.push(ev);
+        }
+      }
     } catch (e) {}
   };
 
@@ -192,7 +219,7 @@
           '<p class="cc__text">Vyberte, které cookies můžeme používat. Volbu můžete kdykoli změnit v&nbsp;patičce webu. <a href="cookies.html">Více o&nbsp;cookies</a></p>' +
           '<div class="cc__opts">' +
             opt('', 'Nezbytné', 'Chod webu a&nbsp;uložení této volby. Bez nich web nefunguje, proto jsou vždy zapnuté.', true, true) +
-            (CONFIG.ga4Id ? opt('analytics', 'Analytické', 'Anonymní statistiky návštěvnosti (Google Analytics), podle kterých web zlepšujeme.', c.analytics) : '') +
+            (CONFIG.ga4Id || CONFIG.gtmId ? opt('analytics', 'Analytické', 'Anonymní statistiky návštěvnosti (Google Analytics), podle kterých web zlepšujeme.', c.analytics) : '') +
             opt('marketing', 'Marketingové', 'Měření a&nbsp;cílení reklam na Facebooku a&nbsp;Instagramu (Meta Pixel), abychom vám ukazovali nabídky, které vás zajímají.', c.marketing) +
           '</div>' +
         '</div>' +
