@@ -1,6 +1,6 @@
 // Dárkové poukazy: výběr částky / ošetření, cena a odeslání objednávky do Supabase.
-// Objednávka jde přes databázovou funkci order_voucher (supabase/schema.sql), která
-// sama ověří údaje a cenu spočítá z ceníku. Cena v prohlížeči je jen pro zobrazení.
+// Objednávka jde na /api/poukaz (src/order.js) a odtud do databázové funkce order_voucher (supabase/schema.sql),
+// která sama ověří údaje a cenu spočítá z ceníku. Cena v prohlížeči je jen pro zobrazení.
 (function () {
   var form = document.getElementById('vo-form');
   if (!form) return;
@@ -227,7 +227,8 @@
       'Jméno': p.p_name,
       'E-mail': p.p_email,
       'Telefon': p.p_phone || '–',
-      'Věnování': p.p_dedication || '–'
+      'Věnování': p.p_dedication || '–',
+      'Platební údaje zákazníkovi': res.emailed ? 'Odeslány automaticky' : 'NEODESLÁNY, pošlete je ručně'
     };
     try {
       fetch('https://api.web3forms.com/submit', {
@@ -279,10 +280,14 @@
     };
     if (dedication) payload.p_dedication = dedication;
     function order(body) {
-      return api('rpc/order_voucher', { method: 'POST', body: JSON.stringify(body) }).then(function (r) {
+      return fetch('/api/poukaz', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      }).then(function (r) {
         return r.json().then(function (res) {
           if (!r.ok) throw res;
-          return Array.isArray(res) ? res[0] : res;
+          return res;
         });
       });
     }
@@ -308,6 +313,8 @@
         done.querySelector('[data-done="summary"]').textContent = kind === 'value'
           ? 'Poukaz v hodnotě ' + kc(res.price)
           : 'Poukaz na ' + c.item + ' za ' + kc(res.price);
+        done.querySelector('[data-done="sent"]').hidden = !res.emailed;
+        done.querySelector('[data-done="later"]').hidden = !!res.emailed;
         done.querySelector('[data-done="email"]').textContent = email.value.trim().toLowerCase();
         form.hidden = true;
         done.hidden = false;

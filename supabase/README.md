@@ -27,6 +27,15 @@ SQL Editor → vložit `006-novinky.sql` → Run. Vytvoří tabulku novinek a ú
 - Fotku admin před nahráním zmenší (max 1800 px, WebP). Při smazání novinky nebo výměně fotky se stará fotka z úložiště smaže.
 - Odkaz na jednu novinku: `novinky.html#novinka-xxxxxxxx` (prvních 8 znaků id).
 
+## 2e. E-mail zákazníkovi s platebními údaji
+Po objednávce pošle Worker (`src/order.js`) přes [Resend](https://resend.com) zákazníkovi poděkování, částku, číslo účtu, variabilní symbol (= číslo objednávky z adminu) a QR platbu. Odesílá z `poukazy@prestigebeautysalon.cz`. Zdarma do 3 000 e-mailů měsíčně, nejvýš 100 denně.
+1. Resend → Domains → Add Domain → `prestigebeautysalon.cz`, region Ireland (eu-west-1). Záznamy z karty Records přidá správce domény do DNS. Přidávají se nové, stávající záznamy (web, pošta salonu) se nemění.
+2. Resend → API Keys → Create API Key, oprávnění Sending access.
+3. Cloudflare → Workers & Pages → prestige-beauty → Settings → Variables and Secrets → Add, typ **Secret**, název `RESEND_API_KEY`, hodnota klíč → **Deploy**. Musí to být Secret, obyčejnou proměnnou by další nasazení webu smazalo.
+4. Ve `wrangler.jsonc` vyplnit `BANK_ACCOUNT` (číslo účtu) a `PAYMENT_DAYS` (splatnost ve dnech, prázdné = neuvede se). Číslo účtu s překlepem neprojde kontrolou a e-mail se neposílá.
+
+Odpovědi zákazníků chodí na `MAIL_REPLY_TO`. Jestli Resend e-mail převzal, je vidět v upozornění na objednávku (řádek Platební údaje zákazníkovi). Doručení ukazuje Resend → Emails, chyby Cloudflare → Logs.
+
 ## Admin na subdoméně admin.<doména>
 Worker (`src/worker.js`) podává admin jen na `admin.<doména>/`. Na hlavní doméně vrací `/admin` chybu 404. Na `*.workers.dev` admin funguje dál pod `/admin` (náhled).
 Nastavení v Cloudflare (doména musí mít DNS v Cloudflare): Workers & Pages → prestige-beauty → Settings → Domains & Routes → Add → Custom domain → `admin.<doména>` (stejně jako hlavní doména webu). DNS záznam a certifikát vytvoří Cloudflare sám.
@@ -53,10 +62,9 @@ insert into public.admins (user_id) select id from auth.users where email = 'jme
 - Veřejnost umí jen vytvořit objednávku. Číst, měnit a mazat objednávky smí jen přihlášený admin (Row Level Security).
 - V adminu: zaškrtnout **Zaplaceno** → zpřístupní se **Stáhnout PDF**. Při prvním stažení se poukazu nastaví platnost (`voucherValidMonths` v `config.js`, teď 6 měsíců). Další stažení vytvoří stejný poukaz.
 - Když zákazník poukaz uplatní v salonu, zaškrtněte **Využito** (dohledáte ho podle kódu ve vyhledávání). Poukaz pak nejde použít znovu bez povšimnutí.
-- E-mail zákazníkovi (platební údaje, pak PDF) zatím posíláte ručně, e-mail v adminu je odkaz.
+- Platební údaje posílá zákazníkovi web sám (část 2e). PDF po zaplacení posíláte ručně, e-mail v adminu je odkaz.
 - Pojistka proti spamu: skryté pole pro roboty a max. 20 objednávek za 10 minut.
 
 ## Co zatím chybí (další kroky)
-- Upozornění e-mailem, když přijde objednávka (Supabase Database Webhook + e-mailová služba).
-- Automatický e-mail s platebními údaji / QR platbou a s PDF po zaplacení.
+- Automatický e-mail s PDF po zaplacení.
 - Stránka se zásadami ochrany osobních údajů a obchodními podmínkami poukazů (platnost, vrácení).
