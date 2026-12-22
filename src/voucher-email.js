@@ -10,8 +10,8 @@ function dueDate(days) {
   return new Intl.DateTimeFormat('cs-CZ', { timeZone: 'Europe/Prague', day: 'numeric', month: 'numeric', year: 'numeric' }).format(d);
 }
 
-// order: { no, price, item }, account: { account, iban }, days: splatnost ve dnech (0 = neuvádět), qrUrl: adresa obrázku QR platby
-export function voucherEmail({ order, account, days, qrUrl }) {
+// order: { no, price, item }, account: { account, iban }, days: splatnost ve dnech (0 = neuvádět)
+export function voucherEmail({ order, account, days }) {
   const rows = [
     ['Poukaz', order.item],
     ['Částka', kc(order.price)],
@@ -56,7 +56,7 @@ export function voucherEmail({ order, account, days, qrUrl }) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows.map(tr).join('')}</table>
 </td></tr>
 <tr><td align="center" style="padding:20px 28px 32px">
-<img src="${esc(qrUrl)}" width="200" height="200" alt="QR platba" style="display:block;border:1px solid #F1E2D5">
+<img src="cid:qr-platba" width="200" height="200" alt="QR platba" style="display:block;border:1px solid #F1E2D5">
 <p style="margin:12px 0 0;${sans};font-size:14px;line-height:21px;color:#4D433D">QR platba: naskenujte v${NBSP}aplikaci své banky, údaje se vyplní samy.</p>
 </td></tr>
 <tr><td align="center" style="padding:22px 28px 28px;border-top:1px solid #F1E2D5;${sans};font-size:13px;line-height:21px;color:#4D433D">

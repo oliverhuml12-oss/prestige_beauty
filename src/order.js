@@ -28,51 +28,38 @@ async function itemName(env, order) {
   }
 }
 
-async function emailCustomer(env, order, saved, origin) {
+const base64 = (bytes) => btoa(Array.from(bytes, (b) => String.fromCharCode(b)).join(''));
+
+async function emailCustomer(env, order, saved) {
   const account = parseAccount(env.BANK_ACCOUNT);
   const to = order.p_email.trim();
-  if (!env.BREVO_API_KEY || !env.MAIL_FROM || !account || !EMAIL.test(to)) return false;
+  if (!env.RESEND_API_KEY || !account || !EMAIL.test(to)) return false;
   try {
-    const { subject, html, text } = voucherEmail({
+    const mail = voucherEmail({
       order: { no: saved.order_no, price: saved.price, item: await itemName(env, order) },
       account,
-      days: Number(env.PAYMENT_DAYS) || 0,
-      qrUrl: `${origin}/api/qr-platba.png?vs=${saved.order_no}&castka=${saved.price}`
+      days: Number(env.PAYMENT_DAYS) || 0
     });
-    const r = await fetch('https://api.brevo.com/v3/smtp/email', {
+    const qr = await qrPng(spayd({ iban: account.iban, amount: saved.price, vs: saved.order_no }));
+    const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'api-key': env.BREVO_API_KEY },
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + env.RESEND_API_KEY },
       body: JSON.stringify({
-        sender: { name: 'Prestige Beauty Salon', email: env.MAIL_FROM },
-        to: [{ email: to }],
-        replyTo: { email: env.MAIL_REPLY_TO },
-        subject,
-        htmlContent: html,
-        textContent: text
+        ...mail,
+        from: `Prestige Beauty Salon <${env.MAIL_FROM}>`,
+        to: [to],
+        reply_to: env.MAIL_REPLY_TO,
+        // V HTML je obrázek jako cid:qr-platba.
+        attachments: [{ filename: 'qr-platba.png', content: base64(qr), content_id: 'qr-platba' }]
       }),
       signal: AbortSignal.timeout(10000)
     });
-    if (!r.ok) throw new Error(`Brevo ${r.status}: ${await r.text()}`);
+    if (!r.ok) throw new Error(`Resend ${r.status}: ${await r.text()}`);
     return true;
   } catch (e) {
     console.error(`Platební e-mail k objednávce ${saved.order_no} neodešel:`, e.message);
     return false;
   }
-}
-
-// GET /api/qr-platba.png?vs=1001&castka=2290: obrázek QR platby do e-mailu.
-// Účet je vždy účet salonu z nastavení, z adresy se bere jen částka a variabilní symbol.
-export async function handleQr(request, env) {
-  const q = new URL(request.url).searchParams;
-  const account = parseAccount(env.BANK_ACCOUNT);
-  const vs = q.get('vs') || '';
-  const amount = Number(q.get('castka'));
-  if (!account || !/^\d{1,10}$/.test(vs) || !Number.isInteger(amount) || amount < 1 || amount > 50000) {
-    return new Response('Nenalezeno', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
-  }
-  return new Response(await qrPng(spayd({ iban: account.iban, amount, vs })), {
-    headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400' }
-  });
 }
 
 export async function handleOrder(request, env) {
@@ -105,5 +92,5 @@ export async function handleOrder(request, env) {
   if (!res.ok) return json({ code: data.code, message: data.message }, res.status);
 
   const saved = Array.isArray(data) ? data[0] : data;
-  return json({ order_no: saved.order_no, price: saved.price, emailed: await emailCustomer(env, order, saved, new URL(request.url).origin) });
+  return json({ order_no: saved.order_no, price: saved.price, emailed: await emailCustomer(env, order, saved) });
 }

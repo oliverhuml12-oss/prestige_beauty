@@ -28,15 +28,13 @@ SQL Editor → vložit `006-novinky.sql` → Run. Vytvoří tabulku novinek a ú
 - Odkaz na jednu novinku: `novinky.html#novinka-xxxxxxxx` (prvních 8 znaků id).
 
 ## 2e. E-mail zákazníkovi s platebními údaji
-Po objednávce pošle Worker (`src/order.js`) přes [Brevo](https://www.brevo.com) zákazníkovi poděkování, částku, číslo účtu, variabilní symbol a QR platbu. Zdarma do 300 e-mailů denně, bez zásahu do DNS. Pod e-mailem je v bezplatné verzi nálepka „Sent with Brevo“.
-1. Založit účet na brevo.com. E-mail z registrace slouží jako odesílatel. U adres typu Gmail ho Brevo nahradí vlastní doménou (`jmeno@….t-sender-sib.com`), část před zavináčem zůstane vidět.
-2. Settings → SMTP & API → API Keys & MCP → Generate API key, Expiry bez omezení. Klíč, který 90 dní nic neodešle, Brevo vypne.
-3. Settings → Security → Authorized IPs → u API keys blokování vypnout (Deactivate for API). Cloudflare odesílá z měnících se IP adres a Brevo by je jinak časem začalo odmítat.
-4. Cloudflare → Workers & Pages → prestige-beauty → Settings → Variables and Secrets → Add, typ **Secret**: `BREVO_API_KEY` (klíč) a `MAIL_FROM` (e-mail z registrace) → **Deploy**. Musí to být Secret, obyčejnou proměnnou by další nasazení webu smazalo.
-5. Ve `wrangler.jsonc` vyplnit `BANK_ACCOUNT` (číslo účtu) a `PAYMENT_DAYS` (splatnost ve dnech). Číslo účtu s překlepem neprojde kontrolou a e-mail se neposílá.
+Po objednávce pošle Worker (`src/order.js`) přes [Resend](https://resend.com) zákazníkovi poděkování, částku, číslo účtu, variabilní symbol (= číslo objednávky z adminu) a QR platbu. Odesílá z `poukazy@prestigebeautysalon.cz`. Zdarma do 3 000 e-mailů měsíčně, nejvýš 100 denně.
+1. Resend → Domains → Add Domain → `prestigebeautysalon.cz`, region Ireland (eu-west-1). Záznamy z karty Records přidá správce domény do DNS. Přidávají se nové, stávající záznamy (web, pošta salonu) se nemění.
+2. Resend → API Keys → Create API Key, oprávnění Sending access.
+3. Cloudflare → Workers & Pages → prestige-beauty → Settings → Variables and Secrets → Add, typ **Secret**, název `RESEND_API_KEY`, hodnota klíč → **Deploy**. Musí to být Secret, obyčejnou proměnnou by další nasazení webu smazalo.
+4. Ve `wrangler.jsonc` vyplnit `BANK_ACCOUNT` (číslo účtu) a `PAYMENT_DAYS` (splatnost ve dnech, prázdné = neuvede se). Číslo účtu s překlepem neprojde kontrolou a e-mail se neposílá.
 
-Odpovědi zákazníků chodí na `MAIL_REPLY_TO`. Jestli Brevo e-mail převzalo, je vidět v upozornění na objednávku (řádek Platební údaje zákazníkovi). Doručení ukazuje Brevo → Transactional → Logs, chyby Cloudflare → Logs.
-Kdyby e-maily padaly do spamu, pomůže ověřit v Brevu vlastní doménu a dát adresu na ní do `MAIL_FROM`.
+Odpovědi zákazníků chodí na `MAIL_REPLY_TO`. Jestli Resend e-mail převzal, je vidět v upozornění na objednávku (řádek Platební údaje zákazníkovi). Doručení ukazuje Resend → Emails, chyby Cloudflare → Logs.
 
 ## Admin na subdoméně admin.<doména>
 Worker (`src/worker.js`) podává admin jen na `admin.<doména>/`. Na hlavní doméně vrací `/admin` chybu 404. Na `*.workers.dev` admin funguje dál pod `/admin` (náhled).
