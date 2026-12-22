@@ -1,12 +1,28 @@
 {
   "name": "prestige-beauty",
   "compatibility_date": "2026-11-24",
-  // Worker jen rozhoduje o adrese adminu (admin.<doména>), vše ostatní obsluhují statické soubory z public/.
+  // Worker rozhoduje o adrese adminu (admin.<doména>) a přijímá objednávky poukazů (/api/poukaz), vše ostatní obsluhují statické soubory z public/.
   "main": "src/worker.js",
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
     "run_worker_first": true
   },
-  "workers_dev": true
+  "workers_dev": true,
+
+  // Nejvýš 5 objednávek poukazů za minutu z jedné IP adresy.
+  "ratelimits": [
+    { "name": "ORDER_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+  ],
+
+  // E-mail zákazníkovi s platebními údaji (Brevo). Postup: supabase/README.md, část 2e.
+  // BREVO_API_KEY a MAIL_FROM (odesílatel ověřený v Brevu) sem NEPATŘÍ (repozitář je veřejný), ukládají se v Cloudflare jako Secret.
+  // Dokud chybí ony nebo platné číslo účtu, e-mail se neposílá a objednávky fungují dál.
+  "vars": {
+    "SUPABASE_URL": "https://zosubfvyuhejmnoejnrr.supabase.co", // stejné hodnoty jako v public/config.js
+    "SUPABASE_KEY": "sb_publishable_PzCoYSGQ1IgFlg6RtxSJBw_nT8jvpJ1",
+    "MAIL_REPLY_TO": "info@prestigebeautysalon.cz",
+    "BANK_ACCOUNT": "", // číslo účtu salonu, např. 123456-1234567890/0100
+    "PAYMENT_DAYS": ""  // splatnost ve dnech, prázdné = v e-mailu se neuvede
+  }
 }

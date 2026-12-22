@@ -3,6 +3,8 @@
 // - <doména>/admin(.html)  → 404 (na hlavní doméně admin není)
 // - *.workers.dev          → /admin.html funguje dál (náhled a testy, než bude subdoména nastavená)
 // Ochranu dat dál drží přihlášení a pravidla v Supabase; subdoména jen schová adresu.
+import { handleOrder, handleQr } from './order.js';
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -26,6 +28,10 @@ export default {
       }
       return env.ASSETS.fetch(request);
     }
+
+    // Objednávka poukazu + e-mail s platebními údaji zákazníkovi.
+    if (url.pathname === '/api/poukaz') return handleOrder(request, env);
+    if (url.pathname === '/api/qr-platba.png') return handleQr(request, env);
 
     if (adminPath && !isPreview) {
       return new Response('Stránka nenalezena', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
